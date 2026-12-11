@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f7f8f2"><title>Démarrer la sandbox · Le labo SQL</title>
+<link rel="stylesheet" href="assets/site.css"><link rel="stylesheet" href="assets/slides.css"><link rel="stylesheet" href="assets/lego.css">
+<noscript><style>.slide-card[hidden]{display:block!important}.slide-card{margin-bottom:24px}.card-controls,.deck-toolbar{display:none!important}</style></noscript></head>
+<body class="deck-page"><a class="skip-link" href="#contenu">Aller au contenu</a>
+<header class="site-header"><a class="brand" href="index.html"><span class="brand-icon" aria-hidden="true">s.</span> Le labo SQL <span class="brand-course">/ CODA</span></a><nav class="header-actions" aria-label="Navigation principale"><a class="back-link" href="index.html">← Le parcours</a><button class="icon-button" id="fullscreen" aria-label="Plein écran">⤢</button></nav></header>
+<main class="learning-main" id="contenu"><div class="page-heading"><div><p class="eyebrow">Atelier / Terminal</p><h1>Démarrer la sandbox</h1><p>Téléchargez et décompressez l’atelier, puis ouvrez son dossier dans un terminal.</p></div><span class="chapter-count">5 fiches</span></div>
+<div class="deck-toolbar"><div class="mode-switch" role="group" aria-label="Mode d’affichage"><button id="mode-slides" aria-pressed="true">Slides</button><button id="mode-reading" aria-pressed="false">Lecture continue</button></div><div class="toolbar-actions"><button class="text-button" id="print">Imprimer / PDF ↗</button><button class="text-button mobile-only" id="toggle-outline" aria-expanded="false" aria-controls="outline">Sommaire ☰</button></div></div>
+<div class="progress-line"><span id="position" role="status" aria-live="polite">Slide 1 sur 5</span><span id="progress-label">20 %</span></div><progress id="progress" max="5" value="1" aria-label="Progression du chapitre"></progress>
+<div class="learning-layout"><aside class="sidebar" id="outline"><p class="sidebar-title">DANS CE CHAPITRE</p><nav class="slide-list" aria-label="Sommaire du chapitre"><a class="slide-link" href="#1" data-slide-link="1"><small>01</small><span>Démarrer depuis le terminal</span></a><a class="slide-link" href="#2" data-slide-link="2"><small>02</small><span>Charger les CSV avec JupyterLab</span></a><a class="slide-link" href="#3" data-slide-link="3"><small>03</small><span>Travailler sur les exercices</span></a><a class="slide-link" href="#4" data-slide-link="4"><small>04</small><span>Animer les deux jours</span></a><a class="slide-link" href="#5" data-slide-link="5"><small>05</small><span>Fichiers SQL</span></a></nav><p class="keyboard-note"><kbd>←</kbd> <kbd>→</kbd> pour naviguer<br><kbd>F</kbd> pour le plein écran</p><a class="button" href="lego-store.zip" download>Télécharger l’atelier complet ↓</a></aside><div class="content-column"><div id="slides"><article class="slide-card" id="slide-1" aria-labelledby="titre-1"><p class="question-kicker">Guide de l’atelier <span class="pill">01 / 5</span></p><div class="prose"><h2 id="titre-1">Démarrer depuis le terminal</h2><p>Placez-vous dans le dossier qui contient <code>compose.yaml</code>. Docker et le module Compose doivent être installés et le moteur Docker démarré.</p>
+<pre class="sh"><code>docker compose up -d --wait
+docker compose exec postgres psql -U atelier -d lego_store</code></pre>
+<p>Dans l’invite <code>lego_store=#</code>, essayez ces commandes. Les commandes de psql qui commencent par une barre oblique inverse se terminent par un retour à la ligne.</p>
+<pre class="sql"><code>\dt
+\d pieces
+SELECT count(*) FROM pieces;
+SELECT reference, nom, stock FROM pieces ORDER BY id LIMIT 5;
+\q</code></pre>
+<p>Le catalogue contient 50 pièces. Avec un client psql déjà installé sur votre ordinateur, utilisez <code>psql -h 127.0.0.1 -p 5435 -U atelier -d lego_store</code>. Le mot de passe de cette sandbox est <code>atelier</code>. Si le port est occupé, faites <code>export LEGO_PG_PORT=5436</code> avant le démarrage et utilisez 5436 pour la connexion depuis l’hôte. Pour voir le diagnostic d’initialisation, tapez <code>docker compose logs postgres</code>.</p>
+</div></article><article class="slide-card" id="slide-2" aria-labelledby="titre-2" hidden><p class="question-kicker">Atelier / ETL <span class="pill">02 / 5</span></p><div class="prose"><h2 id="titre-2">Charger les CSV avec JupyterLab</h2><p>Depuis le dossier du projet, démarrez les deux services. La première exécution construit l’image JupyterLab.</p>
+<pre class="sh"><code>docker compose up -d --build --wait</code></pre>
+<p>Ouvrez <a href="http://127.0.0.1:8888/lab/tree/01_import_csv.ipynb">le notebook d’import dans JupyterLab</a>. Entrez le jeton local <code>atelier</code>, puis choisissez <strong>Run → Run All Cells</strong>. Vos modifications du notebook sont enregistrées dans le dossier <code>notebooks</code>. Pour changer le port ou le jeton, définissez <code>LEGO_JUPYTER_PORT</code> ou <code>LEGO_JUPYTER_TOKEN</code> avant le démarrage. Avec un autre port, adaptez aussi l’adresse du navigateur.</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Export CSV</th>
+<th style="text-align: right;">Lignes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>clients.csv</td>
+<td style="text-align: right;">300</td>
+</tr>
+<tr>
+<td>pieces.csv</td>
+<td style="text-align: right;">120</td>
+</tr>
+<tr>
+<td>commandes.csv</td>
+<td style="text-align: right;">1 500</td>
+</tr>
+<tr>
+<td>lignes_commande.csv</td>
+<td style="text-align: right;">6 000</td>
+</tr>
+</tbody>
+</table></div>
+<p>Les quatre fichiers de <code>csv/</code> utilisent UTF-8 et le séparateur point-virgule. Le notebook envoie les valeurs brutes dans des tables temporaires avec <code>COPY FROM STDIN</code>, nettoie la casse, les espaces et les décimales en SQL, puis insère ou met à jour les identifiants dans <code>atelier_csv</code>. Le lot est validé en une transaction. Vous pouvez relancer toutes les cellules et vérifier que les effectifs restent identiques.</p>
+<p>Jupyter utilise le service Docker <code>postgres:5432</code> et la base <code>lego_store</code>. Les exercices du cours interrogent <code>public</code>. Pour retrouver le résultat de l’ETL depuis le terminal du cours, exécutez la requête suivante après le notebook.</p>
+<pre class="sql"><code>SELECT count(*) FROM atelier_csv.lignes_commande;</code></pre>
+<p>Résultat attendu sur les fichiers fournis : <strong>6 000 lignes de commande, 1 157 commandes validées et 36 835,70 € HT de ventes</strong> sur l’ensemble de la période.</p>
+</div></article><article class="slide-card" id="slide-3" aria-labelledby="titre-3" hidden><p class="question-kicker">Guide de l’atelier <span class="pill">03 / 5</span></p><div class="prose"><h2 id="titre-3">Travailler sur les exercices</h2><p>Les dix fichiers de <code>sandbox-sql/03_revision.sql</code> à <code>sandbox-sql/12_challenge.sql</code> sont vos feuilles de travail. Éditez-les sur votre ordinateur. Le conteneur les lit dans <code>/atelier</code>. Pour exécuter votre feuille sur les CTE, saisissez cette commande dans psql.</p>
+<pre class="text"><code>\i /atelier/08_cte.sql</code></pre>
+<p>Depuis le terminal, utilisez <code>docker compose exec postgres psql -X -v ON_ERROR_STOP=1 -U atelier -d lego_store -f /atelier/08_cte.sql</code> pour arrêter le script à la première erreur. Les mesures d’optimisation se font dans une même connexion, sur des tables temporaires.</p>
+<p>Les deux scripts dans <code>sandbox-sql/data</code> créent quatre tables puis chargent 100 clients, 50 pièces, 250 commandes et 1 000 lignes. Docker les exécute à la première création du volume. Pour reprendre après une pause, tapez <code>docker compose stop</code> puis <code>docker compose start</code>. Pour retrouver un jeu neuf en conservant votre travail, créez une autre base avec <code>docker compose exec postgres createdb -U atelier lego_essai</code> puis exécutez <code>docker compose exec postgres psql -X -v ON_ERROR_STOP=1 -U atelier -d lego_essai -f /atelier/data/01_schema.sql -f /atelier/data/02_data.sql</code>.</p>
+</div></article><article class="slide-card" id="slide-4" aria-labelledby="titre-4" hidden><p class="question-kicker">Guide de l’atelier <span class="pill">04 / 5</span></p><div class="prose"><h2 id="titre-4">Animer les deux jours</h2><p>Jour 1 (7 h) — Révisions 1 h, contraintes 1 h 30, fonctions 1 h, agrégations 1 h 30, jointures 2 h.</p>
+<p>Jour 2 (7 h) — CTE 1 h 30, vues 1 h, procédures et transactions 1 h 30, index et optimisation 1 h 30, challenge 1 h 30.</p>
+<p>Pour tenir en 14 heures, la sélection conseillée comprend les exercices 1, 3, 6, 10, 13, 15, 20, 23, 29, 31, 36, 39, 41, 43, 47, 49, 55, 59, 64, 66, 67, 71, 73, 74. Les approfondissements conseillés sont les exercices 44, 52, 68, 77. L’exercice 80 réunit les dix questions du challenge final. Le barème sur 20 figure dans le dernier chapitre.</p>
+<p>Prix en euros HT. Les ventes retiennent les commandes payées ou expédiées au prix unitaire historique. Le stock est réservé dès l’ajout d’une ligne à une commande en attente. Sur le jeu initial, le chiffre d’affaires est de 3 193,39 € pour 191 commandes validées. L’exercice à deux terminaux est détaillé dans <code>docs/concurrence.html</code>.</p>
+</div></article><article class="slide-card" id="slide-5" aria-labelledby="titre-5" hidden><p class="question-kicker">Téléchargements <span class="pill">05 / 5</span></p><div class="prose"><h2 id="titre-5">Fichiers SQL</h2><div id="fichiers"><a class="source-link" href="fichiers/01_schema.sql" download>01_schema.sql ↓</a><a class="source-link" href="fichiers/02_data.sql" download>02_data.sql ↓</a><p><a class="source-link" href="fichiers/03_revision.sql" download>revision · feuille ↓</a></p><p><a class="source-link" href="fichiers/04_constraints.sql" download>constraints · feuille ↓</a></p><p><a class="source-link" href="fichiers/05_functions.sql" download>functions · feuille ↓</a></p><p><a class="source-link" href="fichiers/06_aggregations.sql" download>aggregations · feuille ↓</a></p><p><a class="source-link" href="fichiers/07_joins.sql" download>joins · feuille ↓</a></p><p><a class="source-link" href="fichiers/08_cte.sql" download>cte · feuille ↓</a></p><p><a class="source-link" href="fichiers/09_views.sql" download>views · feuille ↓</a></p><p><a class="source-link" href="fichiers/10_procedures.sql" download>procedures · feuille ↓</a></p><p><a class="source-link" href="fichiers/11_optimization.sql" download>optimization · feuille ↓</a></p><p><a class="source-link" href="fichiers/12_challenge.sql" download>challenge · feuille ↓</a></p></div></div><div class="chapter-end"><a class="button primary" href="module-01.html">Ouvrir le premier module →</a></div></article></div><nav class="card-controls" aria-label="Navigation des slides"><button class="button" id="previous" disabled>← Précédente</button><span class="page-number" id="page-number" aria-hidden="true">01 / 5</span><button class="button primary" id="next">Suivante →</button></nav></div></div></main><footer class="site-footer"><span>Le labo SQL / CODA</span><a href="index.html">Retour au parcours ↑</a></footer>
+<script src="assets/slides.js" defer></script></body></html>

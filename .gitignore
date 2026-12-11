@@ -1,0 +1,9 @@
+/supports
+/corrections/
+/construire.py
+/compose.override.yaml
+corrige-*.sql
+.DS_Store
+.ipynb_checkpoints/
+__pycache__/
+.env

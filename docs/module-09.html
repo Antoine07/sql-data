@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f7f8f2"><title>Index et optimisation · Le labo SQL</title>
+<link rel="stylesheet" href="assets/site.css"><link rel="stylesheet" href="assets/slides.css"><link rel="stylesheet" href="assets/lego.css">
+<noscript><style>.slide-card[hidden]{display:block!important}.slide-card{margin-bottom:24px}.card-controls,.deck-toolbar{display:none!important}</style></noscript></head>
+<body class="deck-page"><a class="skip-link" href="#contenu">Aller au contenu</a>
+<header class="site-header"><a class="brand" href="index.html"><span class="brand-icon" aria-hidden="true">s.</span> Le labo SQL <span class="brand-course">/ CODA</span></a><nav class="header-actions" aria-label="Navigation principale"><a class="back-link" href="index.html">← Le parcours</a><button class="icon-button" id="fullscreen" aria-label="Plein écran">⤢</button></nav></header>
+<main class="learning-main" id="contenu"><div class="page-heading"><div><p class="eyebrow">Jour 2 / Module 09 · 1 h 30</p><h1>Index et optimisation</h1><p>Comparer des plans d’exécution sur 100 000 commandes et justifier un index.</p></div><span class="chapter-count">13 fiches</span></div>
+<div class="deck-toolbar"><div class="mode-switch" role="group" aria-label="Mode d’affichage"><button id="mode-slides" aria-pressed="true">Slides</button><button id="mode-reading" aria-pressed="false">Lecture continue</button></div><div class="toolbar-actions"><button class="text-button" id="print">Imprimer / PDF ↗</button><button class="text-button mobile-only" id="toggle-outline" aria-expanded="false" aria-controls="outline">Sommaire ☰</button></div></div>
+<div class="progress-line"><span id="position" role="status" aria-live="polite">Slide 1 sur 13</span><span id="progress-label">8 %</span></div><progress id="progress" max="13" value="1" aria-label="Progression du chapitre"></progress>
+<div class="learning-layout"><aside class="sidebar" id="outline"><p class="sidebar-title">DANS CE CHAPITRE</p><nav class="slide-list" aria-label="Sommaire du chapitre"><a class="slide-link" href="#1" data-slide-link="1"><small>01</small><span>Où le serveur va-t-il chercher les lignes ?</span></a><a class="slide-link" href="#2" data-slide-link="2"><small>02</small><span>Choisir les colonnes d’un index</span></a><a class="slide-link" href="#3" data-slide-link="3"><small>03</small><span>Mesurer un effet reproductible</span></a><a class="slide-link" href="#4" data-slide-link="4"><small>04</small><span>Carnet de mesure</span></a><a class="slide-link" href="#5" data-slide-link="5"><small>05</small><span>Exercice 71</span></a><a class="slide-link" href="#6" data-slide-link="6"><small>06</small><span>Exercice 72</span></a><a class="slide-link" href="#7" data-slide-link="7"><small>07</small><span>Exercice 73</span></a><a class="slide-link" href="#8" data-slide-link="8"><small>08</small><span>Exercice 74</span></a><a class="slide-link" href="#9" data-slide-link="9"><small>09</small><span>Exercice 75</span></a><a class="slide-link" href="#10" data-slide-link="10"><small>10</small><span>Exercice 76</span></a><a class="slide-link" href="#11" data-slide-link="11"><small>11</small><span>Exercice 77</span></a><a class="slide-link" href="#12" data-slide-link="12"><small>12</small><span>Exercice 78</span></a><a class="slide-link" href="#13" data-slide-link="13"><small>13</small><span>Exercice 79</span></a></nav><p class="keyboard-note"><kbd>←</kbd> <kbd>→</kbd> pour naviguer<br><kbd>F</kbd> pour le plein écran</p><a class="source-link" href="fichiers/11_optimization.sql" download>Feuille SQL ↓</a><a class="source-link" href="ressources.html">Connexion et fichiers ↗</a></aside><div class="content-column"><div id="slides"><article class="slide-card" id="slide-1" aria-labelledby="titre-1"><p class="question-kicker">Cours et démonstration <span class="pill">01 / 13</span></p><div class="prose"><h2 id="titre-1">Où le serveur va-t-il chercher les lignes ?</h2><pre class="sql"><code>EXPLAIN (ANALYZE, BUFFERS)
+SELECT id,date_commande FROM commandes
+WHERE client_id=42 ORDER BY date_commande DESC LIMIT 10;</code></pre>
+<p><code>EXPLAIN</code> montre un plan estimé. Avec <code>ANALYZE</code>, le serveur <strong>exécute</strong> la requête puis fournit les volumes et les temps réels. Commencez par l’opération d’accès la plus indentée. Un <code>Seq Scan</code> visite la table. Un <code>Index Scan</code> suit les clés d’un index. Un <code>Bitmap Heap Scan</code> regroupe les pages à lire. <code>rows</code>, <code>loops</code> et les blocs consultés éclairent le travail effectué.</p>
+</div></article><article class="slide-card" id="slide-2" aria-labelledby="titre-2" hidden><p class="question-kicker">Cours et démonstration <span class="pill">02 / 13</span></p><div class="prose"><h2 id="titre-2">Choisir les colonnes d’un index</h2><p>Un B-tree ordonne les clés. Avec <code>(client_id, date_commande DESC, id DESC)</code>, PostgreSQL peut chercher un client puis lire directement ses commandes récentes dans un ordre déterministe. Une comparaison directe sur une date favorise une recherche par plage. Un filtre qui extrait le mois de chaque date peut imposer davantage de calcul.</p>
+<p>Chaque index consomme de la place et ajoute du travail aux écritures. Sur une petite table, ou si presque toutes les lignes sont retenues, une lecture séquentielle peut coûter moins cher.</p>
+</div></article><article class="slide-card" id="slide-3" aria-labelledby="titre-3" hidden><p class="question-kicker">Cours et démonstration <span class="pill">03 / 13</span></p><div class="prose"><h2 id="titre-3">Mesurer un effet reproductible</h2><p>Dans un même terminal, chargez les 100 000 pièces de l’exercice 71. Le jeu contient <strong>100 pièces Or et 99 900 Bleues</strong>. Relevez le plan avant l’index, puis après l’index avec le filtre Or inchangé. Recommencez avec Bleu. Répétez les lectures, notez le cache et comparez la somme obtenue.</p>
+<p>Pour lancer l’expérience guidée, écrivez les requêtes des exercices 71 à 73 dans votre feuille SQL, puis exécutez-les dans cet ordre, sur la même connexion. Avant chaque bloc EXPLAIN, prédisez le type de parcours. Interrompez la lecture après chaque plan pour compléter le carnet de mesure.</p>
+<p>Pour l’exercice 77, comparez les dix dernières commandes d’un client sans index, avec l’index client, puis avec l’index composé. Pour l’exercice 78, limitez un index aux lignes en attente avec <code>WHERE statut='en_attente'</code>. Pour l’exercice 79, comparez l’indexation des références et le regroupement des lignes avant la jointure. Le contrôle final par <code>EXCEPT ALL</code> dans les deux sens doit trouver <strong>zéro différence</strong>.</p>
+</div></article><article class="slide-card" id="slide-4" aria-labelledby="titre-4" hidden><p class="question-kicker">Cours et démonstration <span class="pill">04 / 13</span></p><div class="prose"><h2 id="titre-4">Carnet de mesure</h2><div class="table-wrap" tabindex="0"><table style="width:100%;">
+<colgroup>
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+</colgroup>
+<thead>
+<tr>
+<th>Variante</th>
+<th>Accès et ordre du tri</th>
+<th>Lignes estimées / réelles</th>
+<th>Blocs lus ou trouvés en cache</th>
+<th>Temps de trois passages</th>
+<th>Résultat</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Initiale</td>
+<td>…</td>
+<td>…</td>
+<td>…</td>
+<td>…</td>
+<td>…</td>
+</tr>
+<tr>
+<td>Index simple</td>
+<td>…</td>
+<td>…</td>
+<td>…</td>
+<td>…</td>
+<td>…</td>
+</tr>
+<tr>
+<td>Index composite ou réécriture</td>
+<td>…</td>
+<td>…</td>
+<td>…</td>
+<td>…</td>
+<td>…</td>
+</tr>
+</tbody>
+</table></div>
+<p>Faites <code>ANALYZE</code> après le chargement. Retenez la médiane des trois temps. Un temps isolé ne suffit pas à justifier un index. Mentionnez la sélectivité du filtre et le coût de maintenance.</p>
+</div></article><article class="slide-card" id="slide-5" aria-labelledby="titre-5" hidden><p class="question-kicker">Mise en pratique <span class="pill">05 / 13</span></p><div class="prose"><h2 id="titre-5">Exercice 71</h2><p>Générer 100 000 pièces avec <code>generate_series()</code>.</p>
+</div></article><article class="slide-card" id="slide-6" aria-labelledby="titre-6" hidden><p class="question-kicker">Mise en pratique <span class="pill">06 / 13</span></p><div class="prose"><h2 id="titre-6">Exercice 72</h2><p>Mesurer le temps d’une recherche par couleur.</p>
+</div></article><article class="slide-card" id="slide-7" aria-labelledby="titre-7" hidden><p class="question-kicker">Mise en pratique <span class="pill">07 / 13</span></p><div class="prose"><h2 id="titre-7">Exercice 73</h2><p>Créer un index sur la couleur et comparer les plans.</p>
+</div></article><article class="slide-card" id="slide-8" aria-labelledby="titre-8" hidden><p class="question-kicker">Mise en pratique <span class="pill">08 / 13</span></p><div class="prose"><h2 id="titre-8">Exercice 74</h2><p>Créer un index composite sur <code>client_id</code> et <code>date_commande</code>.</p>
+</div></article><article class="slide-card" id="slide-9" aria-labelledby="titre-9" hidden><p class="question-kicker">Mise en pratique <span class="pill">09 / 13</span></p><div class="prose"><h2 id="titre-9">Exercice 75</h2><p>Comparer une requête utilisant <code>EXTRACT</code> dans le <code>WHERE</code> avec une recherche par intervalle de dates.</p>
+</div></article><article class="slide-card" id="slide-10" aria-labelledby="titre-10" hidden><p class="question-kicker">Mise en pratique <span class="pill">10 / 13</span></p><div class="prose"><h2 id="titre-10">Exercice 76</h2><p>Expliquer pourquoi PostgreSQL peut préférer un parcours séquentiel malgré la présence d’un index.</p>
+</div></article><article class="slide-card" id="slide-11" aria-labelledby="titre-11" hidden><p class="question-kicker">Mise en pratique <span class="pill">11 / 13</span></p><div class="prose"><h2 id="titre-11">Exercice 77</h2><p>Générer 100 000 commandes avec des dates et des statuts variés. Comparer <code>EXPLAIN (ANALYZE, BUFFERS)</code> sans index, avec un index sur <code>client_id</code>, puis avec un index composite <code>(client_id, date_commande)</code> pour rechercher les dix dernières commandes d’un client. Exécuter <code>ANALYZE</code> après le chargement.</p>
+</div></article><article class="slide-card" id="slide-12" aria-labelledby="titre-12" hidden><p class="question-kicker">Mise en pratique <span class="pill">12 / 13</span></p><div class="prose"><h2 id="titre-12">Exercice 78</h2><p>Créer un index partiel sur les commandes en attente, puis mesurer son intérêt pour retrouver les commandes à traiter les plus anciennes. Comparer le plan et la taille de l’index avec un index complet.</p>
+</div></article><article class="slide-card" id="slide-13" aria-labelledby="titre-13" hidden><p class="question-kicker">Mise en pratique <span class="pill">13 / 13</span></p><div class="prose"><h2 id="titre-13">Exercice 79</h2><p>Optimiser le bilan client de l’exercice 52 sur un volume important. Observer les types de jointure, les lignes estimées et réelles, les lectures de blocs et le coût de l’agrégation. Tester des index sur les clés étrangères et justifier les changements réellement utiles.</p>
+</div><div class="chapter-end"><a class="button primary" href="module-10.html">Module suivant →</a></div></article></div><nav class="card-controls" aria-label="Navigation des slides"><button class="button" id="previous" disabled>← Précédente</button><span class="page-number" id="page-number" aria-hidden="true">01 / 13</span><button class="button primary" id="next">Suivante →</button></nav></div></div></main><footer class="site-footer"><span>Le labo SQL / CODA</span><a href="index.html">Retour au parcours ↑</a></footer>
+<script src="assets/slides.js" defer></script></body></html>

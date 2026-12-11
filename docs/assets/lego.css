@@ -1,0 +1,18 @@
+/* Présentation des indicateurs du magasin. La navigation reprend la charte du labo. */
+.kpi-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:1.2rem 0}
+.kpi-grid div{border:1px solid var(--line);border-radius:16px;background:#f2f5e8;padding:1rem}
+.kpi-grid dt{font-size:.85rem}.kpi-grid dd{font-size:clamp(1.35rem,3vw,2rem);font-weight:750;margin:4px 0 0}
+.month-chart{display:grid;gap:8px;list-style:none;padding:0!important}.month-chart li{display:grid;grid-template-columns:4rem minmax(30px,1fr) 6rem;align-items:center;gap:6px}
+.month-chart i{display:block;width:var(--bar);height:12px;background:#79944c;border-radius:4px}.month-chart b{text-align:right;font-size:.9rem}
+.worksheet-links{display:flex;flex-wrap:wrap;gap:10px;margin:1.2rem 0}.prose pre{max-width:100%;overflow:auto}
+@media(max-width:520px){.site-header .header-actions{flex-wrap:wrap;justify-content:flex-end}.site-header .brand{flex-shrink:0}.kpi-grid div{padding:.75rem}}
+
+/* Schémas relationnels, consultables aussi en taille réelle. */
+.sql-schema{margin:1.35rem 0 1.65rem;break-inside:avoid}
+.schema-viewport{overflow-x:auto;border-radius:12px}
+.schema-viewport a{display:block}
+.prose .sql-schema img{width:100%;margin:0;max-height:none;border-radius:0}
+.sql-schema figcaption{color:var(--muted);font-size:.88em;line-height:1.5;margin-top:8px}
+.sql-schema figcaption a{white-space:nowrap}
+@media(max-width:680px){.schema-viewport a{min-width:570px}}
+@media print{.schema-viewport{overflow:visible}.schema-viewport a{min-width:0}.sql-schema figcaption a{display:none}}
