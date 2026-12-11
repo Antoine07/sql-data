@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f7f8f2"><title>La dernière pièce en stock · Le labo SQL</title>
+<link rel="stylesheet" href="assets/site.css"><link rel="stylesheet" href="assets/slides.css"><link rel="stylesheet" href="assets/lego.css">
+<noscript><style>.slide-card[hidden]{display:block!important}.slide-card{margin-bottom:24px}.card-controls,.deck-toolbar{display:none!important}</style></noscript></head>
+<body class="deck-page"><a class="skip-link" href="#contenu">Aller au contenu</a>
+<header class="site-header"><a class="brand" href="index.html"><span class="brand-icon" aria-hidden="true">s.</span> Le labo SQL <span class="brand-course">/ CODA</span></a><nav class="header-actions" aria-label="Navigation principale"><a class="back-link" href="index.html">← Le parcours</a><button class="icon-button" id="fullscreen" aria-label="Plein écran">⤢</button></nav></header>
+<main class="learning-main" id="contenu"><div class="page-heading"><div><p class="eyebrow">Module 8 / Exercice 70</p><h1>La dernière pièce en stock</h1><p>Deux sessions PostgreSQL pour observer une réservation concurrente.</p></div><span class="chapter-count">3 fiches</span></div>
+<div class="deck-toolbar"><div class="mode-switch" role="group" aria-label="Mode d’affichage"><button id="mode-slides" aria-pressed="true">Slides</button><button id="mode-reading" aria-pressed="false">Lecture continue</button></div><div class="toolbar-actions"><button class="text-button" id="print">Imprimer / PDF ↗</button><button class="text-button mobile-only" id="toggle-outline" aria-expanded="false" aria-controls="outline">Sommaire ☰</button></div></div>
+<div class="progress-line"><span id="position" role="status" aria-live="polite">Slide 1 sur 3</span><span id="progress-label">33 %</span></div><progress id="progress" max="3" value="1" aria-label="Progression du chapitre"></progress>
+<div class="learning-layout"><aside class="sidebar" id="outline"><p class="sidebar-title">DANS CE CHAPITRE</p><nav class="slide-list" aria-label="Sommaire du chapitre"><a class="slide-link" href="#1" data-slide-link="1"><small>01</small><span>Préparer deux caisses</span></a><a class="slide-link" href="#2" data-slide-link="2"><small>02</small><span>Reproduire une double attribution</span></a><a class="slide-link" href="#3" data-slide-link="3"><small>03</small><span>Réserver sous condition</span></a></nav><p class="keyboard-note"><kbd>←</kbd> <kbd>→</kbd> pour naviguer<br><kbd>F</kbd> pour le plein écran</p></aside><div class="content-column"><div id="slides"><article class="slide-card" id="slide-1" aria-labelledby="titre-1"><p class="question-kicker">Expérience à deux terminaux <span class="pill">01 / 3</span></p><div class="prose"><h2 id="titre-1">Préparer deux caisses</h2><p>Deux caissiers tentent de vendre la dernière pièce. Ouvrez deux terminaux dans le dossier contenant <code>compose.yaml</code>. Pour obtenir une copie neuve de l’atelier, exécutez une fois dans le premier terminal les commandes suivantes. Si vous avez déjà utilisé ce nom de base, choisissez un autre nom dans toutes les commandes.</p>
+<pre class="sh"><code>docker compose exec postgres createdb -U atelier lego_duel
+docker compose exec postgres psql -X -v ON_ERROR_STOP=1 -U atelier -d lego_duel -f /atelier/data/01_schema.sql -f /atelier/data/02_data.sql</code></pre>
+<p>Dans <code>lego_duel</code>, exécutez les définitions de votre procédure <code>ajouter_piece_commande</code> (exercice 68) et des procédures qu’elle appelle. Vous pouvez les coller dans psql. Vérifiez la présence de la procédure avec <code>\df+ ajouter_piece_commande</code>.</p>
+<p>Ouvrez ensuite une session dans <strong>chacun</strong> des terminaux.</p>
+<pre class="sh"><code>docker compose exec postgres psql -U atelier -d lego_duel</code></pre>
+</div></article><article class="slide-card" id="slide-2" aria-labelledby="titre-2" hidden><p class="question-kicker">Expérience à deux terminaux <span class="pill">02 / 3</span></p><div class="prose"><h2 id="titre-2">Reproduire une double attribution</h2><p>Dans A, initialisez une petite table commune aux deux sessions.</p>
+<pre class="sql"><code>CREATE TABLE essai_derniere_unite (
+    stock integer NOT NULL,
+    acheteurs text[] NOT NULL
+);
+INSERT INTO essai_derniere_unite VALUES (1, ARRAY[]::text[]);</code></pre>
+<ol type="1">
+<li>Dans A puis dans B, exécutez <code>BEGIN; SELECT stock FROM essai_derniere_unite;</code>. Chacun lit 1 et calcule 0 comme nouveau stock.</li>
+<li>Dans A, exécutez <code>UPDATE essai_derniere_unite SET stock=0, acheteurs=array_append(acheteurs,'A');</code>. Gardez la transaction ouverte.</li>
+<li>Dans B, exécutez la même instruction avec <code>'B'</code>. La session attend.</li>
+<li>Dans A, exécutez <code>COMMIT;</code>. B termine son écriture. Dans B, faites <code>COMMIT; TABLE essai_derniere_unite;</code>.</li>
+</ol>
+<p>Stock final attendu <strong>0</strong>, acheteurs <strong>{A,B}</strong>. Les deux écritures ont affecté une ligne. Le second caissier a utilisé le calcul fait avant l’attente.</p>
+</div></article><article class="slide-card" id="slide-3" aria-labelledby="titre-3" hidden><p class="question-kicker">Expérience à deux terminaux <span class="pill">03 / 3</span></p><div class="prose"><h2 id="titre-3">Réserver sous condition</h2><p>Dans A, contrôlez qu’il reste une unité de la pièce 1. Réservez-la pour la commande 7 et laissez la transaction ouverte.</p>
+<pre class="sql"><code>SELECT stock FROM pieces WHERE id=1;
+BEGIN;
+CALL ajouter_piece_commande(7,1,1);</code></pre>
+<p>Dans B, lancez la réservation pour la commande 14.</p>
+<pre class="sql"><code>BEGIN;
+CALL ajouter_piece_commande(14,1,1);</code></pre>
+<p>Dans A, exécutez <code>COMMIT;</code>. B reprend et signale « Pièce absente ou stock insuffisant ». Dans B, exécutez <code>ROLLBACK;</code> puis vérifiez le résultat.</p>
+<pre class="sql"><code>SELECT stock FROM pieces WHERE id=1;
+SELECT commande_id, quantite FROM lignes_commande
+WHERE commande_id IN (7,14) AND piece_id=1;</code></pre>
+<p>Vous devez obtenir un stock nul et une seule réservation, celle de la commande 7, de quantité 1. La condition <code>stock &gt;= p_qte</code> est réévaluée par PostgreSQL après l’attente. Expliquez à quel instant le second essai perd le droit de réserver.</p>
+</div><div class="chapter-end"><a class="button primary" href="module-08.html">Revenir aux procédures →</a></div></article></div><nav class="card-controls" aria-label="Navigation des slides"><button class="button" id="previous" disabled>← Précédente</button><span class="page-number" id="page-number" aria-hidden="true">01 / 3</span><button class="button primary" id="next">Suivante →</button></nav></div></div></main><footer class="site-footer"><span>Le labo SQL / CODA</span><a href="index.html">Retour au parcours ↑</a></footer>
+<script src="assets/slides.js" defer></script></body></html>

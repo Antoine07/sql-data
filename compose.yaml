@@ -1,0 +1,45 @@
+name: coda-lego-store
+services:
+  postgres:
+    image: postgres:17
+    environment:
+      POSTGRES_DB: lego_store
+      POSTGRES_USER: atelier
+      POSTGRES_PASSWORD: atelier
+    ports:
+      - "127.0.0.1:${LEGO_PG_PORT:-5435}:5432"
+    volumes:
+      - lego_pg:/var/lib/postgresql/data
+      - ./sandbox-sql/data:/docker-entrypoint-initdb.d:ro
+      - ./sandbox-sql:/atelier:ro
+    healthcheck:
+      test: ["CMD-SHELL", "psql -h 127.0.0.1 -U atelier -d lego_store -Atqc 'SELECT count(*) FROM lignes_commande' >/dev/null"]
+      interval: 3s
+      timeout: 4s
+      retries: 40
+  jupyter:
+    build: ./jupyter
+    depends_on:
+      postgres:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:${LEGO_JUPYTER_PORT:-8888}:8888"
+    environment:
+      JUPYTER_TOKEN: "${LEGO_JUPYTER_TOKEN:-atelier}"
+      PGHOST: postgres
+      PGPORT: "5432"
+      PGDATABASE: lego_store
+      PGUSER: atelier
+      PGPASSWORD: atelier
+    volumes:
+      - ./notebooks:/atelier/notebooks
+      - ./csv:/atelier/csv:ro
+      - ./etl:/atelier/etl:ro
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8888/login', timeout=4)"]
+      interval: 3s
+      timeout: 5s
+      retries: 40
+
+volumes:
+  lego_pg:

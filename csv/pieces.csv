@@ -1,0 +1,121 @@
+id;reference;nom;couleur;prix;stock
+1;br-0001;Brique série 1;Bleu;0,49;23
+2;br-0002;Plaque série 1;Jaune;0,86;46
+3;br-0003;Tuile série 1;Noir;1,23;69
+4;br-0004;Axe série 1;Vert;1,60;92
+5;br-0005;Roue série 1;Blanc;1,97;115
+6;br-0006;Arche série 1;Gris;2,34;138
+7; BR-0007 ;Poutre série 1; ORANGE ;2,71;5
+8;br-0008;Tenon série 1;Rouge;3,08;28
+9;br-0009;Brique série 2;Bleu;3,45;51
+10;br-0010;Plaque série 2;Jaune;3,82;74
+11;br-0011;Tuile série 2;Noir;4,19;97
+12;br-0012;Axe série 2;Vert;0,38;120
+13;br-0013;Roue série 2;Blanc;0,75;143
+14; BR-0014 ;Arche série 2; GRIS ;1,12;0
+15;br-0015;Poutre série 2;Orange;1,49;33
+16;br-0016;Tenon série 2;Rouge;1,86;56
+17;br-0017;Brique série 3;Bleu;2,23;79
+18;br-0018;Plaque série 3;Jaune;2,60;102
+19;br-0019;Tuile série 3;Noir;2,97;125
+20;br-0020;Axe série 3;Vert;3,34;148
+21; BR-0021 ;Roue série 3; BLANC ;3,71;15
+22;br-0022;Arche série 3;Gris;4,08;38
+23;br-0023;Poutre série 3;Orange;0,27;61
+24;br-0024;Tenon série 3;Rouge;0,64;84
+25;br-0025;Brique série 4;Bleu;1,01;107
+26;br-0026;Plaque série 4;Jaune;1,38;130
+27;br-0027;Tuile série 4;Noir;1,75;153
+28; BR-0028 ;Axe série 4; VERT ;2,12;0
+29;br-0029;Roue série 4;Blanc;2,49;43
+30;br-0030;Arche série 4;Gris;2,86;66
+31;br-0031;Poutre série 4;Orange;3,23;89
+32;br-0032;Tenon série 4;Rouge;3,60;112
+33;br-0033;Brique série 5;Bleu;3,97;135
+34;br-0034;Plaque série 5;Jaune;0,16;2
+35; BR-0035 ;Tuile série 5; NOIR ;0,53;25
+36;br-0036;Axe série 5;Vert;0,90;48
+37;br-0037;Roue série 5;Blanc;1,27;71
+38;br-0038;Arche série 5;Gris;1,64;94
+39;br-0039;Poutre série 5;Orange;2,01;117
+40;br-0040;Tenon série 5;Rouge;2,38;140
+41;br-0041;Brique série 6;Bleu;2,75;7
+42; BR-0042 ;Plaque série 6; JAUNE ;3,12;0
+43;br-0043;Tuile série 6;Noir;3,49;53
+44;br-0044;Axe série 6;Vert;3,86;76
+45;br-0045;Roue série 6;Blanc;4,23;99
+46;br-0046;Arche série 6;Gris;0,42;122
+47;br-0047;Poutre série 6;Orange;0,79;145
+48;br-0048;Tenon série 6;Rouge;1,16;12
+49; BR-0049 ;Brique série 7; BLEU ;1,53;35
+50;br-0050;Plaque série 7;Jaune;1,90;58
+51;br-0051;Tuile série 7;Noir;2,27;81
+52;br-0052;Axe série 7;Vert;2,64;104
+53;br-0053;Roue série 7;Blanc;3,01;127
+54;br-0054;Arche série 7;Gris;3,38;150
+55;br-0055;Poutre série 7;Orange;3,75;17
+56; BR-0056 ;Tenon série 7; ROUGE ;4,12;0
+57;br-0057;Brique série 8;Bleu;0,31;63
+58;br-0058;Plaque série 8;Jaune;0,68;86
+59;br-0059;Tuile série 8;Noir;1,05;109
+60;br-0060;Axe série 8;Vert;1,42;132
+61;br-0061;Roue série 8;Blanc;1,79;155
+62;br-0062;Arche série 8;Gris;2,16;22
+63; BR-0063 ;Poutre série 8; ORANGE ;2,53;45
+64;br-0064;Tenon série 8;Rouge;2,90;68
+65;br-0065;Brique série 9;Bleu;3,27;91
+66;br-0066;Plaque série 9;Jaune;3,64;114
+67;br-0067;Tuile série 9;Noir;4,01;137
+68;br-0068;Axe série 9;Vert;0,20;4
+69;br-0069;Roue série 9;Blanc;0,57;27
+70; BR-0070 ;Arche série 9; GRIS ;0,94;0
+71;br-0071;Poutre série 9;Orange;1,31;73
+72;br-0072;Tenon série 9;Rouge;1,68;96
+73;br-0073;Brique série 10;Bleu;2,05;119
+74;br-0074;Plaque série 10;Jaune;2,42;142
+75;br-0075;Tuile série 10;Noir;2,79;9
+76;br-0076;Axe série 10;Vert;3,16;32
+77; BR-0077 ;Roue série 10; BLANC ;3,53;55
+78;br-0078;Arche série 10;Gris;3,90;78
+79;br-0079;Poutre série 10;Orange;4,27;101
+80;br-0080;Tenon série 10;Rouge;0,46;124
+81;br-0081;Brique série 11;Bleu;0,83;147
+82;br-0082;Plaque série 11;Jaune;1,20;14
+83;br-0083;Tuile série 11;Noir;1,57;37
+84; BR-0084 ;Axe série 11; VERT ;1,94;0
+85;br-0085;Roue série 11;Blanc;2,31;83
+86;br-0086;Arche série 11;Gris;2,68;106
+87;br-0087;Poutre série 11;Orange;3,05;129
+88;br-0088;Tenon série 11;Rouge;3,42;152
+89;br-0089;Brique série 12;Bleu;3,79;19
+90;br-0090;Plaque série 12;Jaune;4,16;42
+91; BR-0091 ;Tuile série 12; NOIR ;0,35;65
+92;br-0092;Axe série 12;Vert;0,72;88
+93;br-0093;Roue série 12;Blanc;1,09;111
+94;br-0094;Arche série 12;Gris;1,46;134
+95;br-0095;Poutre série 12;Orange;1,83;1
+96;br-0096;Tenon série 12;Rouge;2,20;24
+97;br-0097;Brique série 13;Bleu;2,57;47
+98; BR-0098 ;Plaque série 13; JAUNE ;2,94;0
+99;br-0099;Tuile série 13;Noir;3,31;93
+100;br-0100;Axe série 13;Vert;3,68;116
+101;br-0101;Roue série 13;Blanc;4,05;139
+102;br-0102;Arche série 13;Gris;0,24;6
+103;br-0103;Poutre série 13;Orange;0,61;29
+104;br-0104;Tenon série 13;Rouge;0,98;52
+105; BR-0105 ;Brique série 14; BLEU ;1,35;75
+106;br-0106;Plaque série 14;Jaune;1,72;98
+107;br-0107;Tuile série 14;Noir;2,09;121
+108;br-0108;Axe série 14;Vert;2,46;144
+109;br-0109;Roue série 14;Blanc;2,83;11
+110;br-0110;Arche série 14;Gris;3,20;34
+111;br-0111;Poutre série 14;Orange;3,57;57
+112; BR-0112 ;Tenon série 14; ROUGE ;3,94;0
+113;br-0113;Brique série 15;Bleu;0,13;103
+114;br-0114;Plaque série 15;Jaune;0,50;126
+115;br-0115;Tuile série 15;Noir;0,87;149
+116;br-0116;Axe série 15;Vert;1,24;16
+117;br-0117;Roue série 15;Blanc;1,61;39
+118;br-0118;Arche série 15;Gris;1,98;62
+119; BR-0119 ;Poutre série 15; ORANGE ;2,35;85
+120;br-0120;Tenon série 15;Rouge;2,72;108

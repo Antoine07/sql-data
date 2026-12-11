@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f7f8f2"><title>Contraintes et intégrité des données · Le labo SQL</title>
+<link rel="stylesheet" href="assets/site.css"><link rel="stylesheet" href="assets/slides.css"><link rel="stylesheet" href="assets/lego.css">
+<noscript><style>.slide-card[hidden]{display:block!important}.slide-card{margin-bottom:24px}.card-controls,.deck-toolbar{display:none!important}</style></noscript></head>
+<body class="deck-page"><a class="skip-link" href="#contenu">Aller au contenu</a>
+<header class="site-header"><a class="brand" href="index.html"><span class="brand-icon" aria-hidden="true">s.</span> Le labo SQL <span class="brand-course">/ CODA</span></a><nav class="header-actions" aria-label="Navigation principale"><a class="back-link" href="index.html">← Le parcours</a><button class="icon-button" id="fullscreen" aria-label="Plein écran">⤢</button></nav></header>
+<main class="learning-main" id="contenu"><div class="page-heading"><div><p class="eyebrow">Jour 1 / Module 02 · 1 h 30</p><h1>Contraintes et intégrité des données</h1><p>Faire refuser par PostgreSQL un doublon, une quantité invalide ou une référence absente.</p></div><span class="chapter-count">13 fiches</span></div>
+<div class="deck-toolbar"><div class="mode-switch" role="group" aria-label="Mode d’affichage"><button id="mode-slides" aria-pressed="true">Slides</button><button id="mode-reading" aria-pressed="false">Lecture continue</button></div><div class="toolbar-actions"><button class="text-button" id="print">Imprimer / PDF ↗</button><button class="text-button mobile-only" id="toggle-outline" aria-expanded="false" aria-controls="outline">Sommaire ☰</button></div></div>
+<div class="progress-line"><span id="position" role="status" aria-live="polite">Slide 1 sur 13</span><span id="progress-label">8 %</span></div><progress id="progress" max="13" value="1" aria-label="Progression du chapitre"></progress>
+<div class="learning-layout"><aside class="sidebar" id="outline"><p class="sidebar-title">DANS CE CHAPITRE</p><nav class="slide-list" aria-label="Sommaire du chapitre"><a class="slide-link" href="#1" data-slide-link="1"><small>01</small><span>Quelle règle rejette quelle erreur ?</span></a><a class="slide-link" href="#2" data-slide-link="2"><small>02</small><span>Écrire une contrainte de ligne</span></a><a class="slide-link" href="#3" data-slide-link="3"><small>03</small><span>Pourquoi une clé composée ?</span></a><a class="slide-link" href="#4" data-slide-link="4"><small>04</small><span>Tester les limites</span></a><a class="slide-link" href="#5" data-slide-link="5"><small>05</small><span>Exercice 10</span></a><a class="slide-link" href="#6" data-slide-link="6"><small>06</small><span>Exercice 11</span></a><a class="slide-link" href="#7" data-slide-link="7"><small>07</small><span>Exercice 12</span></a><a class="slide-link" href="#8" data-slide-link="8"><small>08</small><span>Exercice 13</span></a><a class="slide-link" href="#9" data-slide-link="9"><small>09</small><span>Exercice 14</span></a><a class="slide-link" href="#10" data-slide-link="10"><small>10</small><span>Exercice 15</span></a><a class="slide-link" href="#11" data-slide-link="11"><small>11</small><span>Exercice 16</span></a><a class="slide-link" href="#12" data-slide-link="12"><small>12</small><span>Exercice 17</span></a><a class="slide-link" href="#13" data-slide-link="13"><small>13</small><span>Exercice 18</span></a></nav><p class="keyboard-note"><kbd>←</kbd> <kbd>→</kbd> pour naviguer<br><kbd>F</kbd> pour le plein écran</p><a class="source-link" href="fichiers/04_constraints.sql" download>Feuille SQL ↓</a><a class="source-link" href="ressources.html">Connexion et fichiers ↗</a></aside><div class="content-column"><div id="slides"><article class="slide-card" id="slide-1" aria-labelledby="titre-1"><p class="question-kicker">Cours et démonstration <span class="pill">01 / 13</span></p><div class="prose"><h2 id="titre-1">Quelle règle rejette quelle erreur ?</h2><p>Dans le <a href="module-01.html#1">diagramme UML du magasin</a>, repérez <code>commandes.client_id</code>. Quelle contrainte empêchera de créer une commande pour un client inconnu ?</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Règle</th>
+<th>Exemple du magasin</th>
+<th>Essai à prédire</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PRIMARY KEY</td>
+<td>Identité d’une pièce</td>
+<td>Deux lignes portant le même id</td>
+</tr>
+<tr>
+<td>FOREIGN KEY</td>
+<td>Client de la commande</td>
+<td>client_id inexistant</td>
+</tr>
+<tr>
+<td>UNIQUE</td>
+<td>Adresse email</td>
+<td>Deux clients avec le même email</td>
+</tr>
+<tr>
+<td>DEFAULT</td>
+<td>Stock initial de zéro</td>
+<td>INSERT qui omet stock</td>
+</tr>
+<tr>
+<td>NOT NULL</td>
+<td>Prix obligatoire</td>
+<td>Prix absent</td>
+</tr>
+<tr>
+<td>CHECK</td>
+<td>Prix strictement positif</td>
+<td>Prix égal à zéro</td>
+</tr>
+</tbody>
+</table></div>
+<p>Les règles du magasin sont déjà installées dans la sandbox. Pour les exercices 10 à 14, ouvrez une transaction, retrouvez le nom de la contrainte dans le catalogue, puis recréez-la avec <code>ALTER TABLE</code>. Terminez par <code>ROLLBACK</code>. Vous pouvez aussi construire une petite table temporaire pour isoler une règle.</p>
+<p>Un <code>CHECK</code> rejette une condition fausse. Avec <code>NULL</code>, <code>prix &gt; 0</code> est inconnue. Associez la condition à <code>NOT NULL</code> pour rendre le prix obligatoire.</p>
+</div></article><article class="slide-card" id="slide-2" aria-labelledby="titre-2" hidden><p class="question-kicker">Cours et démonstration <span class="pill">02 / 13</span></p><div class="prose"><h2 id="titre-2">Écrire une contrainte de ligne</h2><pre class="sql"><code>CREATE TEMP TABLE essai_tarif (
+    reference text NOT NULL UNIQUE,
+    prix numeric(8,2) NOT NULL CHECK (prix &gt; 0),
+    stock integer NOT NULL DEFAULT 0 CHECK (stock &gt;= 0)
+);
+INSERT INTO essai_tarif(reference, prix) VALUES (&#39;TEST-01&#39;, 0.10);
+SELECT * FROM essai_tarif;</code></pre>
+<p>La ligne a un stock de zéro. Essayez ensuite une référence différente avec un prix nul, puis avec un prix absent. Faites ces essais séparément. Dans une transaction explicite, une erreur interrompt la transaction jusqu’au <code>ROLLBACK</code> ou au retour à un point de sauvegarde.</p>
+</div></article><article class="slide-card" id="slide-3" aria-labelledby="titre-3" hidden><p class="question-kicker">Cours et démonstration <span class="pill">03 / 13</span></p><div class="prose"><h2 id="titre-3">Pourquoi une clé composée ?</h2><p>Deux clients différents peuvent acheter BR-001. Une même commande doit regrouper ses deux exemplaires sur une ligne de quantité 2. C’est la paire <code>(commande_id, piece_id)</code> qui est unique.</p>
+<pre class="sql"><code>SELECT conname, pg_get_constraintdef(oid) AS regle
+FROM pg_constraint
+WHERE conrelid = &#39;lignes_commande&#39;::regclass
+ORDER BY conname;</code></pre>
+<p>Lisez <code>ON DELETE RESTRICT</code> du côté pièce et <code>ON DELETE CASCADE</code> du côté commande. Supprimer une référence commandée effacerait une partie de l’historique. Supprimer une commande de test retire ses lignes dépendantes. La procédure d’annulation commerciale conservera cet historique.</p>
+</div></article><article class="slide-card" id="slide-4" aria-labelledby="titre-4" hidden><p class="question-kicker">Cours et démonstration <span class="pill">04 / 13</span></p><div class="prose"><h2 id="titre-4">Tester les limites</h2><p>Formulez un exemple accepté et un exemple refusé par règle. Une quantité de 1 000 à 5 € donne exactement <strong>5 000 €</strong>. À 5,01 €, la ligne atteint <strong>5 010 €</strong>. Un index unique sur <code>lower(reference)</code> permet d’interdire BR-001 et br-001 dans deux lignes distinctes. Relevez le nom de la contrainte dans le message d’erreur de chaque essai.</p>
+</div></article><article class="slide-card" id="slide-5" aria-labelledby="titre-5" hidden><p class="question-kicker">Mise en pratique <span class="pill">05 / 13</span></p><div class="prose"><h2 id="titre-5">Exercice 10</h2><p>Interdire deux clients ayant la même adresse email.</p>
+</div></article><article class="slide-card" id="slide-6" aria-labelledby="titre-6" hidden><p class="question-kicker">Mise en pratique <span class="pill">06 / 13</span></p><div class="prose"><h2 id="titre-6">Exercice 11</h2><p>Interdire les quantités négatives ou nulles dans une commande.</p>
+</div></article><article class="slide-card" id="slide-7" aria-labelledby="titre-7" hidden><p class="question-kicker">Mise en pratique <span class="pill">07 / 13</span></p><div class="prose"><h2 id="titre-7">Exercice 12</h2><p>Interdire un prix négatif ou nul.</p>
+</div></article><article class="slide-card" id="slide-8" aria-labelledby="titre-8" hidden><p class="question-kicker">Mise en pratique <span class="pill">08 / 13</span></p><div class="prose"><h2 id="titre-8">Exercice 13</h2><p>Limiter les statuts à <code>en_attente</code>, <code>payee</code>, <code>expediee</code>, <code>annulee</code>.</p>
+</div></article><article class="slide-card" id="slide-9" aria-labelledby="titre-9" hidden><p class="question-kicker">Mise en pratique <span class="pill">09 / 13</span></p><div class="prose"><h2 id="titre-9">Exercice 14</h2><p>Empêcher l’ajout deux fois de la même pièce dans une commande avec un <code>UNIQUE</code> composite.</p>
+</div></article><article class="slide-card" id="slide-10" aria-labelledby="titre-10" hidden><p class="question-kicker">Mise en pratique <span class="pill">10 / 13</span></p><div class="prose"><h2 id="titre-10">Exercice 15</h2><p>Tester chaque contrainte en essayant d’insérer des données incorrectes.</p>
+</div></article><article class="slide-card" id="slide-11" aria-labelledby="titre-11" hidden><p class="question-kicker">Mise en pratique <span class="pill">11 / 13</span></p><div class="prose"><h2 id="titre-11">Exercice 16</h2><p>Empêcher l’enregistrement de deux références identiques à la casse près, par exemple <code>BR-001</code> et <code>br-001</code>. Comparer une contrainte <code>UNIQUE</code> classique avec un index unique sur <code>LOWER(reference)</code>.</p>
+</div></article><article class="slide-card" id="slide-12" aria-labelledby="titre-12" hidden><p class="question-kicker">Mise en pratique <span class="pill">12 / 13</span></p><div class="prose"><h2 id="titre-12">Exercice 17</h2><p>Ajouter une contrainte <code>CHECK</code> imposant une quantité comprise entre 1 et 1 000 et un montant de ligne inférieur ou égal à 5 000 €. Tester les valeurs limites, les valeurs interdites et <code>NULL</code>.</p>
+</div></article><article class="slide-card" id="slide-13" aria-labelledby="titre-13" hidden><p class="question-kicker">Mise en pratique <span class="pill">13 / 13</span></p><div class="prose"><h2 id="titre-13">Exercice 18</h2><p>Empêcher la suppression d’une pièce déjà commandée, mais autoriser la suppression en cascade des lignes lorsqu’une commande est supprimée. Justifier les choix d’intégrité référentielle et tester les deux comportements dans une transaction annulée.</p>
+</div><div class="chapter-end"><a class="button primary" href="module-03.html">Module suivant →</a></div></article></div><nav class="card-controls" aria-label="Navigation des slides"><button class="button" id="previous" disabled>← Précédente</button><span class="page-number" id="page-number" aria-hidden="true">01 / 13</span><button class="button primary" id="next">Suivante →</button></nav></div></div></main><footer class="site-footer"><span>Le labo SQL / CODA</span><a href="index.html">Retour au parcours ↑</a></footer>
+<script src="assets/slides.js" defer></script></body></html>

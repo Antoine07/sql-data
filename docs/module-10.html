@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f7f8f2"><title>Challenge final · Le labo SQL</title>
+<link rel="stylesheet" href="assets/site.css"><link rel="stylesheet" href="assets/slides.css"><link rel="stylesheet" href="assets/lego.css">
+<noscript><style>.slide-card[hidden]{display:block!important}.slide-card{margin-bottom:24px}.card-controls,.deck-toolbar{display:none!important}</style></noscript></head>
+<body class="deck-page"><a class="skip-link" href="#contenu">Aller au contenu</a>
+<header class="site-header"><a class="brand" href="index.html"><span class="brand-icon" aria-hidden="true">s.</span> Le labo SQL <span class="brand-course">/ CODA</span></a><nav class="header-actions" aria-label="Navigation principale"><a class="back-link" href="index.html">← Le parcours</a><button class="icon-button" id="fullscreen" aria-label="Plein écran">⤢</button></nav></header>
+<main class="learning-main" id="contenu"><div class="page-heading"><div><p class="eyebrow">Jour 2 / Module 10 · 1 h 30</p><h1>Challenge final</h1><p>Livrer le tableau de bord du LEGO Store et défendre les résultats devant le responsable du magasin.</p></div><span class="chapter-count">8 fiches</span></div>
+<div class="deck-toolbar"><div class="mode-switch" role="group" aria-label="Mode d’affichage"><button id="mode-slides" aria-pressed="true">Slides</button><button id="mode-reading" aria-pressed="false">Lecture continue</button></div><div class="toolbar-actions"><button class="text-button" id="print">Imprimer / PDF ↗</button><button class="text-button mobile-only" id="toggle-outline" aria-expanded="false" aria-controls="outline">Sommaire ☰</button></div></div>
+<div class="progress-line"><span id="position" role="status" aria-live="polite">Slide 1 sur 8</span><span id="progress-label">12 %</span></div><progress id="progress" max="8" value="1" aria-label="Progression du chapitre"></progress>
+<div class="learning-layout"><aside class="sidebar" id="outline"><p class="sidebar-title">DANS CE CHAPITRE</p><nav class="slide-list" aria-label="Sommaire du chapitre"><a class="slide-link" href="#1" data-slide-link="1"><small>01</small><span>Mission du responsable de magasin</span></a><a class="slide-link" href="#2" data-slide-link="2"><small>02</small><span>Jeu de contrôle du tableau de bord</span></a><a class="slide-link" href="#3" data-slide-link="3"><small>03</small><span>Organiser les 90 minutes</span></a><a class="slide-link" href="#4" data-slide-link="4"><small>04</small><span>Grille de restitution sur 20</span></a><a class="slide-link" href="#5" data-slide-link="5"><small>05</small><span>Exercice 80</span></a><a class="slide-link" href="#6" data-slide-link="6"><small>06</small><span>Exercice 81</span></a><a class="slide-link" href="#7" data-slide-link="7"><small>07</small><span>Exercice 82</span></a><a class="slide-link" href="#8" data-slide-link="8"><small>08</small><span>Exercice 83</span></a></nav><p class="keyboard-note"><kbd>←</kbd> <kbd>→</kbd> pour naviguer<br><kbd>F</kbd> pour le plein écran</p><a class="source-link" href="fichiers/12_challenge.sql" download>Feuille SQL ↓</a><a class="source-link" href="ressources.html">Connexion et fichiers ↗</a></aside><div class="content-column"><div id="slides"><article class="slide-card" id="slide-1" aria-labelledby="titre-1"><p class="question-kicker">Cours et démonstration <span class="pill">01 / 8</span></p><div class="prose"><h2 id="titre-1">Mission du responsable de magasin</h2><p>Livrez une synthèse que le responsable peut recalculer au prochain chargement. Le CA est la somme des quantités multipliées par <strong>le prix unitaire historique</strong> des lignes payées ou expédiées. Le panier moyen divise ce CA par le nombre de commandes validées distinctes. Un stock critique contient de <strong>1 à 9 unités</strong>. Zéro constitue une rupture.</p>
+<p>Préparez quatre indicateurs, une série mensuelle, le classement des références et un contrôle de rapprochement. Les prix et ventes de l’atelier sont fictifs.</p>
+</div></article><article class="slide-card" id="slide-2" aria-labelledby="titre-2" hidden><p class="question-kicker">Cours et démonstration <span class="pill">02 / 8</span></p><div class="prose"><h2 id="titre-2">Jeu de contrôle du tableau de bord</h2><dl class="kpi-grid"><div><dt>Chiffre d’affaires HT</dt><dd>3 193,39 €</dd></div><div><dt>Commandes validées</dt><dd>191</dd></div><div><dt>Panier moyen HT</dt><dd>16,72 €</dd></div><div><dt>Références en stock critique</dt><dd>10</dd></div></dl><h3>Chiffre d’affaires HT par mois · 2026</h3><ul class="month-chart"><li><span>Janvier</span><i aria-hidden="true" style="--bar:87.17%"></i><b>613,27 €</b></li><li><span>Février</span><i aria-hidden="true" style="--bar:100.00%"></i><b>703,51 €</b></li><li><span>Mars</span><i aria-hidden="true" style="--bar:0.00%"></i><b>0,00 €</b></li><li><span>Avril</span><i aria-hidden="true" style="--bar:87.88%"></i><b>618,25 €</b></li><li><span>Mai</span><i aria-hidden="true" style="--bar:92.39%"></i><b>649,96 €</b></li><li><span>Juin</span><i aria-hidden="true" style="--bar:86.48%"></i><b>608,40 €</b></li></ul>
+<p>Les montants des mois doivent s’additionner au CA global. Le nombre de commandes porte sur les en-têtes validés. Si le panier est divisé par quatre, vérifiez que chaque commande n’a pas été comptée une fois par ligne.</p>
+</div></article><article class="slide-card" id="slide-3" aria-labelledby="titre-3" hidden><p class="question-kicker">Cours et démonstration <span class="pill">03 / 8</span></p><div class="prose"><h2 id="titre-3">Organiser les 90 minutes</h2><div class="table-wrap" tabindex="0"><table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Temps</th>
+<th>Livrable</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>15 min</td>
+<td>Relire le modèle livré au jour 1 et contrôler les quatre cardinalités.</td>
+</tr>
+<tr>
+<td>35 min</td>
+<td>Assembler les indicateurs, le top 10, les clients, les invendus et les parts par couleur.</td>
+</tr>
+<tr>
+<td>25 min</td>
+<td>Réutiliser la vue et la procédure, tester un échec et joindre une comparaison de plans.</td>
+</tr>
+<tr>
+<td>15 min</td>
+<td>Présenter le bilan et expliquer un écart de grain, un refus d’écriture et un choix d’index.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Déposez un fichier SQL rejouable, une sortie de contrôle et un court commentaire sur le plan d’exécution. Les dix questions du tableau de bord sont regroupées dans l’exercice 80. Les trois extensions peuvent être traitées après la séance.</p>
+</div></article><article class="slide-card" id="slide-4" aria-labelledby="titre-4" hidden><p class="question-kicker">Cours et démonstration <span class="pill">04 / 8</span></p><div class="prose"><h2 id="titre-4">Grille de restitution sur 20</h2><div class="table-wrap" tabindex="0"><table>
+<colgroup>
+<col style="width: 30%" />
+<col style="width: 30%" />
+<col style="width: 40%" />
+</colgroup>
+<thead>
+<tr>
+<th>Compétence</th>
+<th>Preuve</th>
+<th style="text-align: right;">Points</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Modélisation et contraintes</td>
+<td>Quatre tables, unicité composée et essais invalides</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr>
+<td>Fonctions et agrégations</td>
+<td>TTC et bilans chiffrés vérifiables</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr>
+<td>Jointures</td>
+<td>Zéros conservés et commandes comptées une seule fois</td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr>
+<td>CTE</td>
+<td>Étapes nommées avec un grain explicite</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr>
+<td>Vues</td>
+<td>Définition commerciale réutilisable</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td>Procédures et transactions</td>
+<td>Stock et ligne cohérents après succès ou erreur</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr>
+<td>Optimisation</td>
+<td>Plans comparables et résultats identiques</td>
+<td style="text-align: right;">2</td>
+</tr>
+</tbody>
+</table></div>
+</div></article><article class="slide-card" id="slide-5" aria-labelledby="titre-5" hidden><p class="question-kicker">Mise en pratique <span class="pill">05 / 8</span></p><div class="prose"><h2 id="titre-5">Exercice 80</h2><p>Réalisez le tableau de bord du LEGO Store en répondant aux dix questions suivantes.</p>
+<ol type="1">
+<li>Créer les quatre tables et leurs contraintes.</li>
+<li>Calculer le chiffre d’affaires mensuel.</li>
+<li>Identifier les dix pièces les plus vendues.</li>
+<li>Identifier les clients les plus rentables en termes de chiffre d’affaires.</li>
+<li>Identifier les pièces jamais vendues.</li>
+<li>Calculer la contribution de chaque couleur au chiffre d’affaires.</li>
+<li>Créer une vue de synthèse commerciale.</li>
+<li>Créer une procédure sécurisée de gestion des stocks.</li>
+<li>Optimiser une requête et justifier le choix de l’index.</li>
+<li>Tester les contraintes et les procédures.</li>
+</ol>
+</div></article><article class="slide-card" id="slide-6" aria-labelledby="titre-6" hidden><p class="question-kicker">Mise en pratique <span class="pill">06 / 8</span></p><div class="prose"><h2 id="titre-6">Exercice 81</h2><p>Segmenter les clients en quatre groupes selon le montant de leurs achats avec <code>NTILE(4)</code>, en isolant les clients sans achat. Créer une vue de segmentation commerciale.</p>
+</div></article><article class="slide-card" id="slide-7" aria-labelledby="titre-7" hidden><p class="question-kicker">Mise en pratique <span class="pill">07 / 8</span></p><div class="prose"><h2 id="titre-7">Exercice 82</h2><p>Créer une procédure de validation d’une commande qui refuse les commandes vides ou déjà traitées. Tester les transitions de statut, l’atomicité et l’absence de double déduction du stock déjà réservé.</p>
+</div></article><article class="slide-card" id="slide-8" aria-labelledby="titre-8" hidden><p class="question-kicker">Mise en pratique <span class="pill">08 / 8</span></p><div class="prose"><h2 id="titre-8">Exercice 83</h2><p>Produire un rapport d’optimisation : sélectionner une requête analytique complexe, établir un plan d’exécution initial, tester deux stratégies d’optimisation et vérifier que les résultats restent identiques.</p>
+</div><div class="chapter-end"><a class="button primary" href="index.html">Retour au parcours →</a></div></article></div><nav class="card-controls" aria-label="Navigation des slides"><button class="button" id="previous" disabled>← Précédente</button><span class="page-number" id="page-number" aria-hidden="true">01 / 8</span><button class="button primary" id="next">Suivante →</button></nav></div></div></main><footer class="site-footer"><span>Le labo SQL / CODA</span><a href="index.html">Retour au parcours ↑</a></footer>
+<script src="assets/slides.js" defer></script></body></html>
