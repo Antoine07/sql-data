@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f8f2">
+  <title>QCM — Introduction au modèle relationnel · Le labo SQL</title>
+  <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/slides.css">
+  <link rel="stylesheet" href="assets/lego.css">
+</head>
+<body>
+<a class="skip-link" href="#contenu">Aller au contenu</a>
+<header class="site-header"><a class="brand" href="index.html"><span class="brand-icon" aria-hidden="true">s.</span> Le labo SQL <span class="brand-course">/ CODA</span></a><nav class="header-actions" aria-label="Navigation principale"><a class="back-link" href="index.html">← Le parcours</a></nav></header>
+<main class="learning-main problems-page" id="contenu">
+  <div class="course-intro">
+    <p class="eyebrow">Chapitre 1 · QCM</p>
+    <h1>Introduction au modèle relationnel</h1>
+  </div>
+  <div class="prose">
+    <form id="chapter-quiz" class="qcm-review">
+    <p class="qcm-intro">Choisissez une réponse par question, puis validez vos choix.</p>
+    <fieldset class="qcm-question">
+    <legend>1. Un client vient de créer son compte. Combien de commandes le modèle lui permet-il d’avoir ?</legend>
+    <div class="qcm-options">
+    <label class="qcm-choice"><input type="radio" name="question-1" required> <span>Exactement une</span></label>
+    <label class="qcm-choice"><input type="radio" name="question-1" required> <span>Zéro à plusieurs</span></label>
+    <label class="qcm-choice"><input type="radio" name="question-1" required> <span>Au moins deux</span></label>
+    </div>
+    </fieldset>
+    <fieldset class="qcm-question">
+    <legend>2. Quelle colonne permet de retrouver le client de la commande 410 ?</legend>
+    <div class="qcm-options">
+    <label class="qcm-choice"><input type="radio" name="question-2" required> <span>orders.customer_id</span></label>
+    <label class="qcm-choice"><input type="radio" name="question-2" required> <span>order_items.order_id</span></label>
+    <label class="qcm-choice"><input type="radio" name="question-2" required> <span>pieces.id</span></label>
+    </div>
+    </fieldset>
+    <fieldset class="qcm-question">
+    <legend>3. Une commande contient cinq unités de la même référence. Que représente une ligne de order_items ?</legend>
+    <div class="qcm-options">
+    <label class="qcm-choice"><input type="radio" name="question-3" required> <span>Une unité physique du stock</span></label>
+    <label class="qcm-choice"><input type="radio" name="question-3" required> <span>Le catalogue complet de la commande</span></label>
+    <label class="qcm-choice"><input type="radio" name="question-3" required> <span>Une référence achetée avec sa quantité</span></label>
+    </div>
+    </fieldset>
+    <fieldset class="qcm-question">
+    <legend>4. Le tarif catalogue change après la vente. Quelle donnée permet de rééditer le ticket ?</legend>
+    <div class="qcm-options">
+    <label class="qcm-choice"><input type="radio" name="question-4" required> <span>Le stock actuel de la pièce</span></label>
+    <label class="qcm-choice"><input type="radio" name="question-4" required> <span>Le prix unitaire conservé sur la ligne de commande</span></label>
+    <label class="qcm-choice"><input type="radio" name="question-4" required> <span>Le prix actuel du catalogue</span></label>
+    </div>
+    </fieldset>
+    <button type="submit" class="qcm-submit">Valider mes choix</button>
+    <p id="quiz-status" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+  <div class="actions"><a class="button" href="introduction-modele-relationnel.html">Revoir le cours</a></div>
+</main>
+<footer class="site-footer"><span>Le labo SQL / CODA</span></footer>
+<script src="assets/qcm.js" defer></script>
+</body>
+</html>

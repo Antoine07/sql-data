@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f7f8f2"><title>Introduction au modèle relationnel · Le labo SQL</title>
+<link rel="stylesheet" href="assets/site.css"><link rel="stylesheet" href="assets/slides.css"><link rel="stylesheet" href="assets/lego.css">
+<noscript><style>.slide-card[hidden]{display:block!important}.slide-card{margin-bottom:24px}.card-controls,.deck-toolbar,.progress-line,progress,.qcm-submit{display:none!important}</style></noscript></head>
+<body class="deck-page"><a class="skip-link" href="#contenu">Aller au contenu</a>
+<header class="site-header"><a class="brand" href="index.html"><span class="brand-icon" aria-hidden="true">s.</span> Le labo SQL <span class="brand-course">/ CODA</span></a><nav class="header-actions" aria-label="Navigation principale"><a class="back-link" href="index.html">← Le parcours</a><button class="icon-button" id="fullscreen" aria-label="Plein écran">⤢</button></nav></header>
+<main class="learning-main" id="contenu"><div class="page-heading"><div><p class="eyebrow">Jour 1 · Matin / Chapitre 1</p><h1>Introduction au modèle relationnel</h1><p>Suivre une commande LEGO depuis la fiche client jusqu’au prix payé pour chaque pièce.</p></div><span class="chapter-count">11 cartes</span></div>
+<div class="deck-toolbar"><div class="mode-switch" role="group" aria-label="Mode d’affichage"><button id="mode-slides" aria-pressed="true">Slides</button><button id="mode-reading" aria-pressed="false">Lecture continue</button></div><div class="toolbar-actions"><button class="text-button" id="print">Imprimer / PDF ↗</button><button class="text-button mobile-only" id="toggle-outline" aria-expanded="false" aria-controls="outline">Sommaire ☰</button></div></div>
+<div class="progress-line"><span id="position" role="status" aria-live="polite">Slide 1 sur 11</span><span id="progress-label">9 %</span></div><progress id="progress" max="11" value="1" aria-label="Progression du chapitre"></progress>
+
+<div class="learning-layout">
+<aside class="sidebar" id="outline">
+<p class="sidebar-title">Dans ce chapitre</p>
+<nav class="slide-list" aria-label="Sommaire du chapitre">
+<a class="slide-link" href="#slide-1" data-slide-link="1"><small>01</small><span>Que représente une ligne ?</span></a>
+<a class="slide-link" href="#slide-2" data-slide-link="2"><small>02</small><span>Comment les quatre tables sont-elles reliées ?</span></a>
+<a class="slide-link" href="#slide-3" data-slide-link="3"><small>03</small><span>Que garde-t-on de la commande d’Alice ?</span></a>
+<a class="slide-link" href="#slide-4" data-slide-link="4"><small>04</small><span>Créer la fiche de Paul Martin</span></a>
+<a class="slide-link" href="#slide-5" data-slide-link="5"><small>05</small><span>Lire la relation client–commande</span></a>
+<a class="slide-link" href="#slide-6" data-slide-link="6"><small>06</small><span>Retrouver le propriétaire d’une ligne</span></a>
+<a class="slide-link" href="#slide-7" data-slide-link="7"><small>07</small><span>Construire les lignes d’un panier</span></a>
+<a class="slide-link" href="#slide-8" data-slide-link="8"><small>08</small><span>Ajouter la brique BR-001 au catalogue</span></a>
+<a class="slide-link" href="#slide-9" data-slide-link="9"><small>09</small><span>Rééditer un ticket après un changement de prix</span></a>
+<a class="slide-link" href="#slide-10" data-slide-link="10"><small>10</small><span>Reconstruire deux commandes depuis un export</span></a>
+<a class="slide-link" href="#slide-11" data-slide-link="11"><small>11</small><span>Vérifier la commande de Paul avant facturation</span></a>
+</nav>
+<p class="keyboard-note"><kbd>←</kbd> <kbd>→</kbd> pour naviguer<br><kbd>F</kbd> pour le plein écran</p>
+</aside>
+<div class="content-column"><div id="slides">
+<article class="slide-card" id="slide-1" aria-labelledby="titre-1">
+  <p class="question-kicker">Cours · Principe <span class="pill">01 / 11</span></p>
+  <div class="prose">
+    <h2 id="titre-1">Que représente une ligne ?</h2>
+    <p>Au comptoir LEGO, Alice et Marie habitent toutes les deux à Lyon. Comment distinguer leurs achats ? Le magasin attribue un identifiant à chaque client.</p>
+    <h3>Un extrait de <code>customers</code></h3>
+    <div class="table-wrap" role="region" aria-label="Clients du magasin" tabindex="0">
+    <table aria-label="Clients du magasin">
+    <thead><tr><th scope="col">id</th><th scope="col">name</th><th scope="col">city</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>Alice</td><td>Lyon</td></tr>
+      <tr><td>2</td><td>Paul</td><td>Paris</td></tr>
+      <tr><td>3</td><td>Marie</td><td>Lyon</td></tr>
+    </tbody>
+    </table>
+    </div>
+    <p>Dans le modèle relationnel, une <strong>relation</strong> se représente par une table. Chaque <strong>ligne</strong> décrit ici un client. Chaque <strong>colonne</strong> décrit une propriété. Son type précise les valeurs admises, par exemple <code>INT</code> pour l’identifiant et <code>VARCHAR(100)</code> pour le nom.</p>
+    <p>Marie peut s’inscrire avant son premier achat. Alice peut revenir passer plusieurs commandes. La <strong>cardinalité</strong> exprime ces possibilités&nbsp;: de zéro à plusieurs commandes par client, et exactement un client par commande.</p>
+  </div>
+</article>
+<article class="slide-card" id="slide-2" aria-labelledby="titre-2" hidden>
+  <p class="question-kicker">Cours · Schéma UML <span class="pill">02 / 11</span></p>
+  <div class="prose">
+    <h2 id="titre-2">Comment les quatre tables sont-elles reliées ?</h2>
+    <p>Suivez une commande dans le diagramme. Dans <code>orders</code>, la <strong>clé primaire</strong> <code>id</code> identifie la commande. La <strong>clé étrangère</strong> <code>customer_id</code> renvoie à la valeur de <code>customers.id</code> du client qui l’a passée.</p>
+    <figure class="sql-schema">
+      <div class="schema-viewport"><a href="assets/schemas/modele-relationnel.svg" target="_blank" rel="noopener"><img src="assets/schemas/modele-relationnel.svg" width="760" height="570" style="height:auto" alt="Diagramme UML. Un client peut passer zéro à plusieurs commandes. Chaque ligne de commande désigne exactement une commande et une pièce. Une commande et une pièce peuvent chacune apparaître dans zéro à plusieurs lignes."></a></div>
+      <figcaption>La multiplicité se lit à l’extrémité du trait. Près de <code>orders</code>, <strong>0..*</strong> indique combien de commandes un client peut passer. <a href="assets/schemas/modele-relationnel.svg" target="_blank" rel="noopener">Agrandir le schéma ↗</a></figcaption>
+    </figure>
+    <p><code>pieces</code> décrit une référence du catalogue. <code>order_items</code> associe une commande à une référence et précise combien d’unités ont été achetées.</p>
+    <p><small>Ce schéma utilise les noms anglais du cours. Dans la base d’atelier, la table <code>pieces</code> s’appelle <code>parts</code>, et les colonnes <code>customer_id</code>, <code>order_id</code>, <code>quantity</code> et <code>unit_price</code> s’appellent respectivement <code>client_id</code>, <code>commande_id</code>, <code>quantite</code> et <code>prix_unitaire</code>.</small></p>
+  </div>
+</article>
+<article class="slide-card" id="slide-3" aria-labelledby="titre-3" hidden>
+  <p class="question-kicker">Cours · Exemple commenté <span class="pill">03 / 11</span></p>
+  <div class="prose">
+    <h2 id="titre-3">Que garde-t-on de la commande d’Alice ?</h2>
+    <p>Alice (<code>customers.id = 1</code>) passe la commande 101. Dans <code>orders</code>, la commande porte donc <code>id = 101</code> et <code>customer_id = 1</code>. Alice choisit trois briques rouges (pièce 10) et deux roues (pièce 30).</p>
+    <h3>Les deux lignes de <code>order_items</code></h3>
+    <div class="table-wrap" role="region" aria-label="Lignes de la commande 101, prix unitaires en euros" tabindex="0">
+    <table aria-label="Lignes de la commande 101, prix unitaires en euros">
+    <thead><tr><th scope="col">id</th><th scope="col">order_id</th><th scope="col">piece_id</th><th scope="col">quantity</th><th scope="col">unit_price (€)</th></tr></thead>
+    <tbody>
+      <tr><td>501</td><td>101</td><td>10</td><td>3</td><td>2,00</td></tr>
+      <tr><td>502</td><td>101</td><td>30</td><td>2</td><td>5,00</td></tr>
+    </tbody>
+    </table>
+    </div>
+    <p>Les deux lignes partagent le même <code>order_id</code>. Chacune correspond à une référence distincte. La quantité compte les unités de cette référence. Le ticket vaut donc <strong>3 × 2 € + 2 × 5 € = 16 €</strong>.</p>
+    <p>Le lendemain, le prix catalogue de la roue passe à 6 €. La ligne 502 conserve le prix unitaire payé, soit 5 €. C’est cette valeur historique qui permet de rééditer le ticket de 16 €.</p>
+  </div>
+</article>
+<article class="slide-card" id="slide-4" aria-labelledby="titre-4" hidden>
+  <p class="question-kicker">Exercice 1 · Facile <span class="pill">04 / 11</span></p>
+  <div class="prose">
+    <h2 id="titre-4">Créer la fiche de Paul Martin</h2>
+    <p>Paul Martin habite à Lyon et donne l’adresse <code>paul@example.com</code>. Un autre client porte déjà le même nom. Préparez la fiche de Paul avant son premier achat.</p>
+    <ol>
+      <li>Choisissez la table du <a href="#slide-2">diagramme UML</a> qui accueillera la fiche. Dessinez les colonnes utiles et remplissez une ligne avec un identifiant libre de votre choix.</li>
+      <li>Soulignez la clé primaire, puis expliquez comment la caisse distinguera les deux clients homonymes.</li>
+      <li>Relevez aussi les clés primaires des trois autres tables sous la forme <code>table.colonne</code>.</li>
+    </ol>
+  </div>
+</article>
+<article class="slide-card" id="slide-5" aria-labelledby="titre-5" hidden>
+  <p class="question-kicker">Exercice 2 · Facile <span class="pill">05 / 11</span></p>
+  <div class="prose">
+    <h2 id="titre-5">Lire la relation client–commande</h2>
+    <p>Le magasin compte trois clients, Alice (1), Paul (2) et Marie (3). Voici toutes les commandes du jour.</p>
+    <div class="table-wrap" role="region" aria-label="Commandes du jour" tabindex="0">
+    <table aria-label="Commandes du jour">
+    <thead><tr><th scope="col">id</th><th scope="col">customer_id</th></tr></thead>
+    <tbody>
+      <tr><td>104</td><td>1</td></tr>
+      <tr><td>105</td><td>2</td></tr>
+      <tr><td>106</td><td>1</td></tr>
+    </tbody>
+    </table>
+    </div>
+    <ol><li>Associez à chaque client les numéros de ses commandes et indiquez combien il en a passées.</li><li>Écrivez deux phrases décrivant les cardinalités autorisées par le modèle, d’abord du point de vue d’un client, puis du point de vue d’une commande.</li></ol>
+  </div>
+</article>
+<article class="slide-card" id="slide-6" aria-labelledby="titre-6" hidden>
+  <p class="question-kicker">Exercice 3 · Intermédiaire <span class="pill">06 / 11</span></p>
+  <div class="prose">
+    <h2 id="titre-6">Retrouver le propriétaire d’une ligne</h2>
+    <p>Le service client reçoit une demande à propos de la ligne 812. Il dispose des extraits suivants.</p>
+    <div class="table-wrap" role="region" aria-label="Extraits utiles à la recherche" tabindex="0">
+    <table aria-label="Extraits utiles à la recherche">
+    <thead><tr><th scope="col">Table</th><th scope="col">Données disponibles</th></tr></thead>
+    <tbody>
+      <tr><td>order_items</td><td>id 812 · order_id 205 · piece_id 17</td></tr>
+      <tr><td>orders</td><td>id 204 · customer_id 17</td></tr>
+      <tr><td>orders</td><td>id 205 · customer_id 8</td></tr>
+      <tr><td>customers</td><td>id 8 · Lina</td></tr>
+      <tr><td>customers</td><td>id 17 · Noé</td></tr>
+    </tbody>
+    </table>
+    </div>
+    <ol><li>Retrouvez la personne à contacter. Décrivez le chemin suivi en nommant les colonnes dont les valeurs correspondent à chaque étape.</li><li>Un collègue part du nombre 17 pour identifier le client. Expliquez à quel objet ce nombre renvoie dans la ligne 812.</li></ol>
+  </div>
+</article>
+<article class="slide-card" id="slide-7" aria-labelledby="titre-7" hidden>
+  <p class="question-kicker">Exercice 4 · Intermédiaire <span class="pill">07 / 11</span></p>
+  <div class="prose">
+    <h2 id="titre-7">Construire les lignes d’un panier</h2>
+    <p>La commande 210 contient quatre plaques vertes (pièce 12, 1,50 € l’unité) et trois roues (pièce 30, 5 € l’unité). La cliente ajoute une quatrième roue avant de payer. Le magasin conserve une seule ligne par couple commande–pièce.</p>
+    <ol><li>Représentez le panier final sous forme de tableau avec les colonnes <code>order_id</code>, <code>piece_id</code>, <code>quantity</code> et <code>unit_price</code>.</li><li>Indiquez le nombre de lignes et le nombre total d’unités. Expliquez pourquoi ces deux nombres diffèrent.</li></ol>
+  </div>
+</article>
+<article class="slide-card" id="slide-8" aria-labelledby="titre-8" hidden>
+  <p class="question-kicker">Exercice 5 · Intermédiaire <span class="pill">08 / 11</span></p>
+  <div class="prose">
+    <h2 id="titre-8">Ajouter la brique BR-001 au catalogue</h2>
+    <p>Le magasin reçoit 100 briques rouges 2 × 4 de référence <code>BR-001</code> et fixe le prix à 0,50 € l’unité. Paul en achète cinq au cours de l’après-midi.</p>
+    <ol>
+      <li>À partir du diagramme, préparez la ligne du catalogue au moment de la réception. Indiquez la table, les colonnes et les valeurs.</li>
+      <li>Sur votre feuille, affectez la vente à la commande 211. Donnez les colonnes de la ligne qui permettront de retrouver la brique, le nombre vendu et le prix payé.</li>
+      <li>Le stock est mis à jour après le passage en caisse. Indiquez la nouvelle valeur du stock et expliquez pourquoi la quantité figurant sur le ticket reste cinq.</li>
+    </ol>
+  </div>
+</article>
+<article class="slide-card" id="slide-9" aria-labelledby="titre-9" hidden>
+  <p class="question-kicker">Exercice 6 · Intermédiaire <span class="pill">09 / 11</span></p>
+  <div class="prose">
+    <h2 id="titre-9">Rééditer un ticket après un changement de prix</h2>
+    <p>En avril, une cliente achète cinq plaques à 1,20 € l’unité et deux roues à 3,50 € l’unité. En mai, la plaque coûte 1,50 € et la roue 4 €. La cliente demande un duplicata de son ticket d’avril.</p>
+    <ol><li>Calculez le montant du ticket d’avril, puis celui qu’afficherait un calcul aux prix de mai. Chiffrez l’écart.</li><li>Pour rééditer le ticket, indiquez la table et les deux colonnes à lire pour chaque référence.</li><li>Expliquez ce que le magasin perdrait s’il conservait uniquement le tarif courant du catalogue.</li></ol>
+  </div>
+</article>
+<article class="slide-card" id="slide-10" aria-labelledby="titre-10" hidden>
+  <p class="question-kicker">Exercice 7 · Difficile · Synthèse <span class="pill">10 / 11</span></p>
+  <div class="prose">
+    <h2 id="titre-10">Reconstruire deux commandes depuis un export</h2>
+    <p>Un ancien logiciel répète les coordonnées du client sur chaque ligne de vente. Voici son export complet pour deux commandes.</p>
+    <div class="table-wrap" role="region" aria-label="Export des ventes, prix unitaires en euros" tabindex="0">
+    <table aria-label="Export des ventes, prix unitaires en euros">
+    <thead><tr><th scope="col">Commande</th><th scope="col">Client</th><th scope="col">Pièce</th><th scope="col">Qté</th><th scope="col">Prix payé (€)</th></tr></thead>
+    <tbody>
+      <tr><td>301</td><td>7 · Inès</td><td>10 · Brique</td><td>2</td><td>2,00</td></tr>
+      <tr><td>301</td><td>7 · Inès</td><td>30 · Roue</td><td>1</td><td>5,00</td></tr>
+      <tr><td>302</td><td>7 · Inès</td><td>10 · Brique</td><td>3</td><td>2,20</td></tr>
+    </tbody>
+    </table>
+    </div>
+    <ol><li>Répartissez les données dans les quatre tables du schéma. Vous pouvez limiter les colonnes aux informations fournies et choisir les identifiants des lignes de commande. Le catalogue actuel affiche la brique à 2,40 € et la roue à 5 €.</li><li>Pour chaque table, indiquez le nombre de lignes obtenues. Montrez comment un seul enregistrement de la brique peut servir aux deux commandes.</li><li>Reconstituez les deux tickets depuis votre modèle et vérifiez leurs montants avec l’export.</li></ol>
+  </div>
+</article>
+<article class="slide-card" id="slide-11" aria-labelledby="titre-11" hidden>
+  <p class="question-kicker">Exercice 8 · Difficile · Synthèse <span class="pill">11 / 11</span></p>
+  <div class="prose">
+    <h2 id="titre-11">Vérifier la commande de Paul avant facturation</h2>
+    <p>Paul (client 7) commande cinq briques <code>BR-001</code> à 0,50 € l’unité. Sa commande porte le numéro 401 et la brique a l’identifiant 10. À la caisse, deux scans successifs produisent les lignes ci-dessous. Le lendemain, le prix catalogue passe à 0,60 €.</p>
+    <div class="table-wrap" tabindex="0" role="region" aria-label="Lignes proposées par la caisse">
+      <table aria-label="Deux scans pour la commande 401">
+        <thead><tr><th scope="col">order_id</th><th scope="col">piece_id</th><th scope="col">quantity</th><th scope="col">unit_price (€)</th></tr></thead>
+        <tbody><tr><td>401</td><td>10</td><td>3</td><td>0,50</td></tr><tr><td>401</td><td>10</td><td>2</td><td>0,50</td></tr></tbody>
+      </table>
+    </div>
+    <ol>
+      <li>Représentez la commande et son lien avec Paul. Citez les clés qui permettent de passer du client à la brique achetée.</li>
+      <li>Le magasin autorise une seule ligne par couple commande–pièce. Proposez une écriture qui conserve les cinq unités et expliquez pourquoi créer un nouvel identifiant de ligne ne suffit pas à résoudre le doublon.</li>
+      <li>Calculez le montant du duplicata émis le lendemain. Justifiez le choix du prix et identifiez la colonne à consulter.</li>
+    </ol>
+    <div class="chapter-end"><a class="button primary" href="qcm-modele-relationnel.html">Passer au QCM →</a></div>
+  </div>
+</article>
+</div>
+<nav class="card-controls" aria-label="Navigation des cartes"><button class="button" id="previous" disabled>← Précédente</button><span class="page-number" id="page-number">01 / 11</span><button class="button primary" id="next">Suivante →</button></nav>
+</div></div></main>
+<footer class="site-footer"><span>Le labo SQL / CODA</span><a href="#1">Revenir au début du chapitre ↑</a></footer>
+<script src="assets/slides-relationnel.js" defer></script>
+</body></html>
