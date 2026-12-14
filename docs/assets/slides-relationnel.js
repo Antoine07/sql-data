@@ -119,6 +119,10 @@
     img.addEventListener('error', () => fallbackImage(img));
     if (img.complete && img.naturalWidth === 0) fallbackImage(img);
   });
+  const initialHash = location.hash;
   current = indexFromHash();
   setMode(reading);
+  if (reading && initialHash && current > 0) {
+    articles[current].scrollIntoView({ behavior: 'instant', block: 'start' });
+  }
 })();
