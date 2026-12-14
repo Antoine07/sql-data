@@ -1,5 +1,5 @@
--- Module 10 · Challenge final
--- Écrivez ici vos solutions. Lancez les blocs de modification dans une transaction.
+-- Module 12 · Challenge final
+-- Écrivez ici vos solutions. Testez les écritures DML dans une transaction InnoDB.
 
 -- Exercice 80
 -- Réalisez le tableau de bord du LEGO Store en répondant aux dix questions suivantes.

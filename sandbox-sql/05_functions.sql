@@ -1,5 +1,5 @@
--- Module 3 · Fonctions SQL
--- Écrivez ici vos solutions. Lancez les blocs de modification dans une transaction.
+-- Module 4 · Fonctions SQL
+-- Écrivez ici vos solutions. Testez les écritures DML dans une transaction InnoDB.
 
 -- Exercice 19
 -- Normaliser les noms des couleurs en minuscules.
@@ -22,7 +22,7 @@
 
 
 -- Exercice 24
--- Construire un libellé catalogue normalisé sous la forme `BR-001 - Brique rouge`, en combinant `TRIM`, `UPPER`, `INITCAP` et `CONCAT`.
+-- Construire un libellé catalogue normalisé sous la forme `BR-001 - Brique rouge`, en combinant `TRIM`, `UPPER`, `LOWER` et `CONCAT`.
 
 
 -- Exercice 25

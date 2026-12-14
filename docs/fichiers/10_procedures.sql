@@ -1,5 +1,5 @@
--- Module 8 · Procédures stockées et transactions
--- Écrivez ici vos solutions. Lancez les blocs de modification dans une transaction.
+-- Module 9 · Procédures stockées et transactions
+-- Écrivez ici vos solutions. Testez les écritures DML dans une transaction InnoDB.
 
 -- Exercice 63
 -- Créer une procédure modifiant le prix d'une pièce.
@@ -30,5 +30,5 @@
 
 
 -- Exercice 70
--- Simuler deux clients achetant simultanément la dernière unité d'une pièce, depuis deux sessions PostgreSQL. Reproduire le problème, puis le résoudre avec `SELECT ... FOR UPDATE` ou une mise à jour atomique conditionnée par le stock disponible. Vérifier qu'une seule opération réussit.
+-- Simuler deux clients achetant simultanément la dernière unité d'une pièce, depuis deux sessions MySQL. Reproduire le problème, puis le résoudre avec `SELECT ... FOR UPDATE` ou une mise à jour atomique conditionnée par le stock disponible. Vérifier qu'une seule opération réussit.
 

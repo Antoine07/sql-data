@@ -1,5 +1,5 @@
--- Module 2 · Contraintes et intégrité des données
--- Écrivez ici vos solutions. Lancez les blocs de modification dans une transaction.
+-- Module 3 · Contraintes et intégrité des données
+-- Écrivez ici vos solutions. Testez les écritures DML dans une transaction InnoDB.
 
 -- Exercice 10
 -- Interdire deux clients ayant la même adresse email.
@@ -26,7 +26,7 @@
 
 
 -- Exercice 16
--- Empêcher l'enregistrement de deux références identiques à la casse près, par exemple `BR-001` et `br-001`. Comparer une contrainte `UNIQUE` classique avec un index unique sur `LOWER(reference)`.
+-- Comparer une clé UNIQUE sur une référence avec deux collations, utf8mb4_0900_as_cs puis utf8mb4_0900_ai_ci. Prédire les résultats pour BR-001 et br-001.
 
 
 -- Exercice 17

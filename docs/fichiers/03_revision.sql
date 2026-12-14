@@ -1,5 +1,5 @@
--- Module 1 · Introduction et révisions SQL
--- Écrivez ici vos solutions. Lancez les blocs de modification dans une transaction.
+-- Module 2 · Introduction et révisions SQL
+-- Écrivez ici vos solutions. Testez les écritures DML dans une transaction InnoDB.
 
 -- Exercice 1
 -- Afficher toutes les pièces LEGO rouges.
@@ -34,5 +34,5 @@
 
 
 -- Exercice 9
--- Dans une transaction, augmenter de 15 % le prix des pièces rouges dont le stock est inférieur à 10. Vérifier les lignes modifiées avec `RETURNING`, puis annuler la modification avec `ROLLBACK`.
+-- Dans une transaction, augmenter de 15 % le prix des pièces rouges dont le stock est inférieur à 10. Vérifier les lignes modifiées avec un SELECT dans la même transaction, puis annuler la modification avec `ROLLBACK`.
 

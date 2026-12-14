@@ -1,5 +1,5 @@
--- Module 5 · Jointures internes et externes
--- Écrivez ici vos solutions. Lancez les blocs de modification dans une transaction.
+-- Module 6 · Jointures internes et externes
+-- Écrivez ici vos solutions. Testez les écritures DML dans une transaction InnoDB.
 
 -- Exercice 36
 -- Afficher les commandes avec le nom du client.
@@ -30,7 +30,7 @@
 
 
 -- Exercice 43
--- Comparer avec un `FULL OUTER JOIN` les pièces vendues en janvier et en février, y compris celles vendues un seul des deux mois.
+-- Comparer par agrégation conditionnelle les pièces vendues en janvier et en février, y compris celles vendues un seul des deux mois.
 
 
 -- Exercice 44

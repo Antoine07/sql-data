@@ -1,5 +1,5 @@
--- Module 7 · Vues SQL
--- Écrivez ici vos solutions. Lancez les blocs de modification dans une transaction.
+-- Module 8 · Vues SQL
+-- Écrivez ici vos solutions. Testez les écritures DML dans une transaction InnoDB.
 
 -- Exercice 55
 -- Créer une vue `v_stock_critique`.
@@ -18,7 +18,7 @@
 
 
 -- Exercice 59
--- Modifier une ligne de commande et observer son effet sur une vue classique puis sur une vue matérialisée.
+-- Comparer une vue agrégée et une copie de son résultat dans une table temporaire. Modifier une ligne en transaction, mesurer l’écart, puis annuler.
 
 
 -- Exercice 60
@@ -26,9 +26,9 @@
 
 
 -- Exercice 61
--- Créer une vue `v_catalogue_public` exposant uniquement les informations commerciales des pièces disponibles. Créer un rôle de lecture et lui accorder l'accès à la vue sans lui donner accès directement aux tables.
+-- Créer v_catalogue_public avec les colonnes commerciales et un filtre stock > 0. Déterminer si la vue est modifiable dans information_schema.views et utiliser WITH CHECK OPTION pour protéger son filtre.
 
 
 -- Exercice 62
--- Créer une vue matérialisée des ventes mensuelles par couleur, ajouter un index unique sur le mois et la couleur, puis simuler une nouvelle vente. Comparer les résultats avant et après `REFRESH MATERIALIZED VIEW`, puis tester le rafraîchissement concurrent.
+-- Créer une synthèse mensuelle par couleur avec une clé primaire (mois, couleur). Écrire un rafraîchissement transactionnel. Interrompre le rafraîchissement après DELETE avec ROLLBACK et vérifier que les lignes restent présentes.
 

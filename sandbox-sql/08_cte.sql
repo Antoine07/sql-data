@@ -1,5 +1,5 @@
--- Module 6 · CTE et décomposition des requêtes
--- Écrivez ici vos solutions. Lancez les blocs de modification dans une transaction.
+-- Module 7 · CTE et décomposition des requêtes
+-- Écrivez ici vos solutions. Testez les écritures DML dans une transaction InnoDB.
 
 -- Exercice 47
 -- Calculer le montant de chaque commande dans une CTE.
@@ -50,5 +50,5 @@
 -- 
 -- Calculer le chiffre d'affaires de chaque mois, le chiffre d'affaires du mois précédent et le taux d'évolution mensuel. Identifier les mois dont le chiffre d'affaires dépasse la moyenne mensuelle mais dont les ventes sont en baisse par rapport au mois précédent.
 -- 
--- Utiliser trois CTE : calendrier mensuel avec `generate_series`, chiffre d'affaires mensuel (y compris les mois sans vente), puis calcul des évolutions avec `LAG()`. Traiter les divisions par zéro et le premier mois sans historique.
+-- Utiliser trois CTE : calendrier mensuel avec WITH RECURSIVE, chiffre d'affaires mensuel (y compris les mois sans vente), puis calcul des évolutions avec `LAG()`. Traiter les divisions par zéro et le premier mois sans historique.
 

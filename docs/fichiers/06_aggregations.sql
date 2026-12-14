@@ -1,5 +1,5 @@
--- Module 4 · Agrégations et statistiques
--- Écrivez ici vos solutions. Lancez les blocs de modification dans une transaction.
+-- Module 5 · Agrégations et statistiques
+-- Écrivez ici vos solutions. Testez les écritures DML dans une transaction InnoDB.
 
 -- Exercice 27
 -- Compter le nombre de références par couleur.
@@ -30,7 +30,7 @@
 
 
 -- Exercice 34
--- Calculer, par mois, le nombre total de commandes, le nombre de commandes payées ou expédiées, le nombre d'annulations et le taux d'annulation. Utiliser des agrégations conditionnelles avec `FILTER` ou `CASE WHEN`.
+-- Calculer, par mois, le nombre total de commandes, le nombre de commandes payées ou expédiées, le nombre d'annulations et le taux d'annulation. Utiliser des agrégations conditionnelles avec `CASE WHEN`.
 
 
 -- Exercice 35
