@@ -14,9 +14,10 @@ docker compose exec mysql mysql -u atelier -p lego_store</code></pre>
 <p>Le mot de passe de l’utilisateur <code>atelier</code> est <code>atelier</code>. Depuis le client MySQL, vérifiez l’installation.</p>
 <pre class="sql"><code>SELECT VERSION(), DATABASE();
 SHOW TABLES;
-SHOW CREATE TABLE lignes_commande;
-SELECT COUNT(*) AS pieces FROM pieces;</code></pre>
+SHOW CREATE TABLE order_items;
+SELECT COUNT(*) AS pieces FROM parts;</code></pre>
 <p>Résultat attendu : 50 pièces. <a href="http://127.0.0.1:8080/?server=mysql&amp;username=atelier&amp;db=lego_store">Adminer</a> sélectionne le serveur <code>mysql</code>, l’utilisateur <code>atelier</code> et la base <code>lego_store</code>. Depuis un client installé sur l’hôte, connectez-vous à <code>127.0.0.1:3307</code>. Les ports hôte peuvent être changés avec <code>LEGO_MYSQL_PORT</code>, <code>LEGO_ADMINER_PORT</code> ou <code>LEGO_JUPYTER_PORT</code>.</p>
+<p>Si votre volume MySQL provient de la version avec des noms de tables français, exécutez une fois <code>source /atelier/migrations/english_table_names.sql</code> dans le client MySQL avant le cours. Cette opération renomme ensemble les huit tables de <code>lego_store</code> et <code>atelier_csv</code> en conservant leurs données. Si vous avez créé les vues ou procédures des exercices sur ce volume, recréez leurs définitions avec les nouveaux noms. Une installation neuve utilise directement les noms anglais.</p>
 <p>Pour arrêter tout l’atelier, utilisez <code>docker compose stop</code>. MySQL initialise un volume dédié lors du premier démarrage. Reconstruire l’image JupyterLab conserve les données. Le premier téléchargement des images nécessite une connexion.</p>
 </div></article><article class="slide-card" id="slide-2" aria-labelledby="titre-2" hidden><p class="question-kicker">Atelier / ETL <span class="pill">02 / 5</span></p><div class="prose"><h2 id="titre-2">Charger les CSV avec JupyterLab</h2><p>Ouvrez <a href="http://127.0.0.1:8888/lab/tree/01_import_csv.ipynb">le notebook d’import</a> et choisissez <strong>Run → Run All Cells</strong>. L’accès est local et sans jeton. Le notebook type les valeurs des CSV, les charge en tables temporaires, puis insère ou met à jour les enregistrements par identifiant dans une transaction. Une erreur de contrainte annule le lot. Rejouez le notebook et vérifiez les résultats dans Adminer.</p>
 <div class="table-wrap" tabindex="0"><table>
@@ -28,19 +29,19 @@ SELECT COUNT(*) AS pieces FROM pieces;</code></pre>
 </thead>
 <tbody>
 <tr>
-<td>clients</td>
+<td><code>customers</code></td>
 <td style="text-align: right;">300</td>
 </tr>
 <tr>
-<td>pieces</td>
+<td><code>parts</code></td>
 <td style="text-align: right;">120</td>
 </tr>
 <tr>
-<td>commandes</td>
+<td><code>orders</code></td>
 <td style="text-align: right;">1 500</td>
 </tr>
 <tr>
-<td>lignes_commande</td>
+<td><code>order_items</code></td>
 <td style="text-align: right;">6 000</td>
 </tr>
 </tbody>
@@ -50,7 +51,8 @@ SELECT COUNT(*) AS pieces FROM pieces;</code></pre>
 <pre class="text"><code>source /atelier/08_cte.sql</code></pre>
 <p>Le jeu initial contient 100 clients, 50 pièces, 250 commandes et 1 000 lignes. Le CA des 191 commandes payées ou expédiées vaut 3 193,39 € HT. Les essais d’écriture métier utilisent START TRANSACTION et ROLLBACK. Réalisez les essais DDL sur des objets de démonstration : de nombreuses instructions de structure provoquent une validation implicite. Pour observer deux réservations concurrentes, suivez le <a href="concurrence.html">protocole à deux terminaux</a>.</p>
 <p>Le chapitre <a href="module-12.html">Documents JSON avec MySQL</a> utilise la base <code>lego_store</code>. Gardez la même session du client MySQL pour créer les tickets de démonstration, interroger leurs lignes et comparer les plans d’exécution.</p>
-</div></article><article class="slide-card" id="slide-4" aria-labelledby="titre-4" hidden><p class="question-kicker">Guide de l’atelier <span class="pill">04 / 5</span></p><div class="prose"><h2 id="titre-4">Animer les deux jours</h2><p>Jour 1 (7 h) — modélisation 1 h, révisions et transactions 1 h, contraintes 1 h, fonctions 1 h, agrégations 1 h 30 et jointures 1 h 30. Faites justifier une clé candidate, une règle d’intégrité et le grain de chaque agrégat.</p>
+</div></article><article class="slide-card" id="slide-4" aria-labelledby="titre-4" hidden><p class="question-kicker">Guide de l’atelier <span class="pill">04 / 5</span></p><div class="prose"><h2 id="titre-4">Animer les deux jours</h2><p>Chaque chapitre du cours commence par trois exercices faciles sur le jeu initial. Consacrez-leur ensemble cinq à dix minutes pour réactiver les acquis. La démonstration prépare ensuite les exercices intermédiaires. Pour terminer, choisissez un exercice difficile qui demande de vérifier le résultat ou de justifier un choix.</p>
+<p>Jour 1 (7 h) — modélisation 1 h, révisions et transactions 1 h, contraintes 1 h, fonctions 1 h, agrégations 1 h 30 et jointures 1 h 30. Faites justifier une clé candidate, une règle d’intégrité et le grain de chaque agrégat.</p>
 <p>Jour 2 (7 h) — CTE 1 h 15, vues 1 h, procédures et concurrence 1 h 15, index 1 h 15, documents JSON avec MySQL 1 h et restitution 1 h 15. Les exercices 52, 54, 59, 68, 70, 77, 87 et 88 préparent le challenge 80. Les autres exercices permettent d’adapter le rythme du groupe.</p>
 </div></article><article class="slide-card" id="slide-5" aria-labelledby="titre-5" hidden><p class="question-kicker">Téléchargements <span class="pill">05 / 5</span></p><div class="prose"><h2 id="titre-5">Fichiers SQL</h2><div id="fichiers"><a class="source-link" href="fichiers/01_schema.sql" download>01_schema.sql ↓</a><a class="source-link" href="fichiers/02_data.sql" download>02_data.sql ↓</a><p><a class="source-link" href="fichiers/03_revision.sql" download>revision · feuille ↓</a></p><p><a class="source-link" href="fichiers/04_constraints.sql" download>constraints · feuille ↓</a></p><p><a class="source-link" href="fichiers/05_functions.sql" download>functions · feuille ↓</a></p><p><a class="source-link" href="fichiers/06_aggregations.sql" download>aggregations · feuille ↓</a></p><p><a class="source-link" href="fichiers/07_joins.sql" download>joins · feuille ↓</a></p><p><a class="source-link" href="fichiers/08_cte.sql" download>cte · feuille ↓</a></p><p><a class="source-link" href="fichiers/09_views.sql" download>views · feuille ↓</a></p><p><a class="source-link" href="fichiers/10_procedures.sql" download>procedures · feuille ↓</a></p><p><a class="source-link" href="fichiers/11_optimization.sql" download>optimization · feuille ↓</a></p><p><a class="source-link" href="fichiers/12_challenge.sql" download>challenge · feuille ↓</a></p><p><a class="source-link" href="fichiers/13_modelisation.sql" download>modelisation · feuille ↓</a></p><p><a class="source-link" href="fichiers/14_documents_json.sql" download>documents_json · feuille ↓</a></p></div></div><div class="chapter-end"><a class="button primary" href="module-11.html">Ouvrir le premier module →</a></div></article></div><nav class="card-controls" aria-label="Navigation des slides"><button class="button" id="previous" disabled>← Précédente</button><span class="page-number" id="page-number" aria-hidden="true">01 / 5</span><button class="button primary" id="next">Suivante →</button></nav></div></div></main><footer class="site-footer"><span>Le labo SQL / CODA</span><a href="index.html">Retour au parcours ↑</a></footer>
 <script src="assets/slides.js" defer></script></body></html>
