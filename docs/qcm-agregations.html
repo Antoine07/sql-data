@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QCM — Agrégations · Le labo SQL</title>
+<link rel="stylesheet" href="assets/site.css"><link rel="stylesheet" href="assets/slides.css"><link rel="stylesheet" href="assets/lego.css">
+</head><body class="quiz-page"><a class="skip-link" href="#contenu">Aller au contenu</a>
+<header class="site-header"><a class="brand" href="index.html"><span class="brand-icon" aria-hidden="true">s.</span> Le labo SQL <span class="brand-course">/ CODA</span></a><a class="back-link" href="index.html">← Le parcours</a></header>
+<main class="learning-main problems-page" id="contenu">
+<div class="course-intro"><p class="eyebrow">Chapitre 4 · QCM</p><h1>Agrégations</h1></div>
+<noscript><p>Activez JavaScript pour valider chaque question et obtenir votre score.</p></noscript>
+<form id="chapter-quiz" class="qcm-review">
+  <p id="quiz-progress" class="question-kicker" aria-live="polite">Question 1 sur 4</p>
+  <fieldset class="qcm-question" data-answer="3" data-explanation="COUNT(*) compte les lignes du catalogue.">
+  <legend tabindex="-1">Quel agrégat compte les références ?</legend>
+  <div class="qcm-options">
+<label class="qcm-choice"><input type="radio" name="question-1" value="1" required><span>SUM(stock)</span></label>
+<label class="qcm-choice"><input type="radio" name="question-1" value="2" required><span>AVG(price)</span></label>
+<label class="qcm-choice"><input type="radio" name="question-1" value="3" required><span>COUNT(*)</span></label>
+  </div>
+</fieldset>
+<fieldset class="qcm-question" data-answer="2" data-explanation="HAVING filtre les résultats des groupes." hidden disabled>
+  <legend tabindex="-1">Où filtrer un groupe dont le total dépasse 30 € ?</legend>
+  <div class="qcm-options">
+<label class="qcm-choice"><input type="radio" name="question-2" value="1" required><span>ORDER BY</span></label>
+<label class="qcm-choice"><input type="radio" name="question-2" value="2" required><span>HAVING</span></label>
+<label class="qcm-choice"><input type="radio" name="question-2" value="3" required><span>WHERE</span></label>
+  </div>
+</fieldset>
+<fieldset class="qcm-question" data-answer="1" data-explanation="Chaque quantité est multipliée par son prix historique." hidden disabled>
+  <legend tabindex="-1">Quelle expression reconstitue un ticket ?</legend>
+  <div class="qcm-options">
+<label class="qcm-choice"><input type="radio" name="question-3" value="1" required><span>SUM(quantity * unit_price)</span></label>
+<label class="qcm-choice"><input type="radio" name="question-3" value="2" required><span>SUM(unit_price)</span></label>
+<label class="qcm-choice"><input type="radio" name="question-3" value="3" required><span>COUNT(quantity)</span></label>
+  </div>
+</fieldset>
+<fieldset class="qcm-question" data-answer="3" data-explanation="MIN retourne la plus petite valeur." hidden disabled>
+  <legend tabindex="-1">Quel calcul retourne le plus petit prix ?</legend>
+  <div class="qcm-options">
+<label class="qcm-choice"><input type="radio" name="question-4" value="1" required><span>MAX(price)</span></label>
+<label class="qcm-choice"><input type="radio" name="question-4" value="2" required><span>AVG(price)</span></label>
+<label class="qcm-choice"><input type="radio" name="question-4" value="3" required><span>MIN(price)</span></label>
+  </div>
+</fieldset>
+  <p id="quiz-status" role="status"></p>
+  <button class="button primary" id="validate-answer" type="submit">Valider ma réponse</button>
+  <button class="button primary" id="next-question" type="button" hidden>Question suivante →</button>
+</form>
+<section id="quiz-result" class="slide-card" hidden><h2 tabindex="-1">Votre score</h2>
+  <button type="button" class="button" id="retry-quiz">Recommencer</button></section>
+<p><a href="agregations.html">Revoir le cours</a></p>
+</main><footer class="site-footer"><span>Le labo SQL / CODA</span><a href="index.html">Le parcours ↑</a></footer><script src="assets/qcm.js" defer></script></body></html>

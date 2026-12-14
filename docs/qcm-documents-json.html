@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QCM — Introduction au modèle documentaire dans MySQL · Le labo SQL</title>
+<link rel="stylesheet" href="assets/site.css"><link rel="stylesheet" href="assets/slides.css"><link rel="stylesheet" href="assets/lego.css">
+</head><body class="quiz-page"><a class="skip-link" href="#contenu">Aller au contenu</a>
+<header class="site-header"><a class="brand" href="index.html"><span class="brand-icon" aria-hidden="true">s.</span> Le labo SQL <span class="brand-course">/ CODA</span></a><a class="back-link" href="index.html">← Le parcours</a></header>
+<main class="learning-main problems-page" id="contenu">
+<div class="course-intro"><p class="eyebrow">Chapitre 10 · QCM</p><h1>Introduction au modèle documentaire dans MySQL</h1></div>
+<noscript><p>Activez JavaScript pour valider chaque question et obtenir votre score.</p></noscript>
+<form id="chapter-quiz" class="qcm-review">
+  <p id="quiz-progress" class="question-kicker" aria-live="polite">Question 1 sur 4</p>
+  <fieldset class="qcm-question" data-answer="3" data-explanation="Le type JSON impose un document JSON syntaxiquement valide.">
+  <legend tabindex="-1">Quel type de colonne vérifie que le contenu est un document JSON valide ?</legend>
+  <div class="qcm-options">
+<label class="qcm-choice"><input type="radio" name="question-1" value="1" required><span>VARCHAR sans contrôle</span></label>
+<label class="qcm-choice"><input type="radio" name="question-1" value="2" required><span>DATE</span></label>
+<label class="qcm-choice"><input type="radio" name="question-1" value="3" required><span>JSON</span></label>
+  </div>
+</fieldset>
+<fieldset class="qcm-question" data-answer="2" data-explanation="-&gt;&gt; extrait le texte sans guillemets JSON." hidden disabled>
+  <legend tabindex="-1">Que renvoie -&gt;&gt; pour une propriété chaîne ?</legend>
+  <div class="qcm-options">
+<label class="qcm-choice"><input type="radio" name="question-2" value="1" required><span>Un index de jointure</span></label>
+<label class="qcm-choice"><input type="radio" name="question-2" value="2" required><span>Son texte sans guillemets JSON</span></label>
+<label class="qcm-choice"><input type="radio" name="question-2" value="3" required><span>La table entière</span></label>
+  </div>
+</fieldset>
+<fieldset class="qcm-question" data-answer="1" data-explanation="JSON_CONTAINS recherche une valeur JSON dans le document." hidden disabled>
+  <legend tabindex="-1">Quelle fonction teste la présence d’une étiquette ?</legend>
+  <div class="qcm-options">
+<label class="qcm-choice"><input type="radio" name="question-3" value="1" required><span>JSON_CONTAINS</span></label>
+<label class="qcm-choice"><input type="radio" name="question-3" value="2" required><span>JSON_LENGTH uniquement</span></label>
+<label class="qcm-choice"><input type="radio" name="question-3" value="3" required><span>JSON_SET</span></label>
+  </div>
+</fieldset>
+<fieldset class="qcm-question" data-answer="3" data-explanation="JSON_SET renvoie une copie ; UPDATE est nécessaire pour la conserver." hidden disabled>
+  <legend tabindex="-1">Comment conserver une modification produite par JSON_SET ?</legend>
+  <div class="qcm-options">
+<label class="qcm-choice"><input type="radio" name="question-4" value="1" required><span>Faire seulement SELECT JSON_SET</span></label>
+<label class="qcm-choice"><input type="radio" name="question-4" value="2" required><span>Ajouter un ORDER BY</span></label>
+<label class="qcm-choice"><input type="radio" name="question-4" value="3" required><span>Affecter le résultat à la colonne avec UPDATE</span></label>
+  </div>
+</fieldset>
+  <p id="quiz-status" role="status"></p>
+  <button class="button primary" id="validate-answer" type="submit">Valider ma réponse</button>
+  <button class="button primary" id="next-question" type="button" hidden>Question suivante →</button>
+</form>
+<section id="quiz-result" class="slide-card" hidden><h2 tabindex="-1">Votre score</h2>
+  <button type="button" class="button" id="retry-quiz">Recommencer</button></section>
+<p><a href="documents-json.html">Revoir le cours</a></p>
+</main><footer class="site-footer"><span>Le labo SQL / CODA</span><a href="index.html">Le parcours ↑</a></footer><script src="assets/qcm.js" defer></script></body></html>

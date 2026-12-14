@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+
+<html lang="fr"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><meta content="#f7f8f2" name="theme-color"/><title>Introduction au modèle documentaire dans MySQL · Le labo SQL</title>
+<link href="assets/site.css" rel="stylesheet"/><link href="assets/slides.css" rel="stylesheet"/><link href="assets/lego.css" rel="stylesheet"/>
+<noscript><style>.slide-card[hidden]{display:block!important}.slide-card{margin-bottom:24px}.card-controls,.deck-toolbar,.progress-line,progress,.qcm-submit{display:none!important}</style></noscript></head>
+<body class="deck-page reading-mode"><a class="skip-link" href="#contenu">Aller au contenu</a>
+<header class="site-header"><a class="brand" href="index.html"><span aria-hidden="true" class="brand-icon">s.</span> Le labo SQL <span class="brand-course">/ CODA</span></a><nav aria-label="Navigation principale" class="header-actions"><a class="back-link" href="index.html">← Le parcours</a><button aria-label="Plein écran" class="icon-button" id="fullscreen">⤢</button></nav></header>
+<main class="learning-main" id="contenu"><div class="page-heading"><div><p class="eyebrow">Chapitre 10</p><h1>Introduction au modèle documentaire dans MySQL</h1><p>Interroger et modifier les propriétés variables de pièces décrites en JSON.</p></div><span class="chapter-count">11 cartes</span></div>
+<div class="deck-toolbar"><div aria-label="Mode d’affichage" class="mode-switch" role="group"><button aria-pressed="false" id="mode-slides">Slides</button><button aria-pressed="true" id="mode-reading">Lecture continue</button></div><div class="toolbar-actions"><a class="text-button" href="documents-json.html#slide-4">Lire les exercices</a><button class="text-button" id="print">Imprimer / PDF ↗</button><button aria-controls="outline" aria-expanded="false" class="text-button mobile-only" id="toggle-outline">Sommaire ☰</button></div></div>
+<div class="progress-line"><span aria-live="polite" id="position" role="status">Slide 1 sur 11</span><span id="progress-label">9 %</span></div><progress aria-label="Progression du chapitre" id="progress" max="11" value="1"></progress>
+<div class="learning-layout">
+<aside class="sidebar" id="outline"><p class="sidebar-title">Dans ce chapitre</p>
+<nav aria-label="Sommaire du chapitre" class="slide-list"><a class="slide-link" data-slide-link="1" href="#slide-1"><small>01</small><span>Associer un document à une référence</span></a>
+<a class="slide-link" data-slide-link="2" href="#slide-2"><small>02</small><span>Lire une propriété et en modifier une copie</span></a>
+<a class="slide-link" data-slide-link="3" href="#slide-3"><small>03</small><span>Chercher et enrichir un tableau</span></a>
+<a class="slide-link" data-slide-link="4" href="#slide-4"><small>04</small><span>Exercice 1 · Lire les types de pièces</span></a>
+<a class="slide-link" data-slide-link="5" href="#slide-5"><small>05</small><span>Exercice 2 · Rechercher les briques rouges</span></a>
+<a class="slide-link" data-slide-link="6" href="#slide-6"><small>06</small><span>Exercice 3 · Comparer des nombres JSON</span></a>
+<a class="slide-link" data-slide-link="7" href="#slide-7"><small>07</small><span>Exercice 4 · Tester une mise à jour</span></a>
+<a class="slide-link" data-slide-link="8" href="#slide-8"><small>08</small><span>Exercice 5 · Filtrer sur une étiquette</span></a>
+<a class="slide-link" data-slide-link="9" href="#slide-9"><small>09</small><span>Exercice 6 · Ajouter un diamètre en prévisualisation</span></a>
+<a class="slide-link" data-slide-link="10" href="#slide-10"><small>10</small><span>Exercice 7 · Ajouter puis retrouver une étiquette</span></a>
+<a class="slide-link" data-slide-link="11" href="#slide-11"><small>11</small><span>Exercice 8 · Contrôler la couverture documentaire</span></a></nav>
+<p class="side-note">Atelier MySQL 8.0.16+. Chargez le jeu une fois dans une base de formation neuve, puis sélectionnez <code>lego_course</code>.</p><a download="" href="atelier/lego-course.sql">Jeu de données MySQL ↓</a></aside><div class="content-column"><div id="slides">
+<article aria-labelledby="titre-1" class="slide-card" id="slide-1">
+<p class="question-kicker">Cours · Principe <span class="pill">01 / 11</span></p>
+<div class="prose"><h2 id="titre-1">Associer un document à une référence</h2><p class="business-goal"><strong>Question métier :</strong> Comment stocker les caractéristiques propres à chaque type de pièce ?</p>
+<p>Le catalogue relationnel garde une identité et un prix pour chaque pièce. Dans piece_documents, une colonne JSON accueille les propriétés spécifiques. Une brique a des tenons, une roue un diamètre.</p>
+<pre class="sql"><code><span class="sql-keyword">SELECT</span> piece_id, properties
+<span class="sql-keyword">FROM</span> piece_documents
+<span class="sql-keyword">WHERE</span> piece_id <span class="sql-keyword">IN</span> (<span class="sql-number">10</span>, <span class="sql-number">30</span>)
+<span class="sql-keyword">ORDER</span> <span class="sql-keyword">BY</span> piece_id;</code></pre>
+<p>Les deux documents ont type et color. Seule la roue a diameter_mm. Le lien piece_id conserve l’intégrité avec le catalogue.</p>
+<div class="guided-example"><h3>Une cinquième table, pas une nouvelle base</h3><p>piece_documents.piece_id est à la fois PK et FK vers pieces.id : une pièce a zéro ou un document. Le JSON ne remplace ni les clés ni les prix relationnels. MySQL reste un SGBD relationnel ; on utilise ici une approche documentaire hybride.</p></div>
+<p><strong>Parcours conseillé :</strong> lire les trois cartes de cours, réaliser les exercices 1 et 2, puis choisir un ou deux exercices intermédiaires parmi les exercices 3 à 6. Les exercices 7 et 8 sont des défis facultatifs.</p>
+</div>
+</article>
+<article aria-labelledby="titre-2" class="slide-card" id="slide-2">
+<p class="question-kicker">Cours · Syntaxe <span class="pill">02 / 11</span></p>
+<div class="prose"><h2 id="titre-2">Lire une propriété et en modifier une copie</h2>
+<p>La flèche -&gt;&gt; extrait une valeur sous forme de texte. JSON_SET retourne un document modifié. Un SELECT permet de le prévisualiser avant de choisir de l’écrire.</p>
+<pre class="sql"><code><span class="sql-keyword">SELECT</span> piece_id, properties<span class="sql-operator">-&gt;&gt;</span><span class="sql-string">'</span><span class="sql-string">$.type</span><span class="sql-string">'</span> <span class="sql-keyword">AS</span> piece_type,
+       JSON_SET(properties, <span class="sql-string">'</span><span class="sql-string">$.color</span><span class="sql-string">'</span>, <span class="sql-string">'</span><span class="sql-string">green</span><span class="sql-string">'</span>) <span class="sql-keyword">AS</span> preview
+<span class="sql-keyword">FROM</span> piece_documents
+<span class="sql-keyword">WHERE</span> piece_id <span class="sql-operator">=</span> <span class="sql-number">10</span>;</code></pre>
+<p>Le chemin $.color part de la racine du document. La prévisualisation contient green. Le document stocké conserve red tant qu’aucun UPDATE ne l’a remplacé. La couleur existe également dans pieces.color : en production, éviter de dupliquer cette donnée ou prévoir sa synchronisation. Les changements de document dans ces exercices sont provisoires.</p>
+<div class="guided-example"><h3>Texte, nombre et propriété absente</h3><pre class="sql"><code><span class="sql-keyword">SELECT</span> piece_id, properties<span class="sql-operator">-&gt;</span><span class="sql-string">'</span><span class="sql-string">$.type</span><span class="sql-string">'</span> <span class="sql-keyword">AS</span> json_type, properties<span class="sql-operator">-&gt;&gt;</span><span class="sql-string">'</span><span class="sql-string">$.type</span><span class="sql-string">'</span> <span class="sql-keyword">AS</span> text_type <span class="sql-keyword">FROM</span> piece_documents;
+<span class="sql-keyword">SELECT</span> piece_id, <span class="sql-function">CAST</span>(properties<span class="sql-operator">-&gt;&gt;</span><span class="sql-string">'</span><span class="sql-string">$.studs</span><span class="sql-string">'</span> <span class="sql-keyword">AS</span> <span class="sql-keyword">UNSIGNED</span>) <span class="sql-keyword">AS</span> studs <span class="sql-keyword">FROM</span> piece_documents <span class="sql-keyword">ORDER</span> <span class="sql-keyword">BY</span> piece_id;</code></pre><p>Le premier extrait JSON conserve les guillemets d’une chaîne ; le second les retire. Pour les tenons : 10→8, 21→1, 30→NULL. CAST rend explicite la comparaison numérique.</p></div>
+</div>
+</article>
+<article aria-labelledby="titre-3" class="slide-card" id="slide-3">
+<p class="question-kicker">Cours · Exemple commenté <span class="pill">03 / 11</span></p>
+<div class="prose"><h2 id="titre-3">Chercher et enrichir un tableau</h2>
+<p>La propriété tags contient une liste de chaînes. JSON_CONTAINS teste la présence d’une valeur JSON ; JSON_ARRAY_APPEND ajoute un élément à un tableau existant.</p>
+<pre class="sql"><code><span class="sql-keyword">SELECT</span> piece_id,
+       JSON_ARRAY_APPEND(properties, <span class="sql-string">'</span><span class="sql-string">$.tags</span><span class="sql-string">'</span>, <span class="sql-string">'</span><span class="sql-string">display</span><span class="sql-string">'</span>) <span class="sql-keyword">AS</span> preview
+<span class="sql-keyword">FROM</span> piece_documents
+<span class="sql-keyword">WHERE</span> JSON_CONTAINS(properties, JSON_QUOTE(<span class="sql-string">'</span><span class="sql-string">vehicle</span><span class="sql-string">'</span>), <span class="sql-string">'</span><span class="sql-string">$.tags</span><span class="sql-string">'</span>);</code></pre>
+<p>Le document de la roue est sélectionné. JSON_QUOTE construit la chaîne JSON attendue par JSON_CONTAINS. La copie contient désormais vehicle et display.</p>
+<div class="guided-example"><h3>Modifier seulement une copie</h3><p>JSON_ARRAY_APPEND et JSON_SET renvoient un document ; SELECT ne modifie pas la base. Pour l’enregistrer, UPDATE doit affecter ce résultat à properties. Les tableaux tags du jeu initial existent ; en dehors de ce jeu, il faut aussi prévoir le cas d’un tableau absent.</p></div>
+<section class="active-practice"><h3>Pause active · 3 à 5 minutes</h3><p><strong>1. Prédire avant d’exécuter</strong></p><p>Quel texte est retourné pour la roue 30 ?</p><pre class="sql"><code><span class="sql-keyword">SELECT</span> properties-&gt;&gt;<span class="sql-string">'$.type'</span> <span class="sql-keyword">FROM</span> piece_documents <span class="sql-keyword">WHERE</span> piece_id = <span class="sql-number">30</span>;</code></pre><p><strong>2. Déboguer</strong></p><p>Le document de la roue contient diameter_mm, pas diameter. Corrigez le chemin.</p><pre class="sql"><code><span class="sql-keyword">SELECT</span> properties-&gt;&gt;<span class="sql-string">'$.diameter'</span> <span class="sql-keyword">FROM</span> piece_documents <span class="sql-keyword">WHERE</span> piece_id = <span class="sql-number">30</span>;</code></pre><p class="practice-note">Notez votre raisonnement avant de comparer avec le formateur. Les exemples utilisent le jeu initial ; les instructions volontairement erronées ou les créations d’objets sont à analyser sur papier.</p></section></div>
+</article>
+<article aria-labelledby="titre-4" class="slide-card" id="slide-4">
+<p class="question-kicker">Exercice 1 · Facile  <span class="priority essential">Essentiel</span> <span class="pill">04 / 11</span></p>
+<div class="prose"><h2 id="titre-4">Lire les types de pièces</h2>
+<h3>Énoncé</h3>
+<p>Affichez piece_id et le type textuel de chaque document, triés par identifiant.</p>
+<details class="hint"><summary>Indice 1 · Raisonnement</summary><p>Consultez le chemin $.type.</p></details>
+<details class="hint"><summary>Indice 2 · Point de départ SQL</summary><pre class="sql"><code><span class="sql-keyword">SHOW</span> <span class="sql-keyword">COLUMNS</span> <span class="sql-keyword">FROM</span> piece_documents;</code></pre></details>
+
+</div>
+</article>
+<article aria-labelledby="titre-5" class="slide-card" id="slide-5">
+<p class="question-kicker">Exercice 2 · Facile  <span class="priority essential">Essentiel</span> <span class="pill">05 / 11</span></p>
+<div class="prose"><h2 id="titre-5">Rechercher les briques rouges</h2>
+<h3>Énoncé</h3>
+<p>Retournez les identifiants dont les propriétés type et color valent respectivement brick et red.</p>
+<details class="hint"><summary>Indice 1 · Raisonnement</summary><p>Les deux conditions doivent porter sur le même document.</p></details>
+<details class="hint"><summary>Indice 2 · Point de départ SQL</summary><pre class="sql"><code><span class="sql-keyword">SELECT</span> properties <span class="sql-keyword">FROM</span> piece_documents <span class="sql-keyword">WHERE</span> piece_id <span class="sql-operator">=</span> <span class="sql-number">10</span>;</code></pre></details>
+
+</div>
+</article>
+<article aria-labelledby="titre-6" class="slide-card" id="slide-6">
+<p class="question-kicker">Exercice 3 · Intermédiaire  <span class="priority consolidation">Consolidation</span> <span class="pill">06 / 11</span></p>
+<div class="prose"><h2 id="titre-6">Comparer des nombres JSON</h2>
+<h3>Énoncé</h3>
+<p>Listez les pièces ayant au moins quatre tenons. Convertissez explicitement la valeur extraite en entier avant la comparaison.</p>
+<details class="hint"><summary>Indice 1 · Raisonnement</summary><p>Une propriété absente renvoie NULL.</p></details>
+<details class="hint"><summary>Indice 2 · Point de départ SQL</summary><pre class="sql"><code><span class="sql-keyword">SELECT</span> properties <span class="sql-keyword">FROM</span> piece_documents <span class="sql-keyword">ORDER</span> <span class="sql-keyword">BY</span> piece_id;</code></pre></details>
+
+</div>
+</article>
+<article aria-labelledby="titre-7" class="slide-card" id="slide-7">
+<p class="question-kicker">Exercice 4 · Intermédiaire  <span class="priority consolidation">Consolidation</span> <span class="pill">07 / 11</span></p>
+<div class="prose"><h2 id="titre-7">Tester une mise à jour</h2>
+<h3>Énoncé</h3>
+<p>Modifiez provisoirement la couleur du document 10 en blue. Vérifiez la propriété puis annulez.</p>
+<details class="hint"><summary>Indice 1 · Raisonnement</summary><p>Affectez le document renvoyé par JSON_SET à la colonne.</p></details>
+<details class="hint"><summary>Indice 2 · Point de départ SQL</summary><pre class="sql"><code><span class="sql-keyword">SELECT</span> properties <span class="sql-keyword">FROM</span> piece_documents <span class="sql-keyword">WHERE</span> piece_id <span class="sql-operator">=</span> <span class="sql-number">10</span>;</code></pre></details>
+
+</div>
+</article>
+<article aria-labelledby="titre-8" class="slide-card" id="slide-8">
+<p class="question-kicker">Exercice 5 · Intermédiaire  <span class="priority consolidation">Consolidation</span> <span class="pill">08 / 11</span></p>
+<div class="prose"><h2 id="titre-8">Filtrer sur une étiquette</h2>
+<h3>Énoncé</h3>
+<p>Le rayon cherche les pièces étiquetées building. Affichez les références du catalogue et le tableau tags de chaque document correspondant.</p>
+<details class="hint"><summary>Indice 1 · Raisonnement</summary><p>La clé piece_id relie les deux représentations.</p></details>
+<details class="hint"><summary>Indice 2 · Point de départ SQL</summary><pre class="sql"><code><span class="sql-keyword">SHOW</span> <span class="sql-keyword">CREATE</span> <span class="sql-keyword">TABLE</span> piece_documents;</code></pre></details>
+
+</div>
+</article>
+<article aria-labelledby="titre-9" class="slide-card" id="slide-9">
+<p class="question-kicker">Exercice 6 · Intermédiaire  <span class="priority consolidation">Consolidation</span> <span class="pill">09 / 11</span></p>
+<div class="prose"><h2 id="titre-9">Ajouter un diamètre en prévisualisation</h2>
+<h3>Énoncé</h3>
+<p>Sans écrire en base, construisez une copie du document de la roue 30 où diameter_mm vaut 28. Affichez côte à côte le diamètre initial et le document modifié.</p>
+<details class="hint"><summary>Indice 1 · Raisonnement</summary><p>Distinguez le nombre JSON 28 de la chaîne de caractères de même apparence.</p></details>
+<details class="hint"><summary>Indice 2 · Point de départ SQL</summary><pre class="sql"><code><span class="sql-keyword">SELECT</span> properties <span class="sql-keyword">FROM</span> piece_documents <span class="sql-keyword">WHERE</span> piece_id <span class="sql-operator">=</span> <span class="sql-number">30</span>;</code></pre></details>
+
+</div>
+</article>
+<article aria-labelledby="titre-10" class="slide-card" id="slide-10">
+<p class="question-kicker">Exercice 7 · Difficile · Synthèse  <span class="priority challenge">Défi</span> <span class="pill">10 / 11</span></p>
+<div class="prose"><h2 id="titre-10">Ajouter puis retrouver une étiquette</h2>
+<h3>Énoncé</h3>
+<p>Ajoutez display au tableau tags de la pièce 30, uniquement si ce tableau ne la contient pas déjà. Vérifiez que la pièce est retrouvée puis annulez.</p>
+<details class="hint"><summary>Indice 1 · Raisonnement</summary><p>Testez l’appartenance avant de modifier le tableau.</p></details>
+<details class="hint"><summary>Indice 2 · Point de départ SQL</summary><pre class="sql"><code><span class="sql-keyword">SELECT</span> properties <span class="sql-keyword">FROM</span> piece_documents <span class="sql-keyword">WHERE</span> piece_id <span class="sql-operator">=</span> <span class="sql-number">30</span>;</code></pre></details>
+
+</div>
+</article>
+<article aria-labelledby="titre-11" class="slide-card" id="slide-11">
+<p class="question-kicker">Exercice 8 · Difficile · Synthèse  <span class="priority challenge">Défi</span> <span class="pill">11 / 11</span></p>
+<div class="prose"><h2 id="titre-11">Contrôler la couverture documentaire</h2>
+<h3>Énoncé</h3>
+<p>Listez toutes les pièces du catalogue avec leur type documentaire. Affichez le libellé « à documenter » pour une pièce sans document et triez par identifiant.</p>
+<details class="hint"><summary>Indice 1 · Raisonnement</summary><p>Préservez les références qui ne figurent pas dans piece_documents.</p></details>
+<details class="hint"><summary>Indice 2 · Point de départ SQL</summary><pre class="sql"><code><span class="sql-keyword">SELECT</span> id, <span class="sql-keyword">reference</span> <span class="sql-keyword">FROM</span> pieces <span class="sql-keyword">ORDER</span> <span class="sql-keyword">BY</span> id;</code></pre></details>
+
+<div class="chapter-end"><a class="button primary" href="qcm-documents-json.html">Passer au QCM →</a></div>
+</div>
+</article>
+</div>
+<nav aria-label="Navigation des cartes" class="card-controls"><button class="button" disabled="" id="previous">← Précédente</button><span class="page-number" id="page-number">01 / 11</span><button class="button primary" id="next">Suivante →</button></nav>
+</div></div></main>
+<footer class="site-footer"><span>Le labo SQL / CODA</span><a href="#slide-1">Revenir au début du chapitre ↑</a></footer>
+<script defer="" src="assets/slides-relationnel.js"></script>
+</body></html>

@@ -1,32 +1,50 @@
+-- Initialisation Docker 01 : schéma du cours, MySQL 8.0.16+ / InnoDB.
+-- Exécution sur une instance neuve. MYSQL_DATABASE=lego_course recommandé.
+SET NAMES utf8mb4;
+-- MySQL 8.0.16+. À exécuter une fois dans une base de formation neuve.
+-- Le compte doit pouvoir créer la base lego_course (ou la faire créer en amont).
+CREATE DATABASE IF NOT EXISTS lego_course CHARACTER SET utf8mb4;
+USE lego_course;
+
 CREATE TABLE customers (
-    id integer AUTO_INCREMENT PRIMARY KEY,
-    nom varchar(100) NOT NULL,
-    email varchar(150) NOT NULL UNIQUE,
-    ville varchar(80)
-);
-CREATE TABLE parts (
-    id integer AUTO_INCREMENT PRIMARY KEY,
-    reference varchar(30) NOT NULL UNIQUE,
-    nom varchar(100) NOT NULL,
-    couleur varchar(50) NOT NULL,
-    prix numeric(8,2) NOT NULL CONSTRAINT ck_prix CHECK (prix > 0),
-    stock integer NOT NULL DEFAULT 0 CONSTRAINT ck_stock CHECK (stock >= 0)
-);
+    id INT PRIMARY KEY AUTO_INCREMENT,
+    name VARCHAR(100) NOT NULL,
+    email VARCHAR(150) NOT NULL UNIQUE,
+    city VARCHAR(80)
+) ENGINE=InnoDB;
+
+CREATE TABLE pieces (
+    id INT PRIMARY KEY AUTO_INCREMENT,
+    reference VARCHAR(30) NOT NULL UNIQUE,
+    name VARCHAR(100) NOT NULL,
+    color VARCHAR(50) NOT NULL,
+    price DECIMAL(8,2) NOT NULL CHECK (price > 0),
+    stock INT NOT NULL DEFAULT 0 CHECK (stock >= 0)
+) ENGINE=InnoDB;
+
 CREATE TABLE orders (
-    id integer AUTO_INCREMENT PRIMARY KEY,
-    client_id integer NOT NULL,
-    FOREIGN KEY (client_id) REFERENCES customers(id),
-    date_commande date NOT NULL DEFAULT (CURRENT_DATE),
-    statut varchar(16) NOT NULL DEFAULT 'en_attente'
-        CONSTRAINT ck_statut CHECK (statut IN ('en_attente','payee','expediee','annulee'))
-);
+    id INT PRIMARY KEY AUTO_INCREMENT,
+    customer_id INT NOT NULL,
+    order_date DATE NOT NULL DEFAULT (CURRENT_DATE),
+    status VARCHAR(16) NOT NULL DEFAULT 'pending'
+        CHECK (status IN ('pending', 'paid', 'shipped', 'cancelled')),
+    FOREIGN KEY (customer_id) REFERENCES customers(id)
+) ENGINE=InnoDB;
+
 CREATE TABLE order_items (
-    id integer AUTO_INCREMENT PRIMARY KEY,
-    commande_id integer NOT NULL,
-    FOREIGN KEY (commande_id) REFERENCES orders(id) ON DELETE CASCADE,
-    piece_id integer NOT NULL,
-    FOREIGN KEY (piece_id) REFERENCES parts(id) ON DELETE RESTRICT,
-    quantite integer NOT NULL CONSTRAINT ck_quantite CHECK (quantite > 0),
-    prix_unitaire numeric(8,2) NOT NULL CONSTRAINT ck_prix_historique CHECK (prix_unitaire > 0),
-    CONSTRAINT uq_commande_piece UNIQUE (commande_id, piece_id)
-);
+    id INT PRIMARY KEY AUTO_INCREMENT,
+    order_id INT NOT NULL,
+    piece_id INT NOT NULL,
+    quantity INT NOT NULL CHECK (quantity > 0),
+    unit_price DECIMAL(8,2) NOT NULL CHECK (unit_price > 0),
+    UNIQUE (order_id, piece_id),
+    FOREIGN KEY (order_id) REFERENCES orders(id),
+    FOREIGN KEY (piece_id) REFERENCES pieces(id)
+) ENGINE=InnoDB;
+
+CREATE TABLE piece_documents (
+    piece_id INT PRIMARY KEY,
+    properties JSON NOT NULL,
+    FOREIGN KEY (piece_id) REFERENCES pieces(id)
+) ENGINE=InnoDB;
+

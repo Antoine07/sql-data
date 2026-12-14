@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+
+<html lang="fr"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><meta content="#f7f8f2" name="theme-color"/><title>Clés et contraintes · Le labo SQL</title>
+<link href="assets/site.css" rel="stylesheet"/><link href="assets/slides.css" rel="stylesheet"/><link href="assets/lego.css" rel="stylesheet"/>
+<noscript><style>.slide-card[hidden]{display:block!important}.slide-card{margin-bottom:24px}.card-controls,.deck-toolbar,.progress-line,progress,.qcm-submit{display:none!important}</style></noscript></head>
+<body class="deck-page reading-mode"><a class="skip-link" href="#contenu">Aller au contenu</a>
+<header class="site-header"><a class="brand" href="index.html"><span aria-hidden="true" class="brand-icon">s.</span> Le labo SQL <span class="brand-course">/ CODA</span></a><nav aria-label="Navigation principale" class="header-actions"><a class="back-link" href="index.html">← Le parcours</a><button aria-label="Plein écran" class="icon-button" id="fullscreen">⤢</button></nav></header>
+<main class="learning-main" id="contenu"><div class="page-heading"><div><p class="eyebrow">Chapitre 3</p><h1>Clés et contraintes</h1><p>Faire respecter les règles du magasin au moment de chaque écriture.</p></div><span class="chapter-count">11 cartes</span></div>
+<div class="deck-toolbar"><div aria-label="Mode d’affichage" class="mode-switch" role="group"><button aria-pressed="false" id="mode-slides">Slides</button><button aria-pressed="true" id="mode-reading">Lecture continue</button></div><div class="toolbar-actions"><a class="text-button" href="cles-contraintes.html#slide-4">Lire les exercices</a><button class="text-button" id="print">Imprimer / PDF ↗</button><button aria-controls="outline" aria-expanded="false" class="text-button mobile-only" id="toggle-outline">Sommaire ☰</button></div></div>
+<div class="progress-line"><span aria-live="polite" id="position" role="status">Slide 1 sur 11</span><span id="progress-label">9 %</span></div><progress aria-label="Progression du chapitre" id="progress" max="11" value="1"></progress>
+<div class="learning-layout">
+<aside class="sidebar" id="outline"><p class="sidebar-title">Dans ce chapitre</p>
+<nav aria-label="Sommaire du chapitre" class="slide-list"><a class="slide-link" data-slide-link="1" href="#slide-1"><small>01</small><span>Identifier une ligne et son parent</span></a>
+<a class="slide-link" data-slide-link="2" href="#slide-2"><small>02</small><span>Exprimer les règles du catalogue</span></a>
+<a class="slide-link" data-slide-link="3" href="#slide-3"><small>03</small><span>Protéger les lignes de commande</span></a>
+<a class="slide-link" data-slide-link="4" href="#slide-4"><small>04</small><span>Exercice 1 · Lire les clés</span></a>
+<a class="slide-link" data-slide-link="5" href="#slide-5"><small>05</small><span>Exercice 2 · Observer un identifiant répété</span></a>
+<a class="slide-link" data-slide-link="6" href="#slide-6"><small>06</small><span>Exercice 3 · Saisir une commande orpheline</span></a>
+<a class="slide-link" data-slide-link="7" href="#slide-7"><small>07</small><span>Exercice 4 · Vérifier le stock par défaut</span></a>
+<a class="slide-link" data-slide-link="8" href="#slide-8"><small>08</small><span>Exercice 5 · Refuser une quantité nulle</span></a>
+<a class="slide-link" data-slide-link="9" href="#slide-9"><small>09</small><span>Exercice 6 · Distinguer absence et valeur par défaut</span></a>
+<a class="slide-link" data-slide-link="10" href="#slide-10"><small>10</small><span>Exercice 7 · Diagnostiquer deux refus</span></a>
+<a class="slide-link" data-slide-link="11" href="#slide-11"><small>11</small><span>Exercice 8 · Consolider deux scans</span></a></nav>
+<p class="side-note">Atelier MySQL 8.0.16+. Chargez le jeu une fois dans une base de formation neuve, puis sélectionnez <code>lego_course</code>.</p><a download="" href="atelier/lego-course.sql">Jeu de données MySQL ↓</a><p class="side-note">Pour une erreur attendue, exécutez la tentative seule puis poursuivez avec les commandes de vérification.</p></aside><div class="content-column"><div id="slides">
+<article aria-labelledby="titre-1" class="slide-card" id="slide-1">
+<p class="question-kicker">Cours · Principe <span class="pill">01 / 11</span></p>
+<div class="prose"><h2 id="titre-1">Identifier une ligne et son parent</h2><p class="business-goal"><strong>Question métier :</strong> Comment empêcher une commande de référencer un client inexistant ?</p>
+<p>Une commande possède sa propre identité et appartient à un client existant. L’identifiant 101 désigne la commande, tandis que le numéro client renvoie à une autre table.</p>
+<pre class="sql"><code><span class="sql-keyword">SELECT</span> id, customer_id <span class="sql-keyword">FROM</span> orders <span class="sql-keyword">WHERE</span> id <span class="sql-operator">=</span> <span class="sql-number">101</span>;
+<span class="sql-keyword">SHOW</span> <span class="sql-keyword">CREATE</span> <span class="sql-keyword">TABLE</span> orders;</code></pre>
+<p>Dans la définition, PRIMARY KEY identifie la commande. FOREIGN KEY (customer_id) oblige la valeur à exister dans customers.id.</p>
+<p><strong>Parcours conseillé :</strong> lire les trois cartes de cours, réaliser les exercices 1 et 2, puis choisir un ou deux exercices intermédiaires parmi les exercices 3 à 6. Les exercices 7 et 8 sont des défis facultatifs.</p>
+</div>
+</article>
+<article aria-labelledby="titre-2" class="slide-card" id="slide-2">
+<p class="question-kicker">Cours · Syntaxe <span class="pill">02 / 11</span></p>
+<div class="prose"><h2 id="titre-2">Exprimer les règles du catalogue</h2>
+<p>Une référence de pièce est obligatoire et unique. Le stock commence à zéro si la caisse omet la colonne.</p>
+<pre class="sql"><code><span class="sql-keyword">CREATE</span> <span class="sql-keyword">TEMPORARY</span> <span class="sql-keyword">TABLE</span> stock_demo (
+    <span class="sql-keyword">reference</span> <span class="sql-keyword">VARCHAR</span>(<span class="sql-number">30</span>) <span class="sql-keyword">NOT</span> NULL <span class="sql-keyword">UNIQUE</span>,
+    stock <span class="sql-keyword">INT</span> <span class="sql-keyword">NOT</span> NULL <span class="sql-keyword">DEFAULT</span> <span class="sql-number">0</span> <span class="sql-keyword">CHECK</span> (stock <span class="sql-operator">&gt;=</span> <span class="sql-number">0</span>)
+);
+<span class="sql-keyword">INSERT</span> <span class="sql-keyword">INTO</span> stock_demo (<span class="sql-keyword">reference</span>) <span class="sql-keyword">VALUES</span> (<span class="sql-string">'</span><span class="sql-string">TEST</span><span class="sql-string">'</span>);
+<span class="sql-keyword">SELECT</span> <span class="sql-operator">*</span> <span class="sql-keyword">FROM</span> stock_demo;
+<span class="sql-keyword">DROP</span> <span class="sql-keyword">TEMPORARY</span> <span class="sql-keyword">TABLE</span> stock_demo;</code></pre>
+<p>DEFAULT fournit le zéro. CHECK exclut une quantité négative et NOT NULL exclut une valeur inconnue. UNIQUE compare les valeurs entre lignes.</p>
+<div class="guided-example"><h3>Tester les règles sans modifier le catalogue</h3><pre class="sql"><code><span class="sql-keyword">CREATE</span> <span class="sql-keyword">TEMPORARY</span> <span class="sql-keyword">TABLE</span> rule_demo (id <span class="sql-keyword">INT</span> <span class="sql-keyword">PRIMARY</span> <span class="sql-keyword">KEY</span>, stock <span class="sql-keyword">INT</span> <span class="sql-keyword">NOT</span> NULL <span class="sql-keyword">DEFAULT</span> <span class="sql-number">0</span> <span class="sql-keyword">CHECK</span> (stock <span class="sql-operator">&gt;=</span> <span class="sql-number">0</span>)) <span class="sql-keyword">ENGINE</span><span class="sql-operator">=</span>InnoDB;
+<span class="sql-keyword">INSERT</span> <span class="sql-keyword">INTO</span> rule_demo (id) <span class="sql-keyword">VALUES</span> (<span class="sql-number">1</span>);
+<span class="sql-keyword">SELECT</span> <span class="sql-operator">*</span> <span class="sql-keyword">FROM</span> rule_demo;
+<span class="sql-comment">-- Exécuter cette instruction séparément : erreur attendue.</span>
+<span class="sql-keyword">UPDATE</span> rule_demo <span class="sql-keyword">SET</span> stock <span class="sql-operator">=</span> <span class="sql-operator">-</span><span class="sql-number">1</span> <span class="sql-keyword">WHERE</span> id <span class="sql-operator">=</span> <span class="sql-number">1</span>;
+<span class="sql-keyword">DROP</span> <span class="sql-keyword">TEMPORARY</span> <span class="sql-keyword">TABLE</span> rule_demo;</code></pre><p>Le premier INSERT donne (1, 0). Le CHECK refuse -1. Une erreur volontaire peut arrêter le script : reprendre ensuite les instructions restantes dans la même connexion.</p></div>
+</div>
+</article>
+<article aria-labelledby="titre-3" class="slide-card" id="slide-3">
+<p class="question-kicker">Cours · Exemple commenté <span class="pill">03 / 11</span></p>
+<div class="prose"><h2 id="titre-3">Protéger les lignes de commande</h2>
+<p>Chaque couple commande–pièce représente une seule ligne et la quantité doit être positive.</p>
+<pre class="sql"><code><span class="sql-keyword">SHOW</span> <span class="sql-keyword">CREATE</span> <span class="sql-keyword">TABLE</span> order_items;
+<span class="sql-keyword">SELECT</span> order_id, piece_id, quantity
+<span class="sql-keyword">FROM</span> order_items
+<span class="sql-keyword">WHERE</span> order_id <span class="sql-operator">=</span> <span class="sql-number">101</span>;</code></pre>
+<p>Pour ajouter une quatrième brique à la commande 101, on augmente la quantité de la ligne existante. Une deuxième ligne pour le même couple enfreindrait UNIQUE.</p>
+<div class="guided-example"><h3>Préparer une modification réversible (aperçu)</h3><pre class="sql"><code><span class="sql-keyword">START</span> <span class="sql-keyword">TRANSACTION</span>;
+<span class="sql-keyword">UPDATE</span> order_items <span class="sql-keyword">SET</span> quantity <span class="sql-operator">=</span> quantity <span class="sql-operator">+</span> <span class="sql-number">1</span> <span class="sql-keyword">WHERE</span> order_id <span class="sql-operator">=</span> <span class="sql-number">101</span> <span class="sql-keyword">AND</span> piece_id <span class="sql-operator">=</span> <span class="sql-number">10</span>;
+<span class="sql-keyword">SELECT</span> quantity <span class="sql-keyword">FROM</span> order_items <span class="sql-keyword">WHERE</span> order_id <span class="sql-operator">=</span> <span class="sql-number">101</span> <span class="sql-keyword">AND</span> piece_id <span class="sql-operator">=</span> <span class="sql-number">10</span>;
+<span class="sql-keyword">ROLLBACK</span>;</code></pre><p>La quantité passe de 3 à 4, puis revient à 3. START TRANSACTION et ROLLBACK sont utilisés ici comme protection ; leur fonctionnement est étudié au chapitre 9.</p></div>
+<section class="active-practice"><h3>Pause active · 3 à 5 minutes</h3><p><strong>1. Prédire avant d’exécuter</strong></p><p>La commande suivante est-elle acceptée sur le jeu initial ? Pourquoi ? Ne l’exécutez pas encore.</p><pre class="sql"><code><span class="sql-keyword">INSERT</span> <span class="sql-keyword">INTO</span> orders (customer_id) <span class="sql-keyword">VALUES</span> (<span class="sql-number">99999</span>);</code></pre><p><strong>2. Déboguer</strong></p><p>Le vendeur veut enregistrer une pièce valide. Identifiez la valeur interdite et proposez une correction sans exécuter l’insertion.</p><pre class="sql"><code><span class="sql-keyword">INSERT</span> <span class="sql-keyword">INTO</span> pieces (reference, name, color, price, stock)
+<span class="sql-keyword">VALUES</span> (<span class="sql-string">'TEMP-DEBUG'</span>, <span class="sql-string">'Brique'</span>, <span class="sql-string">'red'</span>, -<span class="sql-number">1</span>, <span class="sql-number">5</span>);</code></pre><p class="practice-note">Notez votre raisonnement avant de comparer avec le formateur. Les exemples utilisent le jeu initial ; les instructions volontairement erronées ou les créations d’objets sont à analyser sur papier.</p></section></div>
+</article>
+<article aria-labelledby="titre-4" class="slide-card" id="slide-4">
+<p class="question-kicker">Exercice 1 · Facile  <span class="priority essential">Essentiel</span> <span class="pill">04 / 11</span></p>
+<div class="prose"><h2 id="titre-4">Lire les clés</h2>
+<h3>Énoncé</h3>
+<p>Inspectez la définition de orders. Nommez sa clé primaire et la colonne qui impose l’existence du client.</p>
+<details class="hint"><summary>Indice 1 · Raisonnement</summary><p>Lisez les clauses PRIMARY KEY et FOREIGN KEY.</p></details>
+<details class="hint"><summary>Indice 2 · Point de départ SQL</summary><pre class="sql"><code><span class="sql-keyword">SHOW</span> <span class="sql-keyword">CREATE</span> <span class="sql-keyword">TABLE</span> orders;</code></pre></details>
+
+</div>
+</article>
+<article aria-labelledby="titre-5" class="slide-card" id="slide-5">
+<p class="question-kicker">Exercice 2 · Facile  <span class="priority essential">Essentiel</span> <span class="pill">05 / 11</span></p>
+<div class="prose"><h2 id="titre-5">Observer un identifiant répété</h2>
+<h3>Énoncé</h3>
+<p>Tentez de créer un client avec l’identifiant 1 déjà utilisé et un nouveau courriel. Identifiez la règle qui fait échouer la saisie.</p>
+<details class="hint"><summary>Indice 1 · Raisonnement</summary><p>Exécutez la tentative seule et lisez le message MySQL.</p></details>
+<details class="hint"><summary>Indice 2 · Point de départ SQL</summary><pre class="sql"><code><span class="sql-keyword">SELECT</span> id, email <span class="sql-keyword">FROM</span> customers <span class="sql-keyword">WHERE</span> id <span class="sql-operator">=</span> <span class="sql-number">1</span>;</code></pre></details>
+
+</div>
+</article>
+<article aria-labelledby="titre-6" class="slide-card" id="slide-6">
+<p class="question-kicker">Exercice 3 · Intermédiaire  <span class="priority consolidation">Consolidation</span> <span class="pill">06 / 11</span></p>
+<div class="prose"><h2 id="titre-6">Saisir une commande orpheline</h2>
+<h3>Énoncé</h3>
+<p>Créez une commande pour le client 99999 après avoir vérifié son absence. Expliquez le refus.</p>
+<details class="hint"><summary>Indice 1 · Raisonnement</summary><p>Vérifiez d’abord le parent dans customers.</p></details>
+<details class="hint"><summary>Indice 2 · Point de départ SQL</summary><pre class="sql"><code><span class="sql-keyword">SELECT</span> id <span class="sql-keyword">FROM</span> customers <span class="sql-keyword">ORDER</span> <span class="sql-keyword">BY</span> id;</code></pre></details>
+
+</div>
+</article>
+<article aria-labelledby="titre-7" class="slide-card" id="slide-7">
+<p class="question-kicker">Exercice 4 · Intermédiaire  <span class="priority consolidation">Consolidation</span> <span class="pill">07 / 11</span></p>
+<div class="prose"><h2 id="titre-7">Vérifier le stock par défaut</h2>
+<h3>Énoncé</h3>
+<p>Ajoutez provisoirement la pièce TEMP-DEFAULT en omettant le stock. Relevez sa valeur puis annulez l’ajout.</p>
+<details class="hint"><summary>Indice 1 · Raisonnement</summary><p>Travaillez dans une transaction.</p></details>
+<details class="hint"><summary>Indice 2 · Point de départ SQL</summary><pre class="sql"><code><span class="sql-keyword">SHOW</span> <span class="sql-keyword">CREATE</span> <span class="sql-keyword">TABLE</span> pieces;</code></pre></details>
+
+</div>
+</article>
+<article aria-labelledby="titre-8" class="slide-card" id="slide-8">
+<p class="question-kicker">Exercice 5 · Intermédiaire  <span class="priority consolidation">Consolidation</span> <span class="pill">08 / 11</span></p>
+<div class="prose"><h2 id="titre-8">Refuser une quantité nulle</h2>
+<h3>Énoncé</h3>
+<p>Essayez d’ajouter la pièce 12 à la commande 101 avec une quantité de zéro et un prix de 1,50 €. Déterminez quelle règle s’applique.</p>
+<details class="hint"><summary>Indice 1 · Raisonnement</summary><p>Vérifiez que le couple est libre avant de tester.</p></details>
+<details class="hint"><summary>Indice 2 · Point de départ SQL</summary><pre class="sql"><code><span class="sql-keyword">SHOW</span> <span class="sql-keyword">CREATE</span> <span class="sql-keyword">TABLE</span> order_items;</code></pre></details>
+
+</div>
+</article>
+<article aria-labelledby="titre-9" class="slide-card" id="slide-9">
+<p class="question-kicker">Exercice 6 · Intermédiaire  <span class="priority consolidation">Consolidation</span> <span class="pill">09 / 11</span></p>
+<div class="prose"><h2 id="titre-9">Distinguer absence et valeur par défaut</h2>
+<h3>Énoncé</h3>
+<p>Essayez de créer TEMP-NULL avec un prix de 1 €, un stock valide et un nom NULL. Expliquez pourquoi le stock par défaut ne résout rien ici.</p>
+<details class="hint"><summary>Indice 1 · Raisonnement</summary><p>Consultez la définition des deux colonnes.</p></details>
+<details class="hint"><summary>Indice 2 · Point de départ SQL</summary><pre class="sql"><code><span class="sql-keyword">SHOW</span> <span class="sql-keyword">COLUMNS</span> <span class="sql-keyword">FROM</span> pieces;</code></pre></details>
+
+</div>
+</article>
+<article aria-labelledby="titre-10" class="slide-card" id="slide-10">
+<p class="question-kicker">Exercice 7 · Difficile · Synthèse  <span class="priority challenge">Défi</span> <span class="pill">10 / 11</span></p>
+<div class="prose"><h2 id="titre-10">Diagnostiquer deux refus</h2>
+<h3>Énoncé</h3>
+<p>Sur la commande 101, essayez la pièce 10 avec quantité 1, puis la pièce 12 avec quantité −1. Exécutez les tentatives séparément et associez chacune à la contrainte violée.</p>
+<details class="hint"><summary>Indice 1 · Raisonnement</summary><p>Recherchez le couple existant avant chaque essai.</p></details>
+<details class="hint"><summary>Indice 2 · Point de départ SQL</summary><pre class="sql"><code><span class="sql-keyword">SHOW</span> <span class="sql-keyword">INDEX</span> <span class="sql-keyword">FROM</span> order_items;</code></pre></details>
+
+</div>
+</article>
+<article aria-labelledby="titre-11" class="slide-card" id="slide-11">
+<p class="question-kicker">Exercice 8 · Difficile · Synthèse  <span class="priority challenge">Défi</span> <span class="pill">11 / 11</span></p>
+<div class="prose"><h2 id="titre-11">Consolider deux scans</h2>
+<h3>Énoncé</h3>
+<p>La commande 101 a déjà trois briques 10. Simulez deux unités supplémentaires à son prix historique, vérifiez le nombre de lignes et la quantité obtenue, puis annulez la modification.</p>
+<details class="hint"><summary>Indice 1 · Raisonnement</summary><p>Ciblez le couple complet et gardez le prix enregistré.</p></details>
+<details class="hint"><summary>Indice 2 · Point de départ SQL</summary><pre class="sql"><code><span class="sql-keyword">SELECT</span> <span class="sql-operator">*</span> <span class="sql-keyword">FROM</span> order_items <span class="sql-keyword">WHERE</span> order_id <span class="sql-operator">=</span> <span class="sql-number">101</span>;</code></pre></details>
+
+<div class="chapter-end"><a class="button primary" href="qcm-cles-contraintes.html">Passer au QCM →</a></div>
+</div>
+</article>
+</div>
+<nav aria-label="Navigation des cartes" class="card-controls"><button class="button" disabled="" id="previous">← Précédente</button><span class="page-number" id="page-number">01 / 11</span><button class="button primary" id="next">Suivante →</button></nav>
+</div></div></main>
+<footer class="site-footer"><span>Le labo SQL / CODA</span><a href="#slide-1">Revenir au début du chapitre ↑</a></footer>
+<script defer="" src="assets/slides-relationnel.js"></script>
+</body></html>

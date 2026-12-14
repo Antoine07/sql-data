@@ -16,3 +16,48 @@
 .sql-schema figcaption a{white-space:nowrap}
 @media(max-width:680px){.schema-viewport a{min-width:570px}}
 @media print{.schema-viewport{overflow:visible}.schema-viewport a{min-width:0}.sql-schema figcaption a{display:none}}
+
+.quiz-page [hidden] { display: none !important; }
+.quiz-page .qcm-question { min-width: 0; margin: 1.25rem 0; }
+.quiz-page legend { padding: .25rem .4rem; font-size: 1.15rem; font-weight: 650; }
+.quiz-page .qcm-review { max-width: 52rem; }
+.chapter-group { margin: 1.5rem 0 2.5rem; }
+.chapter-group > h2 { font-size: 1.35rem; }
+
+/* Coloration SQL intégrée, sans CDN ni dépendance réseau. */
+.prose pre.sql{background:#172a2a;color:#e8f0ed;border-color:#314a48}
+.prose pre.sql .sql-keyword{color:#8ed8ff;font-weight:650}
+.prose pre.sql .sql-function{color:#e4c4ff}
+.prose pre.sql .sql-string{color:#b9e58b}
+.prose pre.sql .sql-number{color:#ffcb86}
+.prose pre.sql .sql-comment{color:#a6bcb5;font-style:italic}
+.prose pre.sql .sql-operator{color:#f5accb}
+@media print{.prose pre.sql{background:#f1f3ed;color:#172d27}.prose pre.sql span{color:inherit!important}}
+
+
+/* Catalogue : composants et espacements du Labo maths. */
+.home .home-path-section{position:relative;scroll-margin-top:16px}
+.home .legacy-anchor{position:absolute;top:0;left:0}
+.home .home-path-section .path-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:16px}
+.home .path-card{position:relative;min-height:255px;min-width:0}
+.home .course-card .card-bottom a:first-child::after{content:"";position:absolute;inset:0;z-index:1;border-radius:18px}
+.home .course-card .card-bottom a:not(:first-child){position:relative;z-index:2}
+.home .card-bottom{gap:8px;flex-wrap:wrap}
+.home .card-bottom a{text-decoration:none}
+.home .card-bottom a:hover{text-decoration:underline}
+.home .path-card:focus-within{outline:2px solid #477b43;outline-offset:3px}
+.home .quiz-card{background:#fce7ef;border-color:#e8b6ca;color:#702b4b}
+.home .quiz-card .pill{background:#f5c5d8;color:#702b4b}
+.home .quiz-card p{color:#75495e}
+.home .quiz-card .card-bottom{color:#702b4b;border-color:#e8b6ca}
+.home .quiz-card:hover{background:#f9dbe8;border-color:#c77a9a}
+.home .assessment-card{background:#eef3e7}
+.catalogue-legend .quiz-dot{background:#f5c5d8;border:1px solid #e8b6ca}
+.catalogue-legend .assessment-dot{background:#ddf18a;border:1px solid #c6d68d}
+@media(max-width:600px){.home .home-path-section .path-grid{grid-template-columns:minmax(0,1fr)}.home .path-card{min-height:0}}
+
+.guided-example { margin-top: 1.2rem; padding-top: 1rem; border-top: 1px solid #b8c8bc; }
+.guided-example h3 { margin-top: 0; }
+
+/* Activités de réactivation : aucun changement de grille d’accueil. */
+.business-goal,.active-practice{border-left:3px solid #63795e;padding:12px 16px;background:#f1f5ed;border-radius:8px;margin:16px 0;color:#253322}.active-practice h3{margin-top:0}.practice-note{font-size:.92em}.hint{border:1px solid #d5dad1;border-radius:8px;padding:10px 14px;margin:10px 0;background:#f8faf6;color:#253322}.hint summary{cursor:pointer;font-weight:650}.hint[open] summary{margin-bottom:10px}.priority{display:inline-block;font-size:.75rem;font-weight:650;padding:3px 8px;border-radius:5px;margin-left:8px}.priority.essential{background:#e2f1e4;color:#235734}.priority.consolidation{background:#e2ebf9;color:#244a84}.priority.challenge{background:#eee5fa;color:#623399} @media print{.hint:not([open]){display:none}}

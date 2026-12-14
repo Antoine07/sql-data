@@ -1,14 +1,15 @@
-<!doctype html>
+<!DOCTYPE html>
+
 <html lang="fr">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f7f8f2">
-  <title>MySQL au LEGO Store · Le labo SQL</title>
-  <link rel="stylesheet" href="assets/site.css">
-  <link rel="stylesheet" href="assets/slides.css">
-  <link rel="stylesheet" href="assets/lego.css">
-  <script>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="#f7f8f2" name="theme-color"/>
+<title>MySQL au LEGO Store · Le labo SQL</title>
+<link href="assets/site.css" rel="stylesheet"/>
+<link href="assets/slides.css" rel="stylesheet"/>
+<link href="assets/lego.css" rel="stylesheet"/>
+<script>
     // Conserve les liens directs diffusés avec la première version du chapitre.
     const previousSlide = /^#(?:slide-)?(1[0-2]|[1-9])$/.exec(location.hash);
     if (previousSlide) {
@@ -19,31 +20,25 @@
 </head>
 <body>
 <a class="skip-link" href="#contenu">Aller au contenu</a>
-<header class="site-header"><a class="brand" href="index.html"><span class="brand-icon" aria-hidden="true">s.</span> Le labo SQL <span class="brand-course">/ CODA</span></a></header>
+<header class="site-header"><a class="brand" href="index.html"><span aria-hidden="true" class="brand-icon">s.</span> Le labo SQL <span class="brand-course">/ CODA</span></a><nav aria-label="Navigation principale" class="header-actions"><a class="back-link" href="#fondamentaux">Le parcours</a><a class="back-link" href="synthese-jour-1.html">Les exercices</a><a class="back-link" download="" href="atelier/lego-course.sql">Jeu de données SQL ↓</a></nav></header>
 <main class="home" id="contenu">
-  <div class="course-intro">
-    <p class="eyebrow">MySQL · Jour 1</p>
-    <h1>Le LEGO Store en SQL</h1>
-    <p>Chapitre 1 · Introduction au modèle relationnel</p>
-  </div>
-  <nav class="resource-list" aria-label="Cours et QCM du chapitre 1">
-    <div class="path-card course-card">
-      <span class="card-top"><span class="pill">Cours et exercices</span></span>
-      <h2>Introduction au modèle relationnel</h2>
-      <p>Suivez une commande dans les quatre tables du magasin, puis mettez le modèle en pratique avec huit exercices.</p>
-      <div class="card-bottom">
-        <a href="introduction-modele-relationnel.html">Ouvrir le cours</a>
-        <a href="introduction-modele-relationnel.html#slide-4">Lire les 8 énoncés →</a>
-      </div>
-    </div>
-    <a class="path-card problem-card" href="qcm-modele-relationnel.html">
-      <span class="card-top"><span class="pill">QCM · 4 questions</span></span>
-      <h2>Tester sa lecture du modèle</h2>
-      <p>Retrouvez le client, les pièces et le prix payé à partir des données d’une commande.</p>
-      <span class="card-bottom">Ouvrir le QCM <span aria-hidden="true">→</span></span>
-    </a>
-  </nav>
-</main>
-<footer class="site-footer"><span>Le labo SQL / CODA</span></footer>
-</body>
-</html>
+<section class="hero"><div><p class="eyebrow"><span class="status-dot"></span> MySQL / CODA</p><h1>Une notion.<br/>Une requête.<br/><span>À vous de jouer.</span></h1><p class="hero-description">Découvrez le modèle relationnel, interrogez les données et programmez en SQL à travers le LEGO Store.</p><div class="actions"><a class="button primary" href="diagnostic.html">Commencer par le diagnostic →</a><a class="button" download="" href="atelier/lego-course.sql">Jeu de données MySQL ↓</a><a class="button" href="introduction-modele-relationnel.html">Aller au cours →</a></div><p class="hero-note">MySQL 8.0.16+ · Importer le jeu SQL une fois dans une base neuve, puis exécuter USE lego_course; dans chaque session. Les chapitres suivent les noms anglais du schéma fourni. <a download="" href="atelier/reset.sql">Réinitialiser la base de formation (attention : efface les données) ↓</a></p></div><div class="hero-illustration"><div class="diagram-heading"><span class="mini-label">De la notion à l’application</span><span class="pill">MySQL + LEGO</span></div><div class="flow-step"><span class="flow-index">01</span><div><small>COMPRENDRE</small><strong>Lire le modèle et les données</strong></div><span aria-hidden="true" class="flow-symbol">▦</span></div><div aria-hidden="true" class="flow-connector">↓</div><div class="flow-step treatment"><span class="flow-index">02</span><div><small>EXPÉRIMENTER</small><strong>Écrire et exécuter une requête</strong></div><span aria-hidden="true" class="flow-symbol">SQL</span></div><div aria-hidden="true" class="flow-connector">↓</div><div class="flow-step"><span class="flow-index">03</span><div><small>INTERPRÉTER</small><strong>Vérifier le résultat obtenu</strong></div><span aria-hidden="true" class="flow-symbol">↗</span></div><p class="diagram-caption">Comprendre, puis pratiquer.</p></div></section>
+<p class="hero-note"><strong>Parcours essentiel :</strong> 2 exercices d’entrée par chapitre, puis 1 ou 2 exercices intermédiaires selon le temps et le QCM. Les autres exercices sont une réserve ; les deux synthèses sont à travailler après les vues. Réserver les deux dernières heures à l’évaluation.</p><nav aria-label="Programme" class="path-tabs"><a href="#fondamentaux">Fondamentaux du SQL</a><a href="#analyse">Analyse et interrogation des données</a><a href="#programmation">Vues et programmation SQL</a><a href="#documents">Données semi-structurées et évaluation</a></nav><p class="catalogue-legend"><span class="legend-dot course-dot"></span> Cours <span class="legend-dot quiz-dot"></span> QCM <span class="legend-dot assessment-dot"></span> Évaluations</p>
+<section class="home-path-section" id="fondamentaux"><span aria-hidden="true" class="legacy-anchor" id="jour-1-matin"></span><div class="section-heading"><div><p class="eyebrow">01 / Comprendre et structurer</p><h2>Fondamentaux du SQL</h2></div><p>Découvrir les tables, les requêtes de base et les règles d’intégrité.</p></div><nav aria-label="Fondamentaux du SQL" class="path-grid"><div class="path-card course-card">
+<span class="card-top"><span class="step-number">01</span><span class="pill">Cours</span></span>
+<h3>Le modèle relationnel</h3>
+<p>Suivez une commande dans les quatre tables du magasin, puis entraînez-vous sur des situations papier avant de passer au SQL.</p>
+<div class="card-bottom">
+<a href="introduction-modele-relationnel.html">Ouvrir le cours ↗</a>
+<a href="introduction-modele-relationnel.html#slide-4">Exercices →</a>
+</div>
+</div><a class="path-card quiz-card" href="qcm-modele-relationnel.html"><span class="card-top"><span class="step-number">Q01</span><span class="pill">QCM</span></span><h3>Le modèle relationnel</h3><p>Vérifiez votre compréhension avec 4 questions.</p><span class="card-bottom">Ouvrir le QCM →</span></a><div class="path-card course-card"><span class="card-top"><span class="step-number">02</span><span class="pill">Cours</span></span>
+<h3>Requêtes SQL : lecture et modification</h3><p>Lire le catalogue, filtrer les stocks et modifier une liste de pièces.</p><div class="card-bottom"><a href="rappels-sql.html">Ouvrir le cours ↗</a><a href="rappels-sql.html#slide-4">Exercices →</a></div></div><a class="path-card quiz-card" href="qcm-rappels-sql.html"><span class="card-top"><span class="step-number">Q02</span><span class="pill">QCM</span></span><h3>Requêtes SQL : lecture et modification</h3><p>Vérifiez votre compréhension avec 4 questions.</p><span class="card-bottom">Ouvrir le QCM →</span></a><div class="path-card course-card"><span class="card-top"><span class="step-number">03</span><span class="pill">Cours</span></span>
+<h3>Clés et contraintes d’intégrité</h3><p>Faire respecter les règles du magasin au moment de chaque écriture.</p><div class="card-bottom"><a href="cles-contraintes.html">Ouvrir le cours ↗</a><a href="cles-contraintes.html#slide-4">Exercices →</a></div></div><a class="path-card quiz-card" href="qcm-cles-contraintes.html"><span class="card-top"><span class="step-number">Q03</span><span class="pill">QCM</span></span><h3>Clés et contraintes d’intégrité</h3><p>Vérifiez votre compréhension avec 4 questions.</p><span class="card-bottom">Ouvrir le QCM →</span></a></nav></section><section class="home-path-section" id="analyse"><span aria-hidden="true" class="legacy-anchor" id="jour-1-apres-midi"></span><div class="section-heading"><div><p class="eyebrow">02 / Interroger et analyser</p><h2>Analyse et interrogation des données</h2></div><p>Regrouper les données, relier les tables et décomposer les requêtes.</p></div><nav aria-label="Analyse et interrogation des données" class="path-grid"><div class="path-card course-card"><span class="card-top"><span class="step-number">04</span><span class="pill">Cours</span></span>
+<h3>Fonctions et agrégations SQL</h3><p>Passer des références et des lignes de vente à des indicateurs de magasin.</p><div class="card-bottom"><a href="agregations.html">Ouvrir le cours ↗</a><a href="agregations.html#slide-4">Exercices →</a></div></div><a class="path-card quiz-card" href="qcm-agregations.html"><span class="card-top"><span class="step-number">Q04</span><span class="pill">QCM</span></span><h3>Fonctions et agrégations SQL</h3><p>Vérifiez votre compréhension avec 4 questions.</p><span class="card-bottom">Ouvrir le QCM →</span></a><div class="path-card course-card"><span class="card-top"><span class="step-number">05</span><span class="pill">Cours</span></span>
+<h3>Jointures internes et externes</h3><p>Relier les clients, les commandes et les pièces tout en gardant visibles les absences de vente.</p><div class="card-bottom"><a href="jointures.html">Ouvrir le cours ↗</a><a href="jointures.html#slide-4">Exercices →</a></div></div><a class="path-card quiz-card" href="qcm-jointures.html"><span class="card-top"><span class="step-number">Q05</span><span class="pill">QCM</span></span><h3>Jointures internes et externes</h3><p>Vérifiez votre compréhension avec 4 questions.</p><span class="card-bottom">Ouvrir le QCM →</span></a><div class="path-card course-card"><span class="card-top"><span class="step-number">06</span><span class="pill">Cours</span></span>
+<h3>CTE et requêtes récursives</h3><p>Découper un calcul en étapes et produire une série avec une CTE récursive.</p><div class="card-bottom"><a href="cte.html">Ouvrir le cours ↗</a><a href="cte.html#slide-4">Exercices →</a></div></div><a class="path-card quiz-card" href="qcm-cte.html"><span class="card-top"><span class="step-number">Q06</span><span class="pill">QCM</span></span><h3>CTE et requêtes récursives</h3><p>Vérifiez votre compréhension avec 4 questions.</p><span class="card-bottom">Ouvrir le QCM →</span></a></nav></section><section class="home-path-section" id="programmation"><span aria-hidden="true" class="legacy-anchor" id="jour-2-matin"></span><div class="section-heading"><div><p class="eyebrow">03 / Réutiliser et automatiser</p><h2>Vues et programmation SQL</h2></div><p>Créer des vues, des procédures et des transactions fiables.</p></div><nav aria-label="Vues et programmation SQL" class="path-grid"><div class="path-card course-card"><span class="card-top"><span class="step-number">07</span><span class="pill">Cours</span></span>
+<h3>Vues et réutilisation des requêtes</h3><p>Donner un nom durable à une requête et la réutiliser dans plusieurs rapports.</p><div class="card-bottom"><a href="vues-sql.html">Ouvrir le cours ↗</a><a href="vues-sql.html#slide-4">Exercices →</a></div></div><a class="path-card quiz-card" href="qcm-vues-sql.html"><span class="card-top"><span class="step-number">Q07</span><span class="pill">QCM</span></span><h3>Vues et réutilisation des requêtes</h3><p>Vérifiez votre compréhension avec 4 questions.</p><span class="card-bottom">Ouvrir le QCM →</span></a><div class="path-card course-card"><span class="card-top"><span class="step-number">08</span><span class="pill">Cours</span></span>
+<h3>Procédures stockées et paramètres</h3><p>Appeler une routine MySQL et récupérer un calcul avec un paramètre de sortie.</p><div class="card-bottom"><a href="procedures-stockees.html">Ouvrir le cours ↗</a><a href="procedures-stockees.html#slide-4">Exercices →</a></div></div><a class="path-card quiz-card" href="qcm-procedures-stockees.html"><span class="card-top"><span class="step-number">Q08</span><span class="pill">QCM</span></span><h3>Procédures stockées et paramètres</h3><p>Vérifiez votre compréhension avec 4 questions.</p><span class="card-bottom">Ouvrir le QCM →</span></a><div class="path-card course-card"><span class="card-top"><span class="step-number">09</span><span class="pill">Cours</span></span>
+<h3>Transactions, atomicité et exceptions</h3><p>Garder cohérents le stock et les lignes de vente lorsqu’une écriture échoue.</p><div class="card-bottom"><a href="transactions.html">Ouvrir le cours ↗</a><a href="transactions.html#slide-4">Exercices →</a></div></div><a class="path-card quiz-card" href="qcm-transactions.html"><span class="card-top"><span class="step-number">Q09</span><span class="pill">QCM</span></span><h3>Transactions, atomicité et exceptions</h3><p>Vérifiez votre compréhension avec 4 questions.</p><span class="card-bottom">Ouvrir le QCM →</span></a></nav></section><section class="home-path-section" id="documents"><span aria-hidden="true" class="legacy-anchor" id="jour-2-apres-midi"></span><div class="section-heading"><div><p class="eyebrow">04 / Explorer et valider</p><h2>Données semi-structurées et évaluation</h2></div><p>Manipuler des documents JSON et mobiliser les acquis du parcours.</p></div><nav aria-label="Données semi-structurées et évaluation" class="path-grid"><div class="path-card course-card"><span class="card-top"><span class="step-number">10</span><span class="pill">Cours</span></span>
+<h3>Documents JSON dans MySQL</h3><p>Interroger et modifier les propriétés variables de pièces décrites en JSON.</p><div class="card-bottom"><a href="documents-json.html">Ouvrir le cours ↗</a><a href="documents-json.html#slide-4">Exercices →</a></div></div><a class="path-card quiz-card" href="qcm-documents-json.html"><span class="card-top"><span class="step-number">Q10</span><span class="pill">QCM</span></span><h3>Documents JSON dans MySQL</h3><p>Vérifiez votre compréhension avec 4 questions.</p><span class="card-bottom">Ouvrir le QCM →</span></a><a class="path-card assessment-card" href="synthese-jour-1.html"><span class="card-top"><span class="step-number">E01</span><span class="pill">Évaluation</span></span><h3>Exercices de synthèse</h3><p>Deux requêtes pour mobiliser les jointures, les agrégations et les CTE.</p><span class="card-bottom">Ouvrir la synthèse →</span></a><a class="path-card assessment-card" href="interrogation.html"><span class="card-top"><span class="step-number">E02</span><span class="pill">Évaluation</span></span><h3>Évaluation individuelle</h3><p>Interrogation de 2 heures, notée sur 20 points.</p><span class="card-bottom">Ouvrir l’interrogation →</span></a></nav></section></main><footer class="site-footer"><span>Le labo SQL / CODA</span><a href="index.html">Le parcours ↑</a></footer></body></html>

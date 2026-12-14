@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+
+<html lang="fr"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><meta content="#f7f8f2" name="theme-color"/><title>Expressions de table communes (CTE) · Le labo SQL</title>
+<link href="assets/site.css" rel="stylesheet"/><link href="assets/slides.css" rel="stylesheet"/><link href="assets/lego.css" rel="stylesheet"/>
+<noscript><style>.slide-card[hidden]{display:block!important}.slide-card{margin-bottom:24px}.card-controls,.deck-toolbar,.progress-line,progress,.qcm-submit{display:none!important}</style></noscript></head>
+<body class="deck-page reading-mode"><a class="skip-link" href="#contenu">Aller au contenu</a>
+<header class="site-header"><a class="brand" href="index.html"><span aria-hidden="true" class="brand-icon">s.</span> Le labo SQL <span class="brand-course">/ CODA</span></a><nav aria-label="Navigation principale" class="header-actions"><a class="back-link" href="index.html">← Le parcours</a><button aria-label="Plein écran" class="icon-button" id="fullscreen">⤢</button></nav></header>
+<main class="learning-main" id="contenu"><div class="page-heading"><div><p class="eyebrow">Chapitre 6</p><h1>Expressions de table communes (CTE)</h1><p>Découper un calcul en étapes et produire une série avec une CTE récursive.</p></div><span class="chapter-count">11 cartes</span></div>
+<div class="deck-toolbar"><div aria-label="Mode d’affichage" class="mode-switch" role="group"><button aria-pressed="false" id="mode-slides">Slides</button><button aria-pressed="true" id="mode-reading">Lecture continue</button></div><div class="toolbar-actions"><a class="text-button" href="cte.html#slide-4">Lire les exercices</a><button class="text-button" id="print">Imprimer / PDF ↗</button><button aria-controls="outline" aria-expanded="false" class="text-button mobile-only" id="toggle-outline">Sommaire ☰</button></div></div>
+<div class="progress-line"><span aria-live="polite" id="position" role="status">Slide 1 sur 11</span><span id="progress-label">9 %</span></div><progress aria-label="Progression du chapitre" id="progress" max="11" value="1"></progress>
+<div class="learning-layout">
+<aside class="sidebar" id="outline"><p class="sidebar-title">Dans ce chapitre</p>
+<nav aria-label="Sommaire du chapitre" class="slide-list"><a class="slide-link" data-slide-link="1" href="#slide-1"><small>01</small><span>Nommer un résultat intermédiaire</span></a>
+<a class="slide-link" data-slide-link="2" href="#slide-2"><small>02</small><span>Empiler ou enchaîner des résultats</span></a>
+<a class="slide-link" data-slide-link="3" href="#slide-3"><small>03</small><span>Produire une suite de 1 à 5</span></a>
+<a class="slide-link" data-slide-link="4" href="#slide-4"><small>04</small><span>Exercice 1 · Nommer le stock disponible</span></a>
+<a class="slide-link" data-slide-link="5" href="#slide-5"><small>05</small><span>Exercice 2 · Isoler les commandes en attente</span></a>
+<a class="slide-link" data-slide-link="6" href="#slide-6"><small>06</small><span>Exercice 3 · Comparer deux listes</span></a>
+<a class="slide-link" data-slide-link="7" href="#slide-7"><small>07</small><span>Exercice 4 · Enchaîner deux CTE</span></a>
+<a class="slide-link" data-slide-link="8" href="#slide-8"><small>08</small><span>Exercice 5 · Générer dix carrés</span></a>
+<a class="slide-link" data-slide-link="9" href="#slide-9"><small>09</small><span>Exercice 6 · Comparer au prix moyen</span></a>
+<a class="slide-link" data-slide-link="10" href="#slide-10"><small>10</small><span>Exercice 7 · Remplir les jours sans commande</span></a>
+<a class="slide-link" data-slide-link="11" href="#slide-11"><small>11</small><span>Exercice 8 · Comparer les tickets à leur moyenne</span></a></nav>
+<p class="side-note">Atelier MySQL 8.0.16+. Chargez le jeu une fois dans une base de formation neuve, puis sélectionnez <code>lego_course</code>.</p><a download="" href="atelier/lego-course.sql">Jeu de données MySQL ↓</a></aside><div class="content-column"><div id="slides">
+<article aria-labelledby="titre-1" class="slide-card" id="slide-1">
+<p class="question-kicker">Cours · Principe <span class="pill">01 / 11</span></p>
+<div class="prose"><h2 id="titre-1">Nommer un résultat intermédiaire</h2><p class="business-goal"><strong>Question métier :</strong> Comment découper un calcul en étapes lisibles ?</p>
+<p>WITH permet de donner un nom à une requête pendant l’instruction qui la contient.</p>
+<pre class="sql"><code><span class="sql-keyword">WITH</span> available <span class="sql-keyword">AS</span> (
+    <span class="sql-keyword">SELECT</span> <span class="sql-keyword">reference</span>, stock <span class="sql-keyword">FROM</span> pieces <span class="sql-keyword">WHERE</span> stock <span class="sql-operator">&gt;</span> <span class="sql-number">0</span>
+)
+<span class="sql-keyword">SELECT</span> <span class="sql-keyword">reference</span> <span class="sql-keyword">FROM</span> available <span class="sql-keyword">WHERE</span> stock <span class="sql-operator">&lt;</span> <span class="sql-number">10</span>;</code></pre>
+<p>La CTE définit le stock disponible. Le SELECT extérieur se concentre sur le seuil de réapprovisionnement.</p>
+<div class="guided-example"><h3>Construire une CTE en deux étapes</h3><pre class="sql"><code><span class="sql-keyword">SELECT</span> <span class="sql-keyword">reference</span>, stock <span class="sql-keyword">FROM</span> pieces <span class="sql-keyword">WHERE</span> stock <span class="sql-operator">&gt;</span> <span class="sql-number">0</span>;
+<span class="sql-keyword">WITH</span> available <span class="sql-keyword">AS</span> (
+    <span class="sql-keyword">SELECT</span> <span class="sql-keyword">reference</span>, stock <span class="sql-keyword">FROM</span> pieces <span class="sql-keyword">WHERE</span> stock <span class="sql-operator">&gt;</span> <span class="sql-number">0</span>
+)
+<span class="sql-keyword">SELECT</span> <span class="sql-keyword">reference</span> <span class="sql-keyword">FROM</span> available <span class="sql-keyword">WHERE</span> stock <span class="sql-operator">&lt;</span> <span class="sql-number">10</span>;</code></pre><p>Le premier résultat contient cinq références ; le second ne conserve que PL-012 et WH-030.</p></div>
+<p><strong>Parcours conseillé :</strong> lire les trois cartes de cours, réaliser les exercices 1 et 2, puis choisir un ou deux exercices intermédiaires parmi les exercices 3 à 6. Les exercices 7 et 8 sont des défis facultatifs.</p>
+</div>
+</article>
+<article aria-labelledby="titre-2" class="slide-card" id="slide-2">
+<p class="question-kicker">Cours · Syntaxe <span class="pill">02 / 11</span></p>
+<div class="prose"><h2 id="titre-2">Empiler ou enchaîner des résultats</h2>
+<p>Les branches de UNION doivent renvoyer le même nombre de colonnes compatibles. UNION élimine les lignes identiques. UNION ALL les conserve.</p>
+<pre class="sql"><code><span class="sql-keyword">WITH</span> red <span class="sql-keyword">AS</span> (
+    <span class="sql-keyword">SELECT</span> id <span class="sql-keyword">FROM</span> pieces <span class="sql-keyword">WHERE</span> color <span class="sql-operator">=</span> <span class="sql-string">'</span><span class="sql-string">red</span><span class="sql-string">'</span>
+), cheap <span class="sql-keyword">AS</span> (
+    <span class="sql-keyword">SELECT</span> id <span class="sql-keyword">FROM</span> pieces <span class="sql-keyword">WHERE</span> price <span class="sql-operator">&lt;</span> <span class="sql-number">1</span>
+)
+<span class="sql-keyword">SELECT</span> id <span class="sql-keyword">FROM</span> red
+<span class="sql-keyword">UNION</span> <span class="sql-keyword">ALL</span>
+<span class="sql-keyword">SELECT</span> id <span class="sql-keyword">FROM</span> cheap;</code></pre>
+<p>La brique 21 est rouge et coûte moins de 1 €. Son identifiant ressort deux fois avec UNION ALL, une seule fois avec UNION.</p>
+<div class="guided-example"><h3>Une CTE qui lit la précédente</h3><pre class="sql"><code><span class="sql-keyword">WITH</span> valuation <span class="sql-keyword">AS</span> (
+    <span class="sql-keyword">SELECT</span> <span class="sql-keyword">reference</span>, stock <span class="sql-operator">*</span> price <span class="sql-keyword">AS</span> amount <span class="sql-keyword">FROM</span> pieces
+), selected <span class="sql-keyword">AS</span> (
+    <span class="sql-keyword">SELECT</span> <span class="sql-operator">*</span> <span class="sql-keyword">FROM</span> valuation <span class="sql-keyword">WHERE</span> amount <span class="sql-operator">&gt;=</span> <span class="sql-number">20</span>
+)
+<span class="sql-keyword">SELECT</span> <span class="sql-operator">*</span> <span class="sql-keyword">FROM</span> selected <span class="sql-keyword">ORDER</span> <span class="sql-keyword">BY</span> amount <span class="sql-keyword">DESC</span>;</code></pre><p>Résultat : BR-001 (240 €) et WH-030 (24 €). La seconde CTE lit la première, et non une table physique.</p><p>Pour comparer chaque pièce au prix moyen, une CTE <code>avg_price</code> contenant <code>SELECT AVG(price) AS average_price FROM pieces</code> produit une seule ligne. <code>FROM pieces p CROSS JOIN avg_price a WHERE p.price &gt; a.average_price</code> associe ce seuil à chaque pièce sans multiplier le nombre de pièces.</p></div>
+</div>
+</article>
+<article aria-labelledby="titre-3" class="slide-card" id="slide-3">
+<p class="question-kicker">Cours · Exemple commenté <span class="pill">03 / 11</span></p>
+<div class="prose"><h2 id="titre-3">Produire une suite de 1 à 5</h2>
+<p>Une CTE récursive comporte une valeur de départ et une étape qui réutilise le résultat précédent.</p>
+<pre class="sql"><code><span class="sql-keyword">WITH</span> <span class="sql-keyword">RECURSIVE</span> numbers (n) <span class="sql-keyword">AS</span> (
+    <span class="sql-keyword">SELECT</span> <span class="sql-number">1</span>
+    <span class="sql-keyword">UNION</span> <span class="sql-keyword">ALL</span>
+    <span class="sql-keyword">SELECT</span> n <span class="sql-operator">+</span> <span class="sql-number">1</span> <span class="sql-keyword">FROM</span> numbers <span class="sql-keyword">WHERE</span> n <span class="sql-operator">&lt;</span> <span class="sql-number">5</span>
+)
+<span class="sql-keyword">SELECT</span> n <span class="sql-keyword">FROM</span> numbers <span class="sql-keyword">ORDER</span> <span class="sql-keyword">BY</span> n;</code></pre>
+<p>Le test porte sur la valeur précédente. À 4, il produit 5. À 5, il arrête la génération.</p>
+<div class="guided-example"><h3>Suivre les itérations</h3><p>Départ : 1. La condition 1 &lt; 5 permet de produire 2, puis 3, 4 et 5. À 5 elle devient fausse. ORDER BY n fixe l’ordre d’affichage. Pour un calendrier, la même idée s’applique avec DATE et + INTERVAL 1 DAY.</p></div>
+<section class="active-practice"><h3>Pause active · 3 à 5 minutes</h3><p><strong>1. Prédire avant d’exécuter</strong></p><p>Quels identifiants restent après les deux filtres ?</p><pre class="sql"><code><span class="sql-keyword">WITH</span> available <span class="sql-keyword">AS</span> (<span class="sql-keyword">SELECT</span> id, price <span class="sql-keyword">FROM</span> pieces <span class="sql-keyword">WHERE</span> stock &gt; <span class="sql-number">0</span>)
+<span class="sql-keyword">SELECT</span> id <span class="sql-keyword">FROM</span> available <span class="sql-keyword">WHERE</span> price &lt; <span class="sql-number">2</span> <span class="sql-keyword">ORDER</span> <span class="sql-keyword">BY</span> id;</code></pre><p><strong>2. Déboguer</strong></p><p>La CTE doit être utilisée dans la même instruction. Corrigez le séparateur superflu.</p><pre class="sql"><code><span class="sql-keyword">WITH</span> available <span class="sql-keyword">AS</span> (<span class="sql-keyword">SELECT</span> id <span class="sql-keyword">FROM</span> pieces <span class="sql-keyword">WHERE</span> stock &gt; <span class="sql-number">0</span>);
+<span class="sql-keyword">SELECT</span> id <span class="sql-keyword">FROM</span> available;</code></pre><p class="practice-note">Notez votre raisonnement avant de comparer avec le formateur. Les exemples utilisent le jeu initial ; les instructions volontairement erronées ou les créations d’objets sont à analyser sur papier.</p></section></div>
+</article>
+<article aria-labelledby="titre-4" class="slide-card" id="slide-4">
+<p class="question-kicker">Exercice 1 · Facile  <span class="priority essential">Essentiel</span> <span class="pill">04 / 11</span></p>
+<div class="prose"><h2 id="titre-4">Nommer le stock disponible</h2>
+<h3>Énoncé</h3>
+<p>Créez une CTE available contenant les références en stock. Lisez leurs identifiants et leurs stocks dans le SELECT extérieur.</p>
+<details class="hint"><summary>Indice 1 · Raisonnement</summary><p>Le nom de la CTE est visible dans l’instruction qui suit.</p></details>
+<details class="hint"><summary>Indice 2 · Point de départ SQL</summary><pre class="sql"><code><span class="sql-keyword">SHOW</span> <span class="sql-keyword">COLUMNS</span> <span class="sql-keyword">FROM</span> pieces;</code></pre></details>
+
+</div>
+</article>
+<article aria-labelledby="titre-5" class="slide-card" id="slide-5">
+<p class="question-kicker">Exercice 2 · Facile  <span class="priority essential">Essentiel</span> <span class="pill">05 / 11</span></p>
+<div class="prose"><h2 id="titre-5">Isoler les commandes en attente</h2>
+<h3>Énoncé</h3>
+<p>Créez une CTE listant le numéro et le statut des commandes pending. Récupérez seulement leurs numéros dans la requête principale.</p>
+<details class="hint"><summary>Indice 1 · Raisonnement</summary><p>Filtrez le statut dans la définition de la CTE.</p></details>
+<details class="hint"><summary>Indice 2 · Point de départ SQL</summary><pre class="sql"><code><span class="sql-keyword">SELECT</span> <span class="sql-keyword">DISTINCT</span> <span class="sql-keyword">status</span> <span class="sql-keyword">FROM</span> orders;</code></pre></details>
+
+</div>
+</article>
+<article aria-labelledby="titre-6" class="slide-card" id="slide-6">
+<p class="question-kicker">Exercice 3 · Intermédiaire  <span class="priority consolidation">Consolidation</span> <span class="pill">06 / 11</span></p>
+<div class="prose"><h2 id="titre-6">Comparer deux listes</h2>
+<h3>Énoncé</h3>
+<p>Réunissez les pièces rouges et celles à moins de 1 €, en ne retournant que les identifiants. Comparez les résultats de UNION et UNION ALL.</p>
+<details class="hint"><summary>Indice 1 · Raisonnement</summary><p>Cherchez la référence qui remplit les deux critères.</p></details>
+<details class="hint"><summary>Indice 2 · Point de départ SQL</summary><pre class="sql"><code><span class="sql-keyword">SELECT</span> id, color, price <span class="sql-keyword">FROM</span> pieces;</code></pre></details>
+
+</div>
+</article>
+<article aria-labelledby="titre-7" class="slide-card" id="slide-7">
+<p class="question-kicker">Exercice 4 · Intermédiaire  <span class="priority consolidation">Consolidation</span> <span class="pill">07 / 11</span></p>
+<div class="prose"><h2 id="titre-7">Enchaîner deux CTE</h2>
+<h3>Énoncé</h3>
+<p>Calculez la valeur du stock de chaque pièce dans une première CTE. Dans une seconde, retenez les références valant au moins 20 € en stock. Affichez-les par valeur décroissante.</p>
+<details class="hint"><summary>Indice 1 · Raisonnement</summary><p>La seconde CTE peut lire la première.</p></details>
+<details class="hint"><summary>Indice 2 · Point de départ SQL</summary><pre class="sql"><code><span class="sql-keyword">SELECT</span> id, stock, price <span class="sql-keyword">FROM</span> pieces;</code></pre></details>
+
+</div>
+</article>
+<article aria-labelledby="titre-8" class="slide-card" id="slide-8">
+<p class="question-kicker">Exercice 5 · Intermédiaire  <span class="priority consolidation">Consolidation</span> <span class="pill">08 / 11</span></p>
+<div class="prose"><h2 id="titre-8">Générer dix carrés</h2>
+<h3>Énoncé</h3>
+<p>Générez les entiers de 1 à 10 sans table source. Affichez leur carré dans une deuxième colonne.</p>
+<details class="hint"><summary>Indice 1 · Raisonnement</summary><p>Gardez le carré dans la projection finale.</p></details>
+<details class="hint"><summary>Indice 2 · Point de départ SQL</summary><pre class="sql"><code><span class="sql-keyword">SELECT</span> <span class="sql-number">1</span> <span class="sql-keyword">AS</span> first_number;</code></pre></details>
+
+</div>
+</article>
+<article aria-labelledby="titre-9" class="slide-card" id="slide-9">
+<p class="question-kicker">Exercice 6 · Intermédiaire  <span class="priority consolidation">Consolidation</span> <span class="pill">09 / 11</span></p>
+<div class="prose"><h2 id="titre-9">Comparer au prix moyen</h2>
+<h3>Énoncé</h3>
+<p>Calculez le prix catalogue moyen dans une CTE à une ligne. Affichez les références strictement au-dessus de cette moyenne.</p>
+<details class="hint"><summary>Indice 1 · Raisonnement</summary><p>Utilisez la valeur calculée sans l’arrondir pour la comparaison.</p></details>
+<details class="hint"><summary>Indice 2 · Point de départ SQL</summary><pre class="sql"><code><span class="sql-keyword">SELECT</span> price <span class="sql-keyword">FROM</span> pieces;</code></pre></details>
+
+</div>
+</article>
+<article aria-labelledby="titre-10" class="slide-card" id="slide-10">
+<p class="question-kicker">Exercice 7 · Difficile · Synthèse  <span class="priority challenge">Défi</span> <span class="pill">10 / 11</span></p>
+<div class="prose"><h2 id="titre-10">Remplir les jours sans commande</h2>
+<h3>Énoncé</h3>
+<p>Produisez les dates du 3 au 8 avril 2026 inclus, puis le nombre de commandes à chaque date. Conservez le 4 avril avec zéro.</p>
+<details class="hint"><summary>Indice 1 · Raisonnement</summary><p>Générez le calendrier avant de le joindre aux commandes.</p></details>
+<details class="hint"><summary>Indice 2 · Point de départ SQL</summary><pre class="sql"><code><span class="sql-keyword">SELECT</span> <span class="sql-keyword">DATE</span>(<span class="sql-string">'</span><span class="sql-string">2026-04-03</span><span class="sql-string">'</span>) <span class="sql-keyword">AS</span> first_day;</code></pre></details>
+
+</div>
+</article>
+<article aria-labelledby="titre-11" class="slide-card" id="slide-11">
+<p class="question-kicker">Exercice 8 · Difficile · Synthèse  <span class="priority challenge">Défi</span> <span class="pill">11 / 11</span></p>
+<div class="prose"><h2 id="titre-11">Comparer les tickets à leur moyenne</h2>
+<h3>Énoncé</h3>
+<p>Calculez les totaux des commandes contenant des lignes dans une CTE, puis leur moyenne dans une autre. Listez les commandes au-dessus de cette moyenne, tous statuts inclus.</p>
+<details class="hint"><summary>Indice 1 · Raisonnement</summary><p>Chaque ticket doit peser une seule fois dans la moyenne.</p></details>
+<details class="hint"><summary>Indice 2 · Point de départ SQL</summary><pre class="sql"><code><span class="sql-keyword">SELECT</span> order_id, quantity, unit_price <span class="sql-keyword">FROM</span> order_items;</code></pre></details>
+
+<div class="chapter-end"><a class="button primary" href="qcm-cte.html">Passer au QCM →</a></div>
+</div>
+</article>
+</div>
+<nav aria-label="Navigation des cartes" class="card-controls"><button class="button" disabled="" id="previous">← Précédente</button><span class="page-number" id="page-number">01 / 11</span><button class="button primary" id="next">Suivante →</button></nav>
+</div></div></main>
+<footer class="site-footer"><span>Le labo SQL / CODA</span><a href="#slide-1">Revenir au début du chapitre ↑</a></footer>
+<script defer="" src="assets/slides-relationnel.js"></script>
+</body></html>

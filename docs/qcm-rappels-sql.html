@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QCM — Rappels SQL · Le labo SQL</title>
+<link rel="stylesheet" href="assets/site.css"><link rel="stylesheet" href="assets/slides.css"><link rel="stylesheet" href="assets/lego.css">
+</head><body class="quiz-page"><a class="skip-link" href="#contenu">Aller au contenu</a>
+<header class="site-header"><a class="brand" href="index.html"><span class="brand-icon" aria-hidden="true">s.</span> Le labo SQL <span class="brand-course">/ CODA</span></a><a class="back-link" href="index.html">← Le parcours</a></header>
+<main class="learning-main problems-page" id="contenu">
+<div class="course-intro"><p class="eyebrow">Chapitre 2 · QCM</p><h1>Rappels SQL</h1></div>
+<noscript><p>Activez JavaScript pour valider chaque question et obtenir votre score.</p></noscript>
+<form id="chapter-quiz" class="qcm-review">
+  <p id="quiz-progress" class="question-kicker" aria-live="polite">Question 1 sur 4</p>
+  <fieldset class="qcm-question" data-answer="2" data-explanation="WHERE sélectionne les lignes de stock positif.">
+  <legend tabindex="-1">Quelle clause conserve seulement les pièces disponibles ?</legend>
+  <div class="qcm-options">
+<label class="qcm-choice"><input type="radio" name="question-1" value="1" required><span>LIMIT 1</span></label>
+<label class="qcm-choice"><input type="radio" name="question-1" value="2" required><span>WHERE stock &gt; 0</span></label>
+<label class="qcm-choice"><input type="radio" name="question-1" value="3" required><span>ORDER BY stock</span></label>
+  </div>
+</fieldset>
+<fieldset class="qcm-question" data-answer="1" data-explanation="DISTINCT supprime les doublons du résultat projeté." hidden disabled>
+  <legend tabindex="-1">Que fait DISTINCT color ?</legend>
+  <div class="qcm-options">
+<label class="qcm-choice"><input type="radio" name="question-2" value="1" required><span>Il affiche chaque couleur une fois</span></label>
+<label class="qcm-choice"><input type="radio" name="question-2" value="2" required><span>Il additionne les stocks</span></label>
+<label class="qcm-choice"><input type="radio" name="question-2" value="3" required><span>Il trie les couleurs par fréquence</span></label>
+  </div>
+</fieldset>
+<fieldset class="qcm-question" data-answer="3" data-explanation="id départage les égalités sur price." hidden disabled>
+  <legend tabindex="-1">Quel tri donne un ordre stable entre deux prix identiques ?</legend>
+  <div class="qcm-options">
+<label class="qcm-choice"><input type="radio" name="question-3" value="1" required><span>ORDER BY price</span></label>
+<label class="qcm-choice"><input type="radio" name="question-3" value="2" required><span>LIMIT 2</span></label>
+<label class="qcm-choice"><input type="radio" name="question-3" value="3" required><span>ORDER BY price, id</span></label>
+  </div>
+</fieldset>
+<fieldset class="qcm-question" data-answer="2" data-explanation="UPDATE modifie les lignes qui satisfont WHERE." hidden disabled>
+  <legend tabindex="-1">Quelle instruction change la quantité d’une ligne existante ?</legend>
+  <div class="qcm-options">
+<label class="qcm-choice"><input type="radio" name="question-4" value="1" required><span>CREATE TABLE</span></label>
+<label class="qcm-choice"><input type="radio" name="question-4" value="2" required><span>UPDATE</span></label>
+<label class="qcm-choice"><input type="radio" name="question-4" value="3" required><span>INSERT</span></label>
+  </div>
+</fieldset>
+  <p id="quiz-status" role="status"></p>
+  <button class="button primary" id="validate-answer" type="submit">Valider ma réponse</button>
+  <button class="button primary" id="next-question" type="button" hidden>Question suivante →</button>
+</form>
+<section id="quiz-result" class="slide-card" hidden><h2 tabindex="-1">Votre score</h2>
+  <button type="button" class="button" id="retry-quiz">Recommencer</button></section>
+<p><a href="rappels-sql.html">Revoir le cours</a></p>
+</main><footer class="site-footer"><span>Le labo SQL / CODA</span><a href="index.html">Le parcours ↑</a></footer><script src="assets/qcm.js" defer></script></body></html>

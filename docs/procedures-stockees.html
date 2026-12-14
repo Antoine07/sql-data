@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+
+<html lang="fr"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><meta content="#f7f8f2" name="theme-color"/><title>Procédures stockées · Le labo SQL</title>
+<link href="assets/site.css" rel="stylesheet"/><link href="assets/slides.css" rel="stylesheet"/><link href="assets/lego.css" rel="stylesheet"/>
+<noscript><style>.slide-card[hidden]{display:block!important}.slide-card{margin-bottom:24px}.card-controls,.deck-toolbar,.progress-line,progress,.qcm-submit{display:none!important}</style></noscript></head>
+<body class="deck-page reading-mode"><a class="skip-link" href="#contenu">Aller au contenu</a>
+<header class="site-header"><a class="brand" href="index.html"><span aria-hidden="true" class="brand-icon">s.</span> Le labo SQL <span class="brand-course">/ CODA</span></a><nav aria-label="Navigation principale" class="header-actions"><a class="back-link" href="index.html">← Le parcours</a><button aria-label="Plein écran" class="icon-button" id="fullscreen">⤢</button></nav></header>
+<main class="learning-main" id="contenu"><div class="page-heading"><div><p class="eyebrow">Chapitre 8</p><h1>Procédures stockées</h1><p>Appeler une routine MySQL et récupérer un calcul avec un paramètre de sortie.</p></div><span class="chapter-count">11 cartes</span></div>
+<div class="deck-toolbar"><div aria-label="Mode d’affichage" class="mode-switch" role="group"><button aria-pressed="false" id="mode-slides">Slides</button><button aria-pressed="true" id="mode-reading">Lecture continue</button></div><div class="toolbar-actions"><a class="text-button" href="procedures-stockees.html#slide-4">Lire les exercices</a><button class="text-button" id="print">Imprimer / PDF ↗</button><button aria-controls="outline" aria-expanded="false" class="text-button mobile-only" id="toggle-outline">Sommaire ☰</button></div></div>
+<div class="progress-line"><span aria-live="polite" id="position" role="status">Slide 1 sur 11</span><span id="progress-label">9 %</span></div><progress aria-label="Progression du chapitre" id="progress" max="11" value="1"></progress>
+<div class="learning-layout">
+<aside class="sidebar" id="outline"><p class="sidebar-title">Dans ce chapitre</p>
+<nav aria-label="Sommaire du chapitre" class="slide-list"><a class="slide-link" data-slide-link="1" href="#slide-1"><small>01</small><span>Définir puis appeler une procédure</span></a>
+<a class="slide-link" data-slide-link="2" href="#slide-2"><small>02</small><span>Passer une entrée, récupérer une sortie</span></a>
+<a class="slide-link" data-slide-link="3" href="#slide-3"><small>03</small><span>Renvoyer le montant d’un ticket</span></a>
+<a class="slide-link" data-slide-link="4" href="#slide-4"><small>04</small><span>Exercice 1 · Tripler un nombre</span></a>
+<a class="slide-link" data-slide-link="5" href="#slide-5"><small>05</small><span>Exercice 2 · Lister les ruptures</span></a>
+<a class="slide-link" data-slide-link="6" href="#slide-6"><small>06</small><span>Exercice 3 · Renvoyer le prix d’une pièce</span></a>
+<a class="slide-link" data-slide-link="7" href="#slide-7"><small>07</small><span>Exercice 4 · Compter un stock de couleur</span></a>
+<a class="slide-link" data-slide-link="8" href="#slide-8"><small>08</small><span>Exercice 5 · Calculer le montant historique</span></a>
+<a class="slide-link" data-slide-link="9" href="#slide-9"><small>09</small><span>Exercice 6 · Calculer une remise locale</span></a>
+<a class="slide-link" data-slide-link="10" href="#slide-10"><small>10</small><span>Exercice 7 · Distinguer panier vide et commande inconnue</span></a>
+<a class="slide-link" data-slide-link="11" href="#slide-11"><small>11</small><span>Exercice 8 · Renvoyer deux indicateurs</span></a></nav>
+<p class="side-note">Atelier MySQL 8.0.16+. Chargez le jeu une fois dans une base de formation neuve, puis sélectionnez <code>lego_course</code>.</p><a download="" href="atelier/lego-course.sql">Jeu de données MySQL ↓</a><p class="side-note">Utilisez le client mysql pour les blocs avec DELIMITER. Exécutez les étapes d’un exercice dans la même connexion.</p></aside><div class="content-column"><div id="slides">
+<article aria-labelledby="titre-1" class="slide-card" id="slide-1">
+<p class="question-kicker">Cours · Principe <span class="pill">01 / 11</span></p>
+<div class="prose"><h2 id="titre-1">Définir puis appeler une procédure</h2><p class="business-goal"><strong>Question métier :</strong> Comment réutiliser un calcul en changeant simplement sa valeur d’entrée ?</p>
+<p>Une procédure regroupe des instructions sous un nom. Dans le client mysql, DELIMITER change le séparateur lu par le client pour transmettre le bloc BEGIN…END entier.</p>
+<pre class="sql"><code><span class="sql-keyword">DROP</span> <span class="sql-keyword">PROCEDURE</span> <span class="sql-keyword">IF</span> <span class="sql-keyword">EXISTS</span> demo_list;
+DELIMITER <span class="sql-operator">//</span>
+<span class="sql-keyword">CREATE</span> <span class="sql-keyword">PROCEDURE</span> demo_list()
+<span class="sql-keyword">BEGIN</span>
+    <span class="sql-keyword">SELECT</span> <span class="sql-keyword">reference</span>, stock <span class="sql-keyword">FROM</span> pieces <span class="sql-keyword">ORDER</span> <span class="sql-keyword">BY</span> id;
+<span class="sql-keyword">END</span><span class="sql-operator">//</span>
+DELIMITER ;
+<span class="sql-keyword">CALL</span> demo_list();</code></pre>
+<p>Le point-virgule termine le SELECT interne. Une fois la procédure définie, on rétablit le séparateur habituel pour CALL.</p>
+<p><strong>Parcours conseillé :</strong> lire les trois cartes de cours, réaliser les exercices 1 et 2, puis choisir un ou deux exercices intermédiaires parmi les exercices 3 à 6. Les exercices 7 et 8 sont des défis facultatifs.</p>
+</div>
+</article>
+<article aria-labelledby="titre-2" class="slide-card" id="slide-2">
+<p class="question-kicker">Cours · Syntaxe <span class="pill">02 / 11</span></p>
+<div class="prose"><h2 id="titre-2">Passer une entrée, récupérer une sortie</h2>
+<p>IN apporte un argument à la procédure. OUT permet de fournir un résultat à l’appelant. Une variable de session préfixée par @ reçoit ce résultat.</p>
+<pre class="sql"><code><span class="sql-keyword">DROP</span> <span class="sql-keyword">PROCEDURE</span> <span class="sql-keyword">IF</span> <span class="sql-keyword">EXISTS</span> demo_double;
+DELIMITER <span class="sql-operator">//</span>
+<span class="sql-keyword">CREATE</span> <span class="sql-keyword">PROCEDURE</span> demo_double(<span class="sql-keyword">IN</span> p_value <span class="sql-keyword">INT</span>, <span class="sql-keyword">OUT</span> p_result <span class="sql-keyword">INT</span>)
+<span class="sql-keyword">BEGIN</span>
+    <span class="sql-keyword">SET</span> p_result <span class="sql-operator">=</span> p_value <span class="sql-operator">*</span> <span class="sql-number">2</span>;
+<span class="sql-keyword">END</span><span class="sql-operator">//</span>
+DELIMITER ;
+<span class="sql-keyword">CALL</span> demo_double(<span class="sql-number">7</span>, @answer);
+<span class="sql-keyword">SELECT</span> @answer;</code></pre>
+<p>Le paramètre local p_result reçoit 14. Après CALL, la même connexion peut consulter @answer.</p>
+<div class="guided-example"><h3>Comprendre les variables locales</h3><pre class="sql"><code><span class="sql-keyword">DROP</span> <span class="sql-keyword">PROCEDURE</span> <span class="sql-keyword">IF</span> <span class="sql-keyword">EXISTS</span> demo_local;
+DELIMITER <span class="sql-operator">//</span>
+<span class="sql-keyword">CREATE</span> <span class="sql-keyword">PROCEDURE</span> demo_local(<span class="sql-keyword">IN</span> p_price <span class="sql-keyword">DECIMAL</span>(<span class="sql-number">8</span>,<span class="sql-number">2</span>), <span class="sql-keyword">OUT</span> p_final <span class="sql-keyword">DECIMAL</span>(<span class="sql-number">8</span>,<span class="sql-number">2</span>))
+<span class="sql-keyword">BEGIN</span>
+    <span class="sql-keyword">DECLARE</span> v_rate <span class="sql-keyword">DECIMAL</span>(<span class="sql-number">4</span>,<span class="sql-number">2</span>) <span class="sql-keyword">DEFAULT</span> <span class="sql-number">0.10</span>;
+    <span class="sql-keyword">SET</span> p_final <span class="sql-operator">=</span> <span class="sql-function">ROUND</span>(p_price <span class="sql-operator">*</span> (<span class="sql-number">1</span> <span class="sql-operator">-</span> v_rate), <span class="sql-number">2</span>);
+<span class="sql-keyword">END</span> <span class="sql-operator">//</span>
+DELIMITER ;
+<span class="sql-keyword">CALL</span> demo_local(<span class="sql-number">2.35</span>, @final);
+<span class="sql-keyword">SELECT</span> @final;</code></pre><p>DECLARE doit précéder les instructions exécutables. v_rate est locale au bloc ; @final est une variable de session. Résultat : 2,12 €.</p></div>
+</div>
+</article>
+<article aria-labelledby="titre-3" class="slide-card" id="slide-3">
+<p class="question-kicker">Cours · Exemple commenté <span class="pill">03 / 11</span></p>
+<div class="prose"><h2 id="titre-3">Renvoyer le montant d’un ticket</h2>
+<p>La routine reçoit l’identifiant de commande et place le total historique dans son paramètre OUT.</p>
+<pre class="sql"><code><span class="sql-keyword">DROP</span> <span class="sql-keyword">PROCEDURE</span> <span class="sql-keyword">IF</span> <span class="sql-keyword">EXISTS</span> demo_order_total;
+DELIMITER <span class="sql-operator">//</span>
+<span class="sql-keyword">CREATE</span> <span class="sql-keyword">PROCEDURE</span> demo_order_total(<span class="sql-keyword">IN</span> p_order_id <span class="sql-keyword">INT</span>, <span class="sql-keyword">OUT</span> p_amount <span class="sql-keyword">DECIMAL</span>(<span class="sql-number">12</span>,<span class="sql-number">2</span>))
+<span class="sql-keyword">BEGIN</span>
+    <span class="sql-keyword">SELECT</span> <span class="sql-keyword">COALESCE</span>(SUM(quantity <span class="sql-operator">*</span> unit_price), <span class="sql-number">0</span>)
+    <span class="sql-keyword">INTO</span> p_amount
+    <span class="sql-keyword">FROM</span> order_items
+    <span class="sql-keyword">WHERE</span> order_id <span class="sql-operator">=</span> p_order_id;
+<span class="sql-keyword">END</span><span class="sql-operator">//</span>
+DELIMITER ;
+<span class="sql-keyword">CALL</span> demo_order_total(<span class="sql-number">101</span>, @amount);
+<span class="sql-keyword">SELECT</span> @amount;</code></pre>
+<p>Le résultat vaut 16 €. Avec cette définition, une commande vide et un identifiant inconnu donnent tous deux zéro. Une règle de validation peut les distinguer.</p>
+<div class="guided-example"><h3>SELECT INTO, valeur absente et CASE</h3><pre class="sql"><code><span class="sql-keyword">SELECT</span> <span class="sql-function">MAX</span>(price) <span class="sql-keyword">FROM</span> pieces <span class="sql-keyword">WHERE</span> id <span class="sql-operator">=</span> <span class="sql-number">99999</span>;
+<span class="sql-keyword">SELECT</span> <span class="sql-keyword">CASE</span> <span class="sql-keyword">WHEN</span> <span class="sql-function">COUNT</span>(<span class="sql-operator">*</span>) <span class="sql-operator">=</span> <span class="sql-number">0</span> <span class="sql-keyword">THEN</span> NULL <span class="sql-keyword">ELSE</span> <span class="sql-function">SUM</span>(quantity <span class="sql-operator">*</span> unit_price) <span class="sql-keyword">END</span> <span class="sql-keyword">FROM</span> order_items <span class="sql-keyword">WHERE</span> order_id <span class="sql-operator">=</span> <span class="sql-number">101</span>;</code></pre><p>MAX sans ligne renvoie NULL ; le second calcul renvoie 16. Dans une procédure, SELECT expression INTO p_result FROM ... place une valeur dans une variable. Plusieurs expressions peuvent être affectées à plusieurs variables dans le même ordre. CASE choisit une valeur selon une condition.</p></div>
+<section class="active-practice"><h3>Pause active · 3 à 5 minutes</h3><p><strong>1. Prédire avant d’exécuter</strong></p><p>Quel résultat la procédure renvoie-t-elle après un appel avec 5 ? Raisonnez sans la créer.</p><pre class="sql"><code><span class="sql-keyword">DELIMITER</span> //
+<span class="sql-keyword">CREATE</span> <span class="sql-keyword">PROCEDURE</span> lab_prediction(<span class="sql-keyword">IN</span> p_n <span class="sql-keyword">INT</span>, <span class="sql-keyword">OUT</span> p_result <span class="sql-keyword">INT</span>)
+<span class="sql-keyword">BEGIN</span> <span class="sql-keyword">SET</span> p_result = p_n * <span class="sql-number">3</span>; <span class="sql-keyword">END</span> //
+<span class="sql-keyword">DELIMITER</span> ;
+<span class="sql-keyword">CALL</span> lab_prediction(<span class="sql-number">5</span>, @result);
+<span class="sql-keyword">SELECT</span> @result;</code></pre><p><strong>2. Déboguer</strong></p><p>Le calcul est correct, mais la sortie n’est pas récupérée. Corrigez l’appel sur papier.</p><pre class="sql"><code><span class="sql-keyword">CALL</span> lab_prediction(<span class="sql-number">5</span>, <span class="sql-number">0</span>);</code></pre><p class="practice-note">Notez votre raisonnement avant de comparer avec le formateur. Les exemples utilisent le jeu initial ; les instructions volontairement erronées ou les créations d’objets sont à analyser sur papier.</p></section></div>
+</article>
+<article aria-labelledby="titre-4" class="slide-card" id="slide-4">
+<p class="question-kicker">Exercice 1 · Facile  <span class="priority essential">Essentiel</span> <span class="pill">04 / 11</span></p>
+<div class="prose"><h2 id="titre-4">Tripler un nombre</h2>
+<h3>Énoncé</h3>
+<p>Définissez lab_triple avec une entrée entière et une sortie entière. Appelez-la pour 5 et affichez le résultat.</p>
+<details class="hint"><summary>Indice 1 · Raisonnement</summary><p>Utilisez un paramètre OUT et une variable de session.</p></details>
+<details class="hint"><summary>Indice 2 · Point de départ SQL</summary><pre class="sql"><code><span class="sql-keyword">SELECT</span> <span class="sql-number">5</span> <span class="sql-keyword">AS</span> sample_input;</code></pre></details>
+
+</div>
+</article>
+<article aria-labelledby="titre-5" class="slide-card" id="slide-5">
+<p class="question-kicker">Exercice 2 · Facile  <span class="priority essential">Essentiel</span> <span class="pill">05 / 11</span></p>
+<div class="prose"><h2 id="titre-5">Lister les ruptures</h2>
+<h3>Énoncé</h3>
+<p>Créez lab_shortages sans paramètre. La procédure doit retourner les références et noms des pièces épuisées. Appelez-la.</p>
+<details class="hint"><summary>Indice 1 · Raisonnement</summary><p>Un SELECT dans le corps peut retourner un tableau à l’appelant.</p></details>
+<details class="hint"><summary>Indice 2 · Point de départ SQL</summary><pre class="sql"><code><span class="sql-keyword">SHOW</span> <span class="sql-keyword">COLUMNS</span> <span class="sql-keyword">FROM</span> pieces;</code></pre></details>
+
+</div>
+</article>
+<article aria-labelledby="titre-6" class="slide-card" id="slide-6">
+<p class="question-kicker">Exercice 3 · Intermédiaire  <span class="priority consolidation">Consolidation</span> <span class="pill">06 / 11</span></p>
+<div class="prose"><h2 id="titre-6">Renvoyer le prix d’une pièce</h2>
+<h3>Énoncé</h3>
+<p>Créez lab_price avec un identifiant en entrée et un prix décimal en sortie. Testez la pièce 30 puis un numéro absent pour lequel la sortie doit être NULL.</p>
+<details class="hint"><summary>Indice 1 · Raisonnement</summary><p>Écrivez un SELECT qui renvoie aussi une valeur quand la recherche est vide.</p></details>
+<details class="hint"><summary>Indice 2 · Point de départ SQL</summary><pre class="sql"><code><span class="sql-keyword">SELECT</span> id <span class="sql-keyword">FROM</span> pieces <span class="sql-keyword">ORDER</span> <span class="sql-keyword">BY</span> id;</code></pre></details>
+
+</div>
+</article>
+<article aria-labelledby="titre-7" class="slide-card" id="slide-7">
+<p class="question-kicker">Exercice 4 · Intermédiaire  <span class="priority consolidation">Consolidation</span> <span class="pill">07 / 11</span></p>
+<div class="prose"><h2 id="titre-7">Compter un stock de couleur</h2>
+<h3>Énoncé</h3>
+<p>Écrivez lab_color_stock pour recevoir une couleur et renvoyer le stock cumulé dans un OUT. Donnez zéro pour une couleur absente.</p>
+<details class="hint"><summary>Indice 1 · Raisonnement</summary><p>Prenez en compte le résultat de SUM sur un ensemble vide.</p></details>
+<details class="hint"><summary>Indice 2 · Point de départ SQL</summary><pre class="sql"><code><span class="sql-keyword">SELECT</span> <span class="sql-keyword">DISTINCT</span> color <span class="sql-keyword">FROM</span> pieces;</code></pre></details>
+
+</div>
+</article>
+<article aria-labelledby="titre-8" class="slide-card" id="slide-8">
+<p class="question-kicker">Exercice 5 · Intermédiaire  <span class="priority consolidation">Consolidation</span> <span class="pill">08 / 11</span></p>
+<div class="prose"><h2 id="titre-8">Calculer le montant historique</h2>
+<h3>Énoncé</h3>
+<p>Écrivez lab_amount avec un numéro de commande en entrée et son montant en sortie. Vérifiez le ticket 101 et le panier vide 106.</p>
+<details class="hint"><summary>Indice 1 · Raisonnement</summary><p>Additionnez le produit du prix payé par la quantité.</p></details>
+<details class="hint"><summary>Indice 2 · Point de départ SQL</summary><pre class="sql"><code><span class="sql-keyword">SHOW</span> <span class="sql-keyword">COLUMNS</span> <span class="sql-keyword">FROM</span> order_items;</code></pre></details>
+
+</div>
+</article>
+<article aria-labelledby="titre-9" class="slide-card" id="slide-9">
+<p class="question-kicker">Exercice 6 · Intermédiaire  <span class="priority consolidation">Consolidation</span> <span class="pill">09 / 11</span></p>
+<div class="prose"><h2 id="titre-9">Calculer une remise locale</h2>
+<h3>Énoncé</h3>
+<p>Créez lab_discount avec un prix en entrée et un prix après remise de 10 % en sortie. Déclarez une variable locale décimale pour le taux et arrondissez au centime. Testez 2,35 €.</p>
+<details class="hint"><summary>Indice 1 · Raisonnement</summary><p>Les déclarations locales se placent au début du bloc.</p></details>
+<details class="hint"><summary>Indice 2 · Point de départ SQL</summary><pre class="sql"><code><span class="sql-keyword">SELECT</span> CAST(<span class="sql-number">2.35</span> <span class="sql-keyword">AS</span> <span class="sql-keyword">DECIMAL</span>(<span class="sql-number">8</span>,<span class="sql-number">2</span>)) <span class="sql-keyword">AS</span> price;</code></pre></details>
+
+</div>
+</article>
+<article aria-labelledby="titre-10" class="slide-card" id="slide-10">
+<p class="question-kicker">Exercice 7 · Difficile · Synthèse  <span class="priority challenge">Défi</span> <span class="pill">10 / 11</span></p>
+<div class="prose"><h2 id="titre-10">Distinguer panier vide et commande inconnue</h2>
+<h3>Énoncé</h3>
+<p>Écrivez lab_checked_total. Retournez zéro pour une commande existante sans lignes et NULL si le numéro n’existe pas. Vérifiez 101, 106 et 99999.</p>
+<details class="hint"><summary>Indice 1 · Raisonnement</summary><p>Une jointure partant des commandes distingue les deux situations.</p></details>
+<details class="hint"><summary>Indice 2 · Point de départ SQL</summary><pre class="sql"><code><span class="sql-keyword">SELECT</span> id <span class="sql-keyword">FROM</span> orders <span class="sql-keyword">ORDER</span> <span class="sql-keyword">BY</span> id;</code></pre></details>
+
+</div>
+</article>
+<article aria-labelledby="titre-11" class="slide-card" id="slide-11">
+<p class="question-kicker">Exercice 8 · Difficile · Synthèse  <span class="priority challenge">Défi</span> <span class="pill">11 / 11</span></p>
+<div class="prose"><h2 id="titre-11">Renvoyer deux indicateurs</h2>
+<h3>Énoncé</h3>
+<p>Écrivez lab_receipt avec deux sorties pour le nombre d’unités achetées et le montant du ticket. Vérifiez les deux sorties lors d’un seul appel pour la commande 101.</p>
+<details class="hint"><summary>Indice 1 · Raisonnement</summary><p>Une clause INTO peut viser plusieurs variables dans le même ordre.</p></details>
+<details class="hint"><summary>Indice 2 · Point de départ SQL</summary><pre class="sql"><code><span class="sql-keyword">SELECT</span> <span class="sql-operator">*</span> <span class="sql-keyword">FROM</span> order_items <span class="sql-keyword">WHERE</span> order_id <span class="sql-operator">=</span> <span class="sql-number">101</span>;</code></pre></details>
+
+<div class="chapter-end"><a class="button primary" href="qcm-procedures-stockees.html">Passer au QCM →</a></div>
+</div>
+</article>
+</div>
+<nav aria-label="Navigation des cartes" class="card-controls"><button class="button" disabled="" id="previous">← Précédente</button><span class="page-number" id="page-number">01 / 11</span><button class="button primary" id="next">Suivante →</button></nav>
+</div></div></main>
+<footer class="site-footer"><span>Le labo SQL / CODA</span><a href="#slide-1">Revenir au début du chapitre ↑</a></footer>
+<script defer="" src="assets/slides-relationnel.js"></script>
+</body></html>

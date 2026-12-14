@@ -1,39 +1,34 @@
--- Jeu fictif reproductible. Les stocks sont les disponibilités APRÈS réservation.
-CREATE TEMPORARY TABLE seed_numbers (g INT PRIMARY KEY);
-INSERT INTO seed_numbers
-WITH RECURSIVE number_series(g) AS (
-    SELECT 1 UNION ALL SELECT g+1 FROM number_series WHERE g<250
-) SELECT g FROM number_series;
+-- Initialisation Docker 02 : données exactes du cours et des corrections.
+-- Exécuter après 01_schema.sql, sur les tables vides.
+SET NAMES utf8mb4;
+USE lego_course;
+
 START TRANSACTION;
-INSERT INTO customers(nom,email,ville)
-SELECT CASE WHEN g <= 4 THEN ELT(g,'Alice','Bruno','Clara','David')
-            ELSE CONCAT('Client ',LPAD(g,3,'0')) END,
-       CONCAT('client',g,'@example.test'),
-       CASE WHEN g=100 THEN 'Pau' WHEN g % 17 <> 0 THEN ELT(1+g%4,'Lyon','Lille','Tours','Nantes') END
-FROM seed_numbers WHERE g <= 100 ORDER BY g;
-INSERT INTO parts(reference,nom,couleur,prix,stock)
-SELECT CONCAT('BR-',LPAD(g,3,'0')),
-       CONCAT(ELT(1+(g-1)%5,'Brique','Plaque','Tuile','Axe','Roue'),' ',g),
-       ELT(1+(g-1)%6,'Rouge','Bleu','Jaune','Noir','Vert','Blanc'),
-       CASE WHEN g<=10 THEN 0.10 + ((g-1)%5)*0.10 ELSE (3+(g*7)%29)*0.10 END,
-       CASE WHEN g=1 THEN 1 WHEN g%9=0 THEN 0 WHEN g%4=0 THEN g%10
-            WHEN g%5=0 THEN 200 ELSE (g*13)%195 END
-FROM seed_numbers WHERE g <= 50 ORDER BY g;
-INSERT INTO orders(client_id,date_commande,statut)
-SELECT 1+(g-1)%90,
-       DATE_ADD(DATE_ADD(DATE '2026-01-01', INTERVAL (ELT(1+(g-1) DIV 50,0,1,3,4,5)) MONTH),
-                INTERVAL ((g-1)%27) DAY),
-       CASE WHEN g%9=0 THEN 'annulee' WHEN g%7=0 THEN 'en_attente'
-            WHEN g%3=0 THEN 'payee' ELSE 'expediee' END
-FROM seed_numbers WHERE g <= 250 ORDER BY g;
-INSERT INTO order_items(commande_id,piece_id,quantite,prix_unitaire)
-SELECT c.id,p.id,1+(c.id+k)%5,
-       CASE WHEN c.id%5=0 THEN round(p.prix*0.9,2) ELSE p.prix END
-FROM orders c CROSS JOIN (SELECT g-1 AS k FROM seed_numbers WHERE g<=4) positions
-CROSS JOIN parts p WHERE p.id=CASE WHEN k=3 AND c.statut='annulee' THEN 45
-                           WHEN k=3 AND extract(month FROM c.date_commande)=1 THEN 43
-                           WHEN k=3 AND extract(month FROM c.date_commande)=2 THEN 44
-                           ELSE 1+(c.id*3+k*7)%40 END
-ORDER BY c.id,k;
+INSERT INTO customers (id, name, email, city) VALUES
+    (1, 'Alice', 'alice@example.com', 'Lyon'),
+    (2, 'Paul', 'paul@example.org', 'Paris'),
+    (3, 'Marie', 'marie@example.com', 'Lyon'),
+    (8, 'Lina', 'lina@example.com', 'Nantes');
+INSERT INTO pieces (id, reference, name, color, price, stock) VALUES
+    (10, 'BR-001', 'Brique 2 × 4', 'red', 2.40, 100),
+    (12, 'PL-012', 'Plaque', 'green', 1.50, 8),
+    (17, 'AX-017', 'Axe', 'gray', 1.50, 12),
+    (21, 'BR-021', 'Brique 1 × 1', 'red', 0.50, 0),
+    (30, 'WH-030', 'Roue', 'black', 6.00, 4),
+    (41, 'PL-041', 'Tuile', 'blue', 0.80, 20);
+INSERT INTO orders (id, customer_id, order_date, status) VALUES
+    (101, 1, '2026-04-03', 'paid'), (104, 1, '2026-04-05', 'shipped'),
+    (105, 2, '2026-04-06', 'paid'), (106, 1, '2026-04-07', 'pending'),
+    (205, 8, '2026-04-08', 'cancelled');
+INSERT INTO order_items (id, order_id, piece_id, quantity, unit_price) VALUES
+    (501, 101, 10, 3, 2.00), (502, 101, 30, 2, 5.00),
+    (503, 104, 10, 15, 2.00), (504, 105, 12, 4, 1.50),
+    (812, 205, 17, 1, 1.50);
+INSERT INTO piece_documents (piece_id, properties) VALUES
+    (10, JSON_OBJECT('type', 'brick', 'color', 'red', 'studs', 8,
+                     'tags', JSON_ARRAY('classic', 'building'))),
+    (21, JSON_OBJECT('type', 'brick', 'color', 'red', 'studs', 1,
+                     'tags', JSON_ARRAY('building'))),
+    (30, JSON_OBJECT('type', 'wheel', 'color', 'black', 'diameter_mm', 24,
+                     'tags', JSON_ARRAY('vehicle')));
 COMMIT;
-DROP TEMPORARY TABLE seed_numbers;
