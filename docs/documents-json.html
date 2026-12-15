@@ -5,9 +5,9 @@
 <noscript><style>.slide-card[hidden]{display:block!important}.slide-card{margin-bottom:24px}.card-controls,.deck-toolbar,.progress-line,progress,.qcm-submit{display:none!important}</style></noscript></head>
 <body class="deck-page reading-mode"><a class="skip-link" href="#contenu">Aller au contenu</a>
 <header class="site-header"><a class="brand" href="index.html"><span aria-hidden="true" class="brand-icon">s.</span> Le labo SQL <span class="brand-course">/ CODA</span></a><nav aria-label="Navigation principale" class="header-actions"><a class="back-link" href="index.html">← Le parcours</a><button aria-label="Plein écran" class="icon-button" id="fullscreen">⤢</button></nav></header>
-<main class="learning-main" id="contenu"><div class="page-heading"><div><p class="eyebrow">Chapitre 10</p><h1>Introduction au modèle documentaire dans MySQL</h1><p>Interroger et modifier les propriétés variables de pièces décrites en JSON.</p></div><span class="chapter-count">11 cartes</span></div>
+<main class="learning-main" id="contenu"><div class="page-heading"><div><p class="eyebrow">Chapitre 10</p><h1>Introduction au modèle documentaire dans MySQL</h1><p>Interroger et modifier les propriétés variables de pièces décrites en JSON.</p></div><span class="chapter-count">13 cartes</span></div>
 <div class="deck-toolbar"><div aria-label="Mode d’affichage" class="mode-switch" role="group"><button aria-pressed="false" id="mode-slides">Slides</button><button aria-pressed="true" id="mode-reading">Lecture continue</button></div><div class="toolbar-actions"><a class="text-button" href="documents-json.html#slide-4">Lire les exercices</a><button class="text-button" id="print">Imprimer / PDF ↗</button><button aria-controls="outline" aria-expanded="false" class="text-button mobile-only" id="toggle-outline">Sommaire ☰</button></div></div>
-<div class="progress-line"><span aria-live="polite" id="position" role="status">Slide 1 sur 11</span><span id="progress-label">9 %</span></div><progress aria-label="Progression du chapitre" id="progress" max="11" value="1"></progress>
+<div class="progress-line"><span aria-live="polite" id="position" role="status">Slide 1 sur 13</span><span id="progress-label">8 %</span></div><progress aria-label="Progression du chapitre" id="progress" max="13" value="1"></progress>
 <div class="learning-layout">
 <aside class="sidebar" id="outline"><p class="sidebar-title">Dans ce chapitre</p>
 <nav aria-label="Sommaire du chapitre" class="slide-list"><a class="slide-link" data-slide-link="1" href="#slide-1"><small>01</small><span>Associer un document à une référence</span></a>
@@ -20,10 +20,12 @@
 <a class="slide-link" data-slide-link="8" href="#slide-8"><small>08</small><span>Exercice 5 · Filtrer sur une étiquette</span></a>
 <a class="slide-link" data-slide-link="9" href="#slide-9"><small>09</small><span>Exercice 6 · Ajouter un diamètre en prévisualisation</span></a>
 <a class="slide-link" data-slide-link="10" href="#slide-10"><small>10</small><span>Exercice 7 · Ajouter puis retrouver une étiquette</span></a>
-<a class="slide-link" data-slide-link="11" href="#slide-11"><small>11</small><span>Exercice 8 · Contrôler la couverture documentaire</span></a></nav>
+<a class="slide-link" data-slide-link="11" href="#slide-11"><small>11</small><span>Exercice 8 · Contrôler la couverture documentaire</span></a>
+<a class="slide-link" data-slide-link="12" href="#slide-12"><small>12</small><span>Challenge 1 · Mesurer la couverture de chaque étiquette</span></a>
+<a class="slide-link" data-slide-link="13" href="#slide-13"><small>13</small><span>Challenge 2 · Auditer les dimensions selon le type JSON</span></a></nav>
 <p class="side-note">Atelier MySQL 8.0.16+. Chargez le jeu une fois dans une base de formation neuve, puis sélectionnez <code>lego_course</code>.</p><a download="" href="atelier/lego-course.sql">Jeu de données MySQL ↓</a></aside><div class="content-column"><div id="slides">
 <article aria-labelledby="titre-1" class="slide-card" id="slide-1">
-<p class="question-kicker">Cours · Principe <span class="pill">01 / 11</span></p>
+<p class="question-kicker">Cours · Principe <span class="pill">01 / 13</span></p>
 <div class="prose"><h2 id="titre-1">Associer un document à une référence</h2><p class="business-goal"><strong>Question métier :</strong> Comment stocker les caractéristiques propres à chaque type de pièce ?</p>
 <p>Le catalogue relationnel garde une identité et un prix pour chaque pièce. Dans piece_documents, une colonne JSON accueille les propriétés spécifiques. Une brique a des tenons, une roue un diamètre.</p>
 <pre class="sql"><code><span class="sql-keyword">SELECT</span> piece_id, properties
@@ -32,11 +34,11 @@
 <span class="sql-keyword">ORDER</span> <span class="sql-keyword">BY</span> piece_id;</code></pre>
 <p>Les deux documents ont type et color. Seule la roue a diameter_mm. Le lien piece_id conserve l’intégrité avec le catalogue.</p>
 <div class="guided-example"><h3>Une cinquième table, pas une nouvelle base</h3><p>piece_documents.piece_id est à la fois PK et FK vers pieces.id : une pièce a zéro ou un document. Le JSON ne remplace ni les clés ni les prix relationnels. MySQL reste un SGBD relationnel ; on utilise ici une approche documentaire hybride.</p></div>
-<p><strong>Parcours conseillé :</strong> lire les trois cartes de cours, réaliser les exercices 1 et 2, puis choisir un ou deux exercices intermédiaires parmi les exercices 3 à 6. Les exercices 7 et 8 sont des défis facultatifs.</p>
+<p><strong>Parcours conseillé :</strong> lire les trois cartes de cours, réaliser les exercices 1 et 2, puis choisir un ou deux exercices intermédiaires parmi les exercices 3 à 6. Les exercices 7 et 8 préparent les deux challenges de fin de chapitre.</p>
 </div>
 </article>
 <article aria-labelledby="titre-2" class="slide-card" id="slide-2">
-<p class="question-kicker">Cours · Syntaxe <span class="pill">02 / 11</span></p>
+<p class="question-kicker">Cours · Syntaxe <span class="pill">02 / 13</span></p>
 <div class="prose"><h2 id="titre-2">Lire une propriété et en modifier une copie</h2>
 <p>La flèche -&gt;&gt; extrait une valeur sous forme de texte. JSON_SET retourne un document modifié. Un SELECT permet de le prévisualiser avant de choisir de l’écrire.</p>
 <pre class="sql"><code><span class="sql-keyword">SELECT</span> piece_id, properties<span class="sql-operator">-&gt;&gt;</span><span class="sql-string">'</span><span class="sql-string">$.type</span><span class="sql-string">'</span> <span class="sql-keyword">AS</span> piece_type,
@@ -49,7 +51,7 @@
 </div>
 </article>
 <article aria-labelledby="titre-3" class="slide-card" id="slide-3">
-<p class="question-kicker">Cours · Exemple commenté <span class="pill">03 / 11</span></p>
+<p class="question-kicker">Cours · Exemple commenté <span class="pill">03 / 13</span></p>
 <div class="prose"><h2 id="titre-3">Chercher et enrichir un tableau</h2>
 <p>La propriété tags contient une liste de chaînes. JSON_CONTAINS teste la présence d’une valeur JSON ; JSON_ARRAY_APPEND ajoute un élément à un tableau existant.</p>
 <pre class="sql"><code><span class="sql-keyword">SELECT</span> piece_id,
@@ -61,7 +63,7 @@
 <section class="active-practice"><h3>Pause active · 3 à 5 minutes</h3><p><strong>1. Prédire avant d’exécuter</strong></p><p>Quel texte est retourné pour la roue 30 ?</p><pre class="sql"><code><span class="sql-keyword">SELECT</span> properties-&gt;&gt;<span class="sql-string">'$.type'</span> <span class="sql-keyword">FROM</span> piece_documents <span class="sql-keyword">WHERE</span> piece_id = <span class="sql-number">30</span>;</code></pre><p><strong>2. Déboguer</strong></p><p>Le document de la roue contient diameter_mm, pas diameter. Corrigez le chemin.</p><pre class="sql"><code><span class="sql-keyword">SELECT</span> properties-&gt;&gt;<span class="sql-string">'$.diameter'</span> <span class="sql-keyword">FROM</span> piece_documents <span class="sql-keyword">WHERE</span> piece_id = <span class="sql-number">30</span>;</code></pre><p class="practice-note">Notez votre raisonnement avant de comparer avec le formateur. Les exemples utilisent le jeu initial ; les instructions volontairement erronées ou les créations d’objets sont à analyser sur papier.</p></section></div>
 </article>
 <article aria-labelledby="titre-4" class="slide-card" id="slide-4">
-<p class="question-kicker">Exercice 1 · Facile  <span class="priority essential">Essentiel</span> <span class="pill">04 / 11</span></p>
+<p class="question-kicker">Exercice 1 · Facile  <span class="priority essential">Essentiel</span> <span class="pill">04 / 13</span></p>
 <div class="prose"><h2 id="titre-4">Lire les types de pièces</h2>
 <h3>Énoncé</h3>
 <p>Affichez piece_id et le type textuel de chaque document, triés par identifiant.</p>
@@ -71,7 +73,7 @@
 </div>
 </article>
 <article aria-labelledby="titre-5" class="slide-card" id="slide-5">
-<p class="question-kicker">Exercice 2 · Facile  <span class="priority essential">Essentiel</span> <span class="pill">05 / 11</span></p>
+<p class="question-kicker">Exercice 2 · Facile  <span class="priority essential">Essentiel</span> <span class="pill">05 / 13</span></p>
 <div class="prose"><h2 id="titre-5">Rechercher les briques rouges</h2>
 <h3>Énoncé</h3>
 <p>Retournez les identifiants dont les propriétés type et color valent respectivement brick et red.</p>
@@ -81,7 +83,7 @@
 </div>
 </article>
 <article aria-labelledby="titre-6" class="slide-card" id="slide-6">
-<p class="question-kicker">Exercice 3 · Intermédiaire  <span class="priority consolidation">Consolidation</span> <span class="pill">06 / 11</span></p>
+<p class="question-kicker">Exercice 3 · Intermédiaire  <span class="priority consolidation">Consolidation</span> <span class="pill">06 / 13</span></p>
 <div class="prose"><h2 id="titre-6">Comparer des nombres JSON</h2>
 <h3>Énoncé</h3>
 <p>Listez les pièces ayant au moins quatre tenons. Convertissez explicitement la valeur extraite en entier avant la comparaison.</p>
@@ -91,7 +93,7 @@
 </div>
 </article>
 <article aria-labelledby="titre-7" class="slide-card" id="slide-7">
-<p class="question-kicker">Exercice 4 · Intermédiaire  <span class="priority consolidation">Consolidation</span> <span class="pill">07 / 11</span></p>
+<p class="question-kicker">Exercice 4 · Intermédiaire  <span class="priority consolidation">Consolidation</span> <span class="pill">07 / 13</span></p>
 <div class="prose"><h2 id="titre-7">Tester une mise à jour</h2>
 <h3>Énoncé</h3>
 <p>Modifiez provisoirement la couleur du document 10 en blue. Vérifiez la propriété puis annulez.</p>
@@ -101,7 +103,7 @@
 </div>
 </article>
 <article aria-labelledby="titre-8" class="slide-card" id="slide-8">
-<p class="question-kicker">Exercice 5 · Intermédiaire  <span class="priority consolidation">Consolidation</span> <span class="pill">08 / 11</span></p>
+<p class="question-kicker">Exercice 5 · Intermédiaire  <span class="priority consolidation">Consolidation</span> <span class="pill">08 / 13</span></p>
 <div class="prose"><h2 id="titre-8">Filtrer sur une étiquette</h2>
 <h3>Énoncé</h3>
 <p>Le rayon cherche les pièces étiquetées building. Affichez les références du catalogue et le tableau tags de chaque document correspondant.</p>
@@ -111,7 +113,7 @@
 </div>
 </article>
 <article aria-labelledby="titre-9" class="slide-card" id="slide-9">
-<p class="question-kicker">Exercice 6 · Intermédiaire  <span class="priority consolidation">Consolidation</span> <span class="pill">09 / 11</span></p>
+<p class="question-kicker">Exercice 6 · Intermédiaire  <span class="priority consolidation">Consolidation</span> <span class="pill">09 / 13</span></p>
 <div class="prose"><h2 id="titre-9">Ajouter un diamètre en prévisualisation</h2>
 <h3>Énoncé</h3>
 <p>Sans écrire en base, construisez une copie du document de la roue 30 où diameter_mm vaut 28. Affichez côte à côte le diamètre initial et le document modifié.</p>
@@ -121,7 +123,7 @@
 </div>
 </article>
 <article aria-labelledby="titre-10" class="slide-card" id="slide-10">
-<p class="question-kicker">Exercice 7 · Difficile · Synthèse  <span class="priority challenge">Défi</span> <span class="pill">10 / 11</span></p>
+<p class="question-kicker">Exercice 7 · Difficile · Synthèse  <span class="priority challenge">Défi</span> <span class="pill">10 / 13</span></p>
 <div class="prose"><h2 id="titre-10">Ajouter puis retrouver une étiquette</h2>
 <h3>Énoncé</h3>
 <p>Ajoutez display au tableau tags de la pièce 30, uniquement si ce tableau ne la contient pas déjà. Vérifiez que la pièce est retrouvée puis annulez.</p>
@@ -131,18 +133,35 @@
 </div>
 </article>
 <article aria-labelledby="titre-11" class="slide-card" id="slide-11">
-<p class="question-kicker">Exercice 8 · Difficile · Synthèse  <span class="priority challenge">Défi</span> <span class="pill">11 / 11</span></p>
+<p class="question-kicker">Exercice 8 · Difficile · Synthèse  <span class="priority challenge">Défi</span> <span class="pill">11 / 13</span></p>
 <div class="prose"><h2 id="titre-11">Contrôler la couverture documentaire</h2>
 <h3>Énoncé</h3>
 <p>Listez toutes les pièces du catalogue avec leur type documentaire. Affichez le libellé « à documenter » pour une pièce sans document et triez par identifiant.</p>
 <details class="hint"><summary>Indice 1 · Raisonnement</summary><p>Préservez les références qui ne figurent pas dans piece_documents.</p></details>
 <details class="hint"><summary>Indice 2 · Point de départ SQL</summary><pre class="sql"><code><span class="sql-keyword">SELECT</span> id, <span class="sql-keyword">reference</span> <span class="sql-keyword">FROM</span> pieces <span class="sql-keyword">ORDER</span> <span class="sql-keyword">BY</span> id;</code></pre></details>
 
+
+</div>
+</article>
+<article aria-labelledby="titre-12" class="slide-card" id="slide-12">
+<p class="question-kicker">Challenge 1 · Difficile <span class="priority challenge">Défi</span> <span class="pill">12 / 13</span></p>
+<div class="prose"><h2 id="titre-12">Mesurer la couverture de chaque étiquette</h2>
+<h3>Énoncé</h3><p>Dépliez le tableau tags de chaque document avec JSON_TABLE, puis calculez, pour chaque étiquette, le nombre de pièces distinctes et son pourcentage du catalogue complet. Une pièce sans document compte dans le dénominateur. Une étiquette répétée sur une pièce doit compter une seule fois.</p>
+<details class="hint"><summary>Indice de raisonnement</summary><p>Pour produire une ligne par étiquette, utilisez JSON_TABLE(properties, '$.tags[*]' COLUMNS(tag VARCHAR(50) PATH '$')). Comptez les pièces du catalogue dans une sous-requête indépendante.</p></details>
+<details class="hint"><summary>Vérifier sur le jeu initial</summary><p>building concerne deux des six pièces, soit 33,33 %. classic et vehicle concernent chacune une pièce. Ajouter une deuxième occurrence de building à un document de test ne doit pas changer le rapport.</p></details>
+</div>
+</article>
+<article aria-labelledby="titre-13" class="slide-card" id="slide-13">
+<p class="question-kicker">Challenge 2 · Difficile <span class="priority challenge">Défi</span> <span class="pill">13 / 13</span></p>
+<div class="prose"><h2 id="titre-13">Auditer les dimensions selon le type JSON</h2>
+<h3>Énoncé</h3><p>Produisez une ligne par pièce avec un diagnostic. Distinguez document absent, type inconnu, mesure invalide et document conforme. Une brick exige un entier JSON studs strictement positif. Une wheel exige un entier JSON diameter_mm strictement positif. Construisez aussi trois documents de test en lecture seule avec une mesure absente, négative et sous forme de chaîne.</p>
+<details class="hint"><summary>Indice de raisonnement</summary><p>Testez d’abord la présence du document et le type métier, puis JSON_TYPE et la valeur de la propriété attendue. Traitez explicitement les chemins absents et la valeur JSON null.</p></details>
+<details class="hint"><summary>Vérifier sur le jeu initial</summary><p>Sur les six pièces initiales, trois documents sont conformes et trois sont absents. Pour une brick, les valeurs -1, « 8 » et l’absence de studs doivent toutes produire le diagnostic de mesure invalide.</p></details>
 <div class="chapter-end"><a class="button primary" href="qcm-documents-json.html">Passer au QCM →</a></div>
 </div>
 </article>
 </div>
-<nav aria-label="Navigation des cartes" class="card-controls"><button class="button" disabled="" id="previous">← Précédente</button><span class="page-number" id="page-number">01 / 11</span><button class="button primary" id="next">Suivante →</button></nav>
+<nav aria-label="Navigation des cartes" class="card-controls"><button class="button" disabled="" id="previous">← Précédente</button><span class="page-number" id="page-number">01 / 13</span><button class="button primary" id="next">Suivante →</button></nav>
 </div></div></main>
 <footer class="site-footer"><span>Le labo SQL / CODA</span><a href="#slide-1">Revenir au début du chapitre ↑</a></footer>
 <script defer="" src="assets/slides-relationnel.js"></script>

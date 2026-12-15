@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 22 780 130" role="img" aria-labelledby="title desc">
+<title id="title">Modèle en flocon des ventes LEGO</title><desc id="desc">Chaque vente de lab_sales référence un jour de lab_day et une pièce de lab_piece_snow. Chaque pièce référence une couleur de lab_color.</desc>
+<defs><marker id="arrow" viewBox="0 0 8 8" refX="8" refY="4" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L8 4L0 8Z" fill="#46695b"/></marker></defs>
+<g fill="none" stroke="#46695b" stroke-width="2"><path marker-end="url(#arrow)" d="M195 88 H156"/><path marker-end="url(#arrow)" d="M380 88 H418"/><path marker-end="url(#arrow)" d="M588 88 H625"/></g>
+<g font-family="system-ui, sans-serif"><g fill="#193a31"><rect x="8" y="40" width="148" height="95" rx="9" fill="#f1f5ef" stroke="#648676"/>
+<text x="20" y="62" font-size="12">DIMENSION</text>
+<text x="20" y="88" font-size="18" font-weight="bold">lab_day</text>
+<text x="20" y="113" font-size="13">sale_date · mois</text></g><g fill="#fff"><rect x="195" y="40" width="185" height="95" rx="9" fill="#185748" stroke="#648676"/>
+<text x="207" y="62" font-size="12">FAIT</text>
+<text x="207" y="88" font-size="18" font-weight="bold">lab_sales</text>
+<text x="207" y="113" font-size="13">ligne · quantité · prix</text></g><g fill="#193a31"><rect x="418" y="40" width="170" height="95" rx="9" fill="#f1f5ef" stroke="#648676"/>
+<text x="430" y="62" font-size="12">DIMENSION</text>
+<text x="430" y="88" font-size="18" font-weight="bold">lab_piece_snow</text>
+<text x="430" y="113" font-size="13">pièce · clé couleur</text></g><g fill="#193a31"><rect x="625" y="40" width="147" height="95" rx="9" fill="#f1f5ef" stroke="#648676"/>
+<text x="637" y="62" font-size="12">DIMENSION</text>
+<text x="637" y="88" font-size="18" font-weight="bold">lab_color</text>
+<text x="637" y="113" font-size="13">clé · couleur</text></g></g></svg>

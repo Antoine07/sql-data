@@ -11,6 +11,7 @@
 - Structurer des requêtes avec les CTE et les vues.
 - Programmer des procédures stockées et sécuriser les opérations par des transactions.
 - Découvrir le modèle documentaire avec JSON dans MySQL.
+- Modéliser des faits en étoile et en flocon, interpréter un plan SQL et optimiser une décision sous contrainte.
 
 Utilise le fichier example_exercices.md pour des exemple d'exercice
 
@@ -18,7 +19,7 @@ Et utilise example_cours.md pour des exemples de cours et d'illustration
 
 ## Organisation pédagogique
 
-Chaque chapitre comprend trois slides : principe, syntaxe et exemple commenté. Il est suivi de deux exercices faciles et de 4 exercices intermédiaires et de deux exercices  difficiles sont proposées en synthèse de chaque chapitre. Aucune correction n'est accessible. Une card est spécifique à une notion fondamentale et structurée comme indiquée.
+Les cartes de cours précèdent les exercices progressifs. Les chapitres 3 à 10 se terminent par deux challenges supplémentaires. Le chapitre 11 comprend quatre cartes de cours, six exercices progressifs et deux challenges. Les indices et les résultats de contrôle permettent de vérifier une proposition SQL.
 
 Le code est en anglaise nom des tables, variables fonctions. Le cours est en français.
 
@@ -80,7 +81,7 @@ Le ryhtme des slides cours et exemple commenté, 3 ou 4 slides de cours suivi d'
 - **Slide 3 :** créer une vue réutilisable des montants des commandes.
 - **Exercices :** créer une vue du catalogue disponible ; filtrer cette vue ; créer une vue des montants de toutes les commandes, y compris celles sans ligne.
 
-### Synthèse — Les deux seules requêtes difficiles
+### Synthèse après les vues
 
 1. **Clients au-dessus de la moyenne :** calculer le montant payé par chaque client, y compris ceux sans achat payé, puis sélectionner les clients dépassant la moyenne. Utiliser deux CTE, des jointures et des agrégations.
 2. **Contribution au chiffre d'affaires :** calculer le chiffre d'affaires payé de chaque pièce, y compris les pièces non vendues, puis sa part dans le chiffre d'affaires total. Utiliser deux CTE, `CROSS JOIN`, `COALESCE` et `NULLIF`.
@@ -101,7 +102,7 @@ Le ryhtme des slides cours et exemple commenté, 3 ou 4 slides de cours suivi d'
 - **Slide 3 :** gestion des erreurs avec `DECLARE EXIT HANDLER FOR SQLEXCEPTION` ; exemple de deux insertions avec une clé primaire identique et annulation de la transaction.
 - **Exercices :** modifier un stock puis annuler ; insérer une pièce puis valider ; provoquer une exception dans une procédure et vérifier que la première insertion a été annulée.
 
-## Jour 2 — Après-midi : NoSQL et évaluation
+## Jour 2 — Après-midi : JSON, optimisation et évaluation
 
 ### 10. Introduction au modèle documentaire dans MySQL
 
@@ -112,7 +113,14 @@ Le ryhtme des slides cours et exemple commenté, 3 ou 4 slides de cours suivi d'
 
 MySQL reste un SGBD relationnel : ce chapitre aborde la manipulation SQL de documents JSON selon une approche NoSQL.
 
-### 11. Interrogation individuelle — 2 heures
+### 11. Optimisation SQL et analyse de données
+
+- Modèles en étoile et en flocon appliqués au même chiffre d’affaires mensuel par couleur. Identifier le grain et contrôler la cardinalité des jointures.
+- Mesure de la sélectivité sur 10 000 commandes simulées et comparaison des plans avant et après ajout d’un index composite.
+- Deux challenges sur l’indépendance statistique et la maximisation d’un score sous contraintes de budget et de stock.
+- [Cours et exercices](docs/optimisation-data.html) · [Script de l’atelier](docs/atelier/optimisation-data.sql)
+
+### Interrogation individuelle — 2 heures
 
 | Partie | Barème |
 |---|---:|
@@ -127,9 +135,9 @@ MySQL reste un SGBD relationnel : ce chapitre aborde la manipulation SQL de docu
 
 ## Supports
 
-- 30 slides (3 par chapitre).
+- Onze chapitres de cours accessibles depuis le [parcours](docs/index.html).
 - Script d'initialisation MySQL : quatre tables relationnelles et une table JSON dédiée.
-- 20 exercices faciles, 10 intermédiaires et 2 requêtes difficiles.
+- Exercices progressifs et deux challenges en fin de chacun des chapitres 3 à 11.
 - Corrigés SQL et sujet d'interrogation séparé.
 
 Le barème sur 20 est une proposition. Aucun horaire n'est imposé en dehors de la durée de l'interrogation.

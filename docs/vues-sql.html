@@ -5,9 +5,9 @@
 <noscript><style>.slide-card[hidden]{display:block!important}.slide-card{margin-bottom:24px}.card-controls,.deck-toolbar,.progress-line,progress,.qcm-submit{display:none!important}</style></noscript></head>
 <body class="deck-page reading-mode"><a class="skip-link" href="#contenu">Aller au contenu</a>
 <header class="site-header"><a class="brand" href="index.html"><span aria-hidden="true" class="brand-icon">s.</span> Le labo SQL <span class="brand-course">/ CODA</span></a><nav aria-label="Navigation principale" class="header-actions"><a class="back-link" href="index.html">← Le parcours</a><button aria-label="Plein écran" class="icon-button" id="fullscreen">⤢</button></nav></header>
-<main class="learning-main" id="contenu"><div class="page-heading"><div><p class="eyebrow">Chapitre 7</p><h1>Vues SQL</h1><p>Donner un nom durable à une requête et la réutiliser dans plusieurs rapports.</p></div><span class="chapter-count">11 cartes</span></div>
+<main class="learning-main" id="contenu"><div class="page-heading"><div><p class="eyebrow">Chapitre 7</p><h1>Vues SQL</h1><p>Donner un nom durable à une requête et la réutiliser dans plusieurs rapports.</p></div><span class="chapter-count">13 cartes</span></div>
 <div class="deck-toolbar"><div aria-label="Mode d’affichage" class="mode-switch" role="group"><button aria-pressed="false" id="mode-slides">Slides</button><button aria-pressed="true" id="mode-reading">Lecture continue</button></div><div class="toolbar-actions"><a class="text-button" href="vues-sql.html#slide-4">Lire les exercices</a><button class="text-button" id="print">Imprimer / PDF ↗</button><button aria-controls="outline" aria-expanded="false" class="text-button mobile-only" id="toggle-outline">Sommaire ☰</button></div></div>
-<div class="progress-line"><span aria-live="polite" id="position" role="status">Slide 1 sur 11</span><span id="progress-label">9 %</span></div><progress aria-label="Progression du chapitre" id="progress" max="11" value="1"></progress>
+<div class="progress-line"><span aria-live="polite" id="position" role="status">Slide 1 sur 13</span><span id="progress-label">8 %</span></div><progress aria-label="Progression du chapitre" id="progress" max="13" value="1"></progress>
 <div class="learning-layout">
 <aside class="sidebar" id="outline"><p class="sidebar-title">Dans ce chapitre</p>
 <nav aria-label="Sommaire du chapitre" class="slide-list"><a class="slide-link" data-slide-link="1" href="#slide-1"><small>01</small><span>Choisir entre table, CTE et vue</span></a>
@@ -20,21 +20,23 @@
 <a class="slide-link" data-slide-link="8" href="#slide-8"><small>08</small><span>Exercice 5 · Afficher les ventes réglées</span></a>
 <a class="slide-link" data-slide-link="9" href="#slide-9"><small>09</small><span>Exercice 6 · Observer un changement de stock</span></a>
 <a class="slide-link" data-slide-link="10" href="#slide-10"><small>10</small><span>Exercice 7 · Préparer une vue des tickets vérifiable</span></a>
-<a class="slide-link" data-slide-link="11" href="#slide-11"><small>11</small><span>Exercice 8 · Composer un bilan client</span></a></nav>
+<a class="slide-link" data-slide-link="11" href="#slide-11"><small>11</small><span>Exercice 8 · Composer un bilan client</span></a>
+<a class="slide-link" data-slide-link="12" href="#slide-12"><small>12</small><span>Challenge 1 · Publier une vue de conversion par ville</span></a>
+<a class="slide-link" data-slide-link="13" href="#slide-13"><small>13</small><span>Challenge 2 · Restreindre les écritures à un catalogue</span></a></nav>
 <p class="side-note">Atelier MySQL 8.0.16+. Chargez le jeu une fois dans une base de formation neuve, puis sélectionnez <code>lego_course</code>.</p><a download="" href="atelier/lego-course.sql">Jeu de données MySQL ↓</a></aside><div class="content-column"><div id="slides">
 <article aria-labelledby="titre-1" class="slide-card" id="slide-1">
-<p class="question-kicker">Cours · Principe <span class="pill">01 / 11</span></p>
+<p class="question-kicker">Cours · Principe <span class="pill">01 / 13</span></p>
 <div class="prose"><h2 id="titre-1">Choisir entre table, CTE et vue</h2><p class="business-goal"><strong>Question métier :</strong> Comment réutiliser une sélection du catalogue sans recopier la requête ?</p>
 <p>La table pieces conserve les lignes du catalogue. Une CTE nomme un résultat dans une instruction. Une vue enregistre une définition dans la base et la rend disponible aux prochaines requêtes.</p>
 <pre class="sql"><code><span class="sql-keyword">WITH</span> red <span class="sql-keyword">AS</span> (<span class="sql-keyword">SELECT</span> <span class="sql-keyword">reference</span> <span class="sql-keyword">FROM</span> pieces <span class="sql-keyword">WHERE</span> color <span class="sql-operator">=</span> <span class="sql-string">'</span><span class="sql-string">red</span><span class="sql-string">'</span>)
 <span class="sql-keyword">SELECT</span> <span class="sql-operator">*</span> <span class="sql-keyword">FROM</span> red;</code></pre>
 <p>Une autre instruction ne peut plus lire red. Pour partager cette sélection entre deux rapports, le magasin peut définir une vue.</p>
 <div class="guided-example"><h3>Une vue ne copie pas les lignes</h3><p>La définition reste enregistrée après la requête ; les résultats reflètent les données lues par la transaction courante. Une vue ordinaire n’est pas une table matérialisée.</p></div>
-<p><strong>Parcours conseillé :</strong> lire les trois cartes de cours, réaliser les exercices 1 et 2, puis choisir un ou deux exercices intermédiaires parmi les exercices 3 à 6. Les exercices 7 et 8 sont des défis facultatifs.</p>
+<p><strong>Parcours conseillé :</strong> lire les trois cartes de cours, réaliser les exercices 1 et 2, puis choisir un ou deux exercices intermédiaires parmi les exercices 3 à 6. Les exercices 7 et 8 préparent les deux challenges de fin de chapitre.</p>
 </div>
 </article>
 <article aria-labelledby="titre-2" class="slide-card" id="slide-2">
-<p class="question-kicker">Cours · Syntaxe <span class="pill">02 / 11</span></p>
+<p class="question-kicker">Cours · Syntaxe <span class="pill">02 / 13</span></p>
 <div class="prose"><h2 id="titre-2">Créer, lire et faire évoluer une vue</h2>
 <p>La caisse et le vendeur utilisent la même définition des pièces disponibles. CREATE VIEW enregistre la définition. CREATE OR REPLACE VIEW permet aussi de réviser une vue existante.</p>
 <pre class="sql"><code><span class="sql-keyword">CREATE</span> <span class="sql-keyword">OR</span> <span class="sql-keyword">REPLACE</span> <span class="sql-keyword">VIEW</span> v_available <span class="sql-keyword">AS</span>
@@ -48,7 +50,7 @@
 </div>
 </article>
 <article aria-labelledby="titre-3" class="slide-card" id="slide-3">
-<p class="question-kicker">Cours · Exemple commenté <span class="pill">03 / 11</span></p>
+<p class="question-kicker">Cours · Exemple commenté <span class="pill">03 / 13</span></p>
 <div class="prose"><h2 id="titre-3">Partager le montant de chaque commande</h2>
 <p>Les commerciaux ont besoin du total par ticket, y compris pour un panier encore vide.</p>
 <pre class="sql"><code><span class="sql-keyword">CREATE</span> <span class="sql-keyword">OR</span> <span class="sql-keyword">REPLACE</span> <span class="sql-keyword">VIEW</span> v_order_totals <span class="sql-keyword">AS</span>
@@ -64,7 +66,7 @@
 <span class="sql-keyword">SELECT</span> id <span class="sql-keyword">FROM</span> pieces <span class="sql-keyword">WHERE</span> stock &gt; <span class="sql-number">0</span>;</code></pre><p><strong>2. Déboguer</strong></p><p>La vue doit montrer uniquement les pièces disponibles. Corrigez sa définition sur papier.</p><pre class="sql"><code><span class="sql-keyword">CREATE</span> <span class="sql-keyword">VIEW</span> v_debug <span class="sql-keyword">AS</span> <span class="sql-keyword">SELECT</span> id <span class="sql-keyword">FROM</span> pieces <span class="sql-keyword">WHERE</span> stock = <span class="sql-number">0</span>;</code></pre><p class="practice-note">Notez votre raisonnement avant de comparer avec le formateur. Les exemples utilisent le jeu initial ; les instructions volontairement erronées ou les créations d’objets sont à analyser sur papier.</p></section></div>
 </article>
 <article aria-labelledby="titre-4" class="slide-card" id="slide-4">
-<p class="question-kicker">Exercice 1 · Facile  <span class="priority essential">Essentiel</span> <span class="pill">04 / 11</span></p>
+<p class="question-kicker">Exercice 1 · Facile  <span class="priority essential">Essentiel</span> <span class="pill">04 / 13</span></p>
 <div class="prose"><h2 id="titre-4">Publier le catalogue disponible</h2>
 <h3>Énoncé</h3>
 <p>Définissez v_available avec id, reference, color, price et stock. Gardez les références en stock et vérifiez le résultat.</p>
@@ -74,7 +76,7 @@
 </div>
 </article>
 <article aria-labelledby="titre-5" class="slide-card" id="slide-5">
-<p class="question-kicker">Exercice 2 · Facile  <span class="priority essential">Essentiel</span> <span class="pill">05 / 11</span></p>
+<p class="question-kicker">Exercice 2 · Facile  <span class="priority essential">Essentiel</span> <span class="pill">05 / 13</span></p>
 <div class="prose"><h2 id="titre-5">Interroger le catalogue par prix</h2>
 <h3>Énoncé</h3>
 <p>À partir de v_available, cherchez les références à moins de 2 €. Triez par prix, puis par identifiant.</p>
@@ -84,7 +86,7 @@
 </div>
 </article>
 <article aria-labelledby="titre-6" class="slide-card" id="slide-6">
-<p class="question-kicker">Exercice 3 · Intermédiaire  <span class="priority consolidation">Consolidation</span> <span class="pill">06 / 11</span></p>
+<p class="question-kicker">Exercice 3 · Intermédiaire  <span class="priority consolidation">Consolidation</span> <span class="pill">06 / 13</span></p>
 <div class="prose"><h2 id="titre-6">Faire évoluer une vue de prix</h2>
 <h3>Énoncé</h3>
 <p>Créez v_price_list avec reference et price. Remplacez sa définition pour ajouter color, puis contrôlez les colonnes exposées.</p>
@@ -94,7 +96,7 @@
 </div>
 </article>
 <article aria-labelledby="titre-7" class="slide-card" id="slide-7">
-<p class="question-kicker">Exercice 4 · Intermédiaire  <span class="priority consolidation">Consolidation</span> <span class="pill">07 / 11</span></p>
+<p class="question-kicker">Exercice 4 · Intermédiaire  <span class="priority consolidation">Consolidation</span> <span class="pill">07 / 13</span></p>
 <div class="prose"><h2 id="titre-7">Retrouver les paniers vides</h2>
 <h3>Énoncé</h3>
 <p>Définissez v_line_counts avec une ligne par commande et le nombre de lignes, puis utilisez-la pour identifier les commandes vides.</p>
@@ -104,7 +106,7 @@
 </div>
 </article>
 <article aria-labelledby="titre-8" class="slide-card" id="slide-8">
-<p class="question-kicker">Exercice 5 · Intermédiaire  <span class="priority consolidation">Consolidation</span> <span class="pill">08 / 11</span></p>
+<p class="question-kicker">Exercice 5 · Intermédiaire  <span class="priority consolidation">Consolidation</span> <span class="pill">08 / 13</span></p>
 <div class="prose"><h2 id="titre-8">Afficher les ventes réglées</h2>
 <h3>Énoncé</h3>
 <p>À partir de la vue des montants du cours, affichez les commandes paid ou shipped d’au moins 16 €, les plus élevées d’abord.</p>
@@ -114,7 +116,7 @@
 </div>
 </article>
 <article aria-labelledby="titre-9" class="slide-card" id="slide-9">
-<p class="question-kicker">Exercice 6 · Intermédiaire  <span class="priority consolidation">Consolidation</span> <span class="pill">09 / 11</span></p>
+<p class="question-kicker">Exercice 6 · Intermédiaire  <span class="priority consolidation">Consolidation</span> <span class="pill">09 / 13</span></p>
 <div class="prose"><h2 id="titre-9">Observer un changement de stock</h2>
 <h3>Énoncé</h3>
 <p>Définissez v_available avant toute transaction. Ramenez provisoirement le stock de la roue 30 à zéro, consultez la vue, annulez et consultez-la à nouveau.</p>
@@ -124,7 +126,7 @@
 </div>
 </article>
 <article aria-labelledby="titre-10" class="slide-card" id="slide-10">
-<p class="question-kicker">Exercice 7 · Difficile · Synthèse  <span class="priority challenge">Défi</span> <span class="pill">10 / 11</span></p>
+<p class="question-kicker">Exercice 7 · Difficile · Synthèse  <span class="priority challenge">Défi</span> <span class="pill">10 / 13</span></p>
 <div class="prose"><h2 id="titre-10">Préparer une vue des tickets vérifiable</h2>
 <h3>Énoncé</h3>
 <p>Définissez v_order_totals en gardant chaque commande et son montant historique. Vérifiez à la fois un ticket à deux lignes et une commande vide.</p>
@@ -134,18 +136,35 @@
 </div>
 </article>
 <article aria-labelledby="titre-11" class="slide-card" id="slide-11">
-<p class="question-kicker">Exercice 8 · Difficile · Synthèse  <span class="priority challenge">Défi</span> <span class="pill">11 / 11</span></p>
+<p class="question-kicker">Exercice 8 · Difficile · Synthèse  <span class="priority challenge">Défi</span> <span class="pill">11 / 13</span></p>
 <div class="prose"><h2 id="titre-11">Composer un bilan client</h2>
 <h3>Énoncé</h3>
 <p>Réutilisez v_order_totals pour afficher tous les clients et leur montant réglé cumulé, même sans vente. Triez par montant décroissant.</p>
 <details class="hint"><summary>Indice 1 · Raisonnement</summary><p>Placez le filtre de statut dans la correspondance avec la vue.</p></details>
 <details class="hint"><summary>Indice 2 · Point de départ SQL</summary><pre class="sql"><code><span class="sql-keyword">SELECT</span> id, <span class="sql-keyword">name</span> <span class="sql-keyword">FROM</span> customers;</code></pre></details>
 
+
+</div>
+</article>
+<article aria-labelledby="titre-12" class="slide-card" id="slide-12">
+<p class="question-kicker">Challenge 1 · Difficile <span class="priority challenge">Défi</span> <span class="pill">12 / 13</span></p>
+<div class="prose"><h2 id="titre-12">Publier une vue de conversion par ville</h2>
+<h3>Énoncé</h3><p>Créez une première vue <code>lab_customer_activity</code> à une ligne par client indiquant s’il a déjà une commande payée ou expédiée. À partir de cette vue, publiez <code>lab_city_conversion</code> avec l’effectif, le nombre d’acheteurs et leur pourcentage par ville.</p>
+<details class="hint"><summary>Indice de raisonnement</summary><p>Vérifiez la première vue avant de l’agréger. Deux commandes admissibles du même client doivent compter pour un seul acheteur.</p></details>
+<details class="hint"><summary>Vérifier sur le jeu initial</summary><p>Lyon compte deux clients dont un acheteur, soit 50 %. Nantes compte une cliente et zéro acheteur. La somme des effectifs des villes est égale au nombre de clients.</p></details>
+</div>
+</article>
+<article aria-labelledby="titre-13" class="slide-card" id="slide-13">
+<p class="question-kicker">Challenge 2 · Difficile <span class="priority challenge">Défi</span> <span class="pill">13 / 13</span></p>
+<div class="prose"><h2 id="titre-13">Restreindre les écritures à un catalogue</h2>
+<h3>Énoncé</h3><p>Publiez une vue modifiable <code>lab_available_red</code> limitée aux pièces rouges en stock, avec WITH CHECK OPTION. Dans une transaction ouverte après la création de la vue, testez séparément une baisse de stock autorisée, une mise à zéro et un changement de couleur. Relisez la table source, puis annulez les essais.</p>
+<details class="hint"><summary>Indice de raisonnement</summary><p>Construisez la vue sur pieces uniquement et exposez id, color et stock. WITH CHECK OPTION vérifie que la version modifiée de la ligne reste visible.</p></details>
+<details class="hint"><summary>Vérifier sur le jeu initial</summary><p>Pour BR-001, passer de 100 à 99 réussit. La mise à zéro et le passage au bleu via la vue sont refusés. Après ROLLBACK, la table source affiche de nouveau 100.</p></details>
 <div class="chapter-end"><a class="button primary" href="qcm-vues-sql.html">Passer au QCM →</a></div>
 </div>
 </article>
 </div>
-<nav aria-label="Navigation des cartes" class="card-controls"><button class="button" disabled="" id="previous">← Précédente</button><span class="page-number" id="page-number">01 / 11</span><button class="button primary" id="next">Suivante →</button></nav>
+<nav aria-label="Navigation des cartes" class="card-controls"><button class="button" disabled="" id="previous">← Précédente</button><span class="page-number" id="page-number">01 / 13</span><button class="button primary" id="next">Suivante →</button></nav>
 </div></div></main>
 <footer class="site-footer"><span>Le labo SQL / CODA</span><a href="#slide-1">Revenir au début du chapitre ↑</a></footer>
 <script defer="" src="assets/slides-relationnel.js"></script>

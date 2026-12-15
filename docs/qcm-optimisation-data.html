@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QCM — Optimisation SQL et analyse de données · Le labo SQL</title>
+<link rel="stylesheet" href="assets/site.css"><link rel="stylesheet" href="assets/slides.css"><link rel="stylesheet" href="assets/lego.css">
+</head><body class="quiz-page"><a class="skip-link" href="#contenu">Aller au contenu</a>
+<header class="site-header"><a class="brand" href="index.html"><span class="brand-icon" aria-hidden="true">s.</span> Le labo SQL <span class="brand-course">/ CODA</span></a><a class="back-link" href="index.html">← Le parcours</a></header>
+<main class="learning-main problems-page" id="contenu">
+<div class="course-intro"><p class="eyebrow">Chapitre 11 · QCM</p><h1>Optimisation SQL et analyse de données</h1></div>
+<noscript><p>Activez JavaScript pour valider chaque question et obtenir votre score.</p></noscript>
+<form id="chapter-quiz" class="qcm-review">
+  <p id="quiz-progress" class="question-kicker" aria-live="polite">Question 1 sur 4</p>
+  <fieldset class="qcm-question" data-answer="1" data-explanation="Le grain choisi est la ligne de commande. La quantité est une mesure de cette ligne.">
+  <legend tabindex="-1">Une ligne de commande contient trois briques. Combien de faits représente-t-elle au grain choisi dans l’atelier ?</legend>
+  <div class="qcm-options">
+<label class="qcm-choice"><input type="radio" name="question-1" value="1" required><span>Un fait de quantité trois</span></label>
+<label class="qcm-choice"><input type="radio" name="question-1" value="2" required><span>Trois faits de quantité un</span></label>
+<label class="qcm-choice"><input type="radio" name="question-1" value="3" required><span>Un fait par couleur du catalogue</span></label>
+  </div>
+</fieldset>
+<fieldset class="qcm-question" data-answer="2" data-explanation="La dimension pièce porte la clé de la dimension couleur." hidden disabled>
+  <legend tabindex="-1">Dans le flocon, quelle jointure complète le chemin de la vente vers le libellé de couleur ?</legend>
+  <div class="qcm-options">
+<label class="qcm-choice"><input type="radio" name="question-2" value="1" required><span>De la date vers la couleur</span></label>
+<label class="qcm-choice"><input type="radio" name="question-2" value="2" required><span>De la pièce vers la couleur par color_id</span></label>
+<label class="qcm-choice"><input type="radio" name="question-2" value="3" required><span>Du prix de vente vers le prix catalogue</span></label>
+  </div>
+</fieldset>
+<fieldset class="qcm-question" data-answer="3" data-explanation="Le produit 10 000 × 0,01 × 0,10 vaut 10 sous l’hypothèse d’indépendance." hidden disabled>
+  <legend tabindex="-1">Sur 10 000 commandes, 1 % tombent un jour donné et 10 % sont payées. Quelle hypothèse permet de prévoir 10 paiements ce jour-là ?</legend>
+  <div class="qcm-options">
+<label class="qcm-choice"><input type="radio" name="question-3" value="1" required><span>La présence d’un index</span></label>
+<label class="qcm-choice"><input type="radio" name="question-3" value="2" required><span>Le tri des commandes par date</span></label>
+<label class="qcm-choice"><input type="radio" name="question-3" value="3" required><span>L’indépendance du jour et du statut</span></label>
+  </div>
+</fieldset>
+<fieldset class="qcm-question" data-answer="2" data-explanation="L’agrégat produit une ligne dans les deux cas. Son opérateur d’entrée révèle le travail de lecture." hidden disabled>
+  <legend tabindex="-1">Pour COUNT(*), quel indice permet de juger l’effet d’un index avec EXPLAIN ANALYZE ?</legend>
+  <div class="qcm-options">
+<label class="qcm-choice"><input type="radio" name="question-4" value="1" required><span>Le nombre de colonnes projetées</span></label>
+<label class="qcm-choice"><input type="radio" name="question-4" value="2" required><span>Les lignes parcourues par l’opérateur d’accès et son nombre de boucles</span></label>
+<label class="qcm-choice"><input type="radio" name="question-4" value="3" required><span>La seule ligne renvoyée par COUNT(*)</span></label>
+  </div>
+</fieldset>
+  <p id="quiz-status" role="status"></p>
+  <button class="button primary" id="validate-answer" type="submit">Valider ma réponse</button>
+  <button class="button primary" id="next-question" type="button" hidden>Question suivante →</button>
+</form>
+<section id="quiz-result" class="slide-card" hidden><h2 tabindex="-1">Votre score</h2>
+  <button type="button" class="button" id="retry-quiz">Recommencer</button></section>
+<p><a href="optimisation-data.html">Revoir le cours</a></p>
+</main><footer class="site-footer"><span>Le labo SQL / CODA</span><a href="index.html">Le parcours ↑</a></footer><script src="assets/qcm.js" defer></script></body></html>
