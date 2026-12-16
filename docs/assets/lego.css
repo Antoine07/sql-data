@@ -17,6 +17,20 @@
 @media(max-width:680px){.schema-viewport a{min-width:570px}}
 @media print{.schema-viewport{overflow:visible}.schema-viewport a{min-width:0}.sql-schema figcaption a{display:none}}
 
+.rapport-comparaison {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+    align-items: start;
+}
+.rapport-comparaison > * { min-width: 0; }
+.rapport-comparaison caption { font-weight: 650; text-align: left; }
+.rapport-comparaison th, .rapport-comparaison td { padding: .3em .6em; }
+.rapport-comparaison th:last-child, .rapport-comparaison td:last-child { text-align: right; }
+.rapport-comparaison tfoot { font-weight: 650; }
+.rapport-comparaison pre.sql { padding: .8rem; }
+@media (max-width: 720px) { .rapport-comparaison { grid-template-columns: minmax(0, 1fr); } }
+
 .quiz-page [hidden] { display: none !important; }
 .quiz-page .qcm-question { min-width: 0; margin: 1.25rem 0; }
 .quiz-page legend { padding: .25rem .4rem; font-size: 1.15rem; font-weight: 650; }
@@ -61,3 +75,14 @@
 
 /* Activités de réactivation : aucun changement de grille d’accueil. */
 .business-goal,.active-practice{border-left:3px solid #63795e;padding:12px 16px;background:#f1f5ed;border-radius:8px;margin:16px 0;color:#253322}.active-practice h3{margin-top:0}.practice-note{font-size:.92em}.hint{border:1px solid #d5dad1;border-radius:8px;padding:10px 14px;margin:10px 0;background:#f8faf6;color:#253322}.hint summary{cursor:pointer;font-weight:650}.hint[open] summary{margin-bottom:10px}.priority{display:inline-block;font-size:.75rem;font-weight:650;padding:3px 8px;border-radius:5px;margin-left:8px}.priority.essential{background:#e2f1e4;color:#235734}.priority.consolidation{background:#e2ebf9;color:#244a84}.priority.challenge{background:#eee5fa;color:#623399} @media print{.hint:not([open]){display:none}}
+
+.challenge-label::before {
+    content: "";
+    display: inline-block;
+    width: 0.4rem;
+    height: 0.4rem;
+    margin-inline-end: 0.4em;
+    vertical-align: 0.08em;
+    border-radius: 50%;
+    background-color: #80649A;
+}

@@ -1,70 +1,68 @@
--- Atelier du chapitre 11. Exécuter dans une même session du client MySQL.
--- Rejouer le script remet les tables temporaires du chapitre à leur état initial.
+-- Corrigé du chapitre 11 : comparer avec les tables construites dans Adminer.
+-- Pour exécuter le corrigé complet, utiliser une copie du jeu initial sans ces tables lab_*.
 USE lego_course;
-DROP TEMPORARY TABLE IF EXISTS lab_sales, lab_day, lab_piece_star,
-    lab_piece_snow, lab_color, lab_orders;
 
--- Une ligne de fait par ligne de commande payée ou expédiée.
-CREATE TEMPORARY TABLE lab_sales (
-    line_id INT PRIMARY KEY,
-    sale_date DATE NOT NULL,
-    piece_id INT NOT NULL,
-    quantity INT NOT NULL,
-    unit_price DECIMAL(8,2) NOT NULL
-);
-INSERT INTO lab_sales
-SELECT i.id, o.order_date, i.piece_id, i.quantity, i.unit_price
-FROM orders AS o
-JOIN order_items AS i ON i.order_id = o.id
-WHERE o.status IN ('paid', 'shipped');
-
-CREATE TEMPORARY TABLE lab_day (
+-- 1. Étoile : créer les trois dimensions, puis la table de faits.
+CREATE TABLE lab_day (
     sale_date DATE PRIMARY KEY,
     month_start DATE NOT NULL
 );
-INSERT INTO lab_day
-SELECT DISTINCT sale_date, DATE_SUB(sale_date, INTERVAL (DAYOFMONTH(sale_date) - 1) DAY)
-FROM lab_sales;
-
-CREATE TEMPORARY TABLE lab_piece_star (
+CREATE TABLE lab_piece_star (
     piece_id INT PRIMARY KEY,
     reference VARCHAR(30) NOT NULL,
     color VARCHAR(50) NOT NULL
 );
-INSERT INTO lab_piece_star SELECT id, reference, color FROM pieces;
-
--- Dans cet instantané, le plus petit identifiant de pièce de chaque couleur
--- fournit une clé distincte pour cette couleur.
-CREATE TEMPORARY TABLE lab_color (
-    color_id INT PRIMARY KEY,
-    color VARCHAR(50) NOT NULL UNIQUE
+CREATE TABLE lab_customer (
+    customer_id INT PRIMARY KEY,
+    name VARCHAR(100) NOT NULL,
+    city VARCHAR(80)
 );
-INSERT INTO lab_color SELECT MIN(id), color FROM pieces GROUP BY color;
-CREATE TEMPORARY TABLE lab_piece_snow (
-    piece_id INT PRIMARY KEY,
-    reference VARCHAR(30) NOT NULL,
-    color_id INT NOT NULL
+CREATE TABLE lab_sales (
+    line_id INT PRIMARY KEY,
+    sale_date DATE NOT NULL,
+    piece_id INT NOT NULL,
+    customer_id INT NOT NULL,
+    quantity INT NOT NULL,
+    unit_price DECIMAL(8,2) NOT NULL,
+    FOREIGN KEY (sale_date) REFERENCES lab_day(sale_date),
+    FOREIGN KEY (piece_id) REFERENCES lab_piece_star(piece_id),
+    FOREIGN KEY (customer_id) REFERENCES lab_customer(customer_id)
 );
-INSERT INTO lab_piece_snow
-SELECT p.id, p.reference, c.color_id
-FROM pieces AS p JOIN lab_color AS c ON c.color = p.color;
 
--- 10 000 observations synthétiques, distinctes des ventes du magasin.
-CREATE TEMPORARY TABLE lab_orders (
-    id INT PRIMARY KEY,
-    order_date DATE NOT NULL,
-    status VARCHAR(16) NOT NULL
-) ENGINE=InnoDB;
-INSERT INTO lab_orders (id, order_date, status)
-WITH digits (d) AS (
-    SELECT 0 UNION ALL SELECT 1 UNION ALL SELECT 2 UNION ALL SELECT 3
-    UNION ALL SELECT 4 UNION ALL SELECT 5 UNION ALL SELECT 6
-    UNION ALL SELECT 7 UNION ALL SELECT 8 UNION ALL SELECT 9
-), numbers (n) AS (
-    SELECT a.d + 10*b.d + 100*c.d + 1000*e.d
-    FROM digits AS a CROSS JOIN digits AS b
-    CROSS JOIN digits AS c CROSS JOIN digits AS e
-)
-SELECT n + 1, DATE_ADD('2026-01-01', INTERVAL MOD(n,100) DAY),
-       CASE WHEN MOD(n,10) = 0 THEN 'paid' ELSE 'pending' END
-FROM numbers;
+START TRANSACTION;
+INSERT INTO lab_day (sale_date, month_start)
+SELECT DISTINCT order_date, DATE_SUB(order_date, INTERVAL (DAYOFMONTH(order_date) - 1) DAY)
+FROM orders;
+INSERT INTO lab_piece_star (piece_id, reference, color)
+SELECT id, reference, color FROM pieces;
+INSERT INTO lab_customer (customer_id, name, city)
+SELECT id, name, city FROM customers;
+INSERT INTO lab_sales (line_id, sale_date, piece_id, customer_id, quantity, unit_price)
+SELECT i.id, o.order_date, i.piece_id, o.customer_id, i.quantity, i.unit_price
+FROM orders AS o
+JOIN order_items AS i ON i.order_id = o.id
+WHERE o.status IN ('paid', 'shipped');
+COMMIT;
+
+-- Sur le jeu initial : 4 lignes, 24 unités, 52 euros.
+SELECT COUNT(*) AS nb_lignes, SUM(quantity) AS unites, SUM(quantity * unit_price) AS ca
+FROM lab_sales;
+
+-- 2. Rapports sur avril 2026 : 52 euros dans chaque rapport.
+SELECT color,
+       SUM(quantity * unit_price) AS ca
+FROM lab_sales
+JOIN lab_day USING (sale_date)
+JOIN lab_piece_star USING (piece_id)
+WHERE month_start = '2026-04-01'
+GROUP BY color
+ORDER BY ca DESC;
+
+SELECT city,
+       SUM(quantity * unit_price) AS ca
+FROM lab_sales
+JOIN lab_day USING (sale_date)
+JOIN lab_customer USING (customer_id)
+WHERE month_start = '2026-04-01'
+GROUP BY city
+ORDER BY ca DESC;

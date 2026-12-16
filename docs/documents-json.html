@@ -21,8 +21,8 @@
 <a class="slide-link" data-slide-link="9" href="#slide-9"><small>09</small><span>Exercice 6 · Ajouter un diamètre en prévisualisation</span></a>
 <a class="slide-link" data-slide-link="10" href="#slide-10"><small>10</small><span>Exercice 7 · Ajouter puis retrouver une étiquette</span></a>
 <a class="slide-link" data-slide-link="11" href="#slide-11"><small>11</small><span>Exercice 8 · Contrôler la couverture documentaire</span></a>
-<a class="slide-link" data-slide-link="12" href="#slide-12"><small>12</small><span>Challenge 1 · Mesurer la couverture de chaque étiquette</span></a>
-<a class="slide-link" data-slide-link="13" href="#slide-13"><small>13</small><span>Challenge 2 · Auditer les dimensions selon le type JSON</span></a></nav>
+<a class="slide-link" data-slide-link="12" href="#slide-12"><small>12</small><span class="challenge-label">Challenge 1 · Mesurer la couverture de chaque étiquette</span></a>
+<a class="slide-link" data-slide-link="13" href="#slide-13"><small>13</small><span class="challenge-label">Challenge 2 · Auditer les dimensions selon le type JSON</span></a></nav>
 <p class="side-note">Atelier MySQL 8.0.16+. Chargez le jeu une fois dans une base de formation neuve, puis sélectionnez <code>lego_course</code>.</p><a download="" href="atelier/lego-course.sql">Jeu de données MySQL ↓</a></aside><div class="content-column"><div id="slides">
 <article aria-labelledby="titre-1" class="slide-card" id="slide-1">
 <p class="question-kicker">Cours · Principe <span class="pill">01 / 13</span></p>
@@ -60,7 +60,7 @@
 <span class="sql-keyword">WHERE</span> JSON_CONTAINS(properties, JSON_QUOTE(<span class="sql-string">'</span><span class="sql-string">vehicle</span><span class="sql-string">'</span>), <span class="sql-string">'</span><span class="sql-string">$.tags</span><span class="sql-string">'</span>);</code></pre>
 <p>Le document de la roue est sélectionné. JSON_QUOTE construit la chaîne JSON attendue par JSON_CONTAINS. La copie contient désormais vehicle et display.</p>
 <div class="guided-example"><h3>Modifier seulement une copie</h3><p>JSON_ARRAY_APPEND et JSON_SET renvoient un document ; SELECT ne modifie pas la base. Pour l’enregistrer, UPDATE doit affecter ce résultat à properties. Les tableaux tags du jeu initial existent ; en dehors de ce jeu, il faut aussi prévoir le cas d’un tableau absent.</p></div>
-<section class="active-practice"><h3>Pause active · 3 à 5 minutes</h3><p><strong>1. Prédire avant d’exécuter</strong></p><p>Quel texte est retourné pour la roue 30 ?</p><pre class="sql"><code><span class="sql-keyword">SELECT</span> properties-&gt;&gt;<span class="sql-string">'$.type'</span> <span class="sql-keyword">FROM</span> piece_documents <span class="sql-keyword">WHERE</span> piece_id = <span class="sql-number">30</span>;</code></pre><p><strong>2. Déboguer</strong></p><p>Le document de la roue contient diameter_mm, pas diameter. Corrigez le chemin.</p><pre class="sql"><code><span class="sql-keyword">SELECT</span> properties-&gt;&gt;<span class="sql-string">'$.diameter'</span> <span class="sql-keyword">FROM</span> piece_documents <span class="sql-keyword">WHERE</span> piece_id = <span class="sql-number">30</span>;</code></pre><p class="practice-note">Notez votre raisonnement avant de comparer avec le formateur. Les exemples utilisent le jeu initial ; les instructions volontairement erronées ou les créations d’objets sont à analyser sur papier.</p></section></div>
+<section class="active-practice"><h3>Pause active</h3><p><strong>1. Prédire avant d’exécuter</strong></p><p>Quel texte est retourné pour la roue 30 ?</p><pre class="sql"><code><span class="sql-keyword">SELECT</span> properties-&gt;&gt;<span class="sql-string">'$.type'</span> <span class="sql-keyword">FROM</span> piece_documents <span class="sql-keyword">WHERE</span> piece_id = <span class="sql-number">30</span>;</code></pre><p><strong>2. Déboguer</strong></p><p>Le document de la roue contient diameter_mm, pas diameter. Corrigez le chemin.</p><pre class="sql"><code><span class="sql-keyword">SELECT</span> properties-&gt;&gt;<span class="sql-string">'$.diameter'</span> <span class="sql-keyword">FROM</span> piece_documents <span class="sql-keyword">WHERE</span> piece_id = <span class="sql-number">30</span>;</code></pre><p class="practice-note">Notez votre raisonnement avant de comparer avec le formateur. Les exemples utilisent le jeu initial ; les instructions volontairement erronées ou les créations d’objets sont à analyser sur papier.</p></section></div>
 </article>
 <article aria-labelledby="titre-4" class="slide-card" id="slide-4">
 <p class="question-kicker">Exercice 1 · Facile  <span class="priority essential">Essentiel</span> <span class="pill">04 / 13</span></p>
@@ -144,7 +144,7 @@
 </div>
 </article>
 <article aria-labelledby="titre-12" class="slide-card" id="slide-12">
-<p class="question-kicker">Challenge 1 · Difficile <span class="priority challenge">Défi</span> <span class="pill">12 / 13</span></p>
+<p class="question-kicker"><span class="challenge-label">Challenge 1 · Difficile</span> <span class="priority challenge">Défi</span> <span class="pill">12 / 13</span></p>
 <div class="prose"><h2 id="titre-12">Mesurer la couverture de chaque étiquette</h2>
 <h3>Énoncé</h3><p>Dépliez le tableau tags de chaque document avec JSON_TABLE, puis calculez, pour chaque étiquette, le nombre de pièces distinctes et son pourcentage du catalogue complet. Une pièce sans document compte dans le dénominateur. Une étiquette répétée sur une pièce doit compter une seule fois.</p>
 <details class="hint"><summary>Indice de raisonnement</summary><p>Pour produire une ligne par étiquette, utilisez JSON_TABLE(properties, '$.tags[*]' COLUMNS(tag VARCHAR(50) PATH '$')). Comptez les pièces du catalogue dans une sous-requête indépendante.</p></details>
@@ -152,7 +152,7 @@
 </div>
 </article>
 <article aria-labelledby="titre-13" class="slide-card" id="slide-13">
-<p class="question-kicker">Challenge 2 · Difficile <span class="priority challenge">Défi</span> <span class="pill">13 / 13</span></p>
+<p class="question-kicker"><span class="challenge-label">Challenge 2 · Difficile</span> <span class="priority challenge">Défi</span> <span class="pill">13 / 13</span></p>
 <div class="prose"><h2 id="titre-13">Auditer les dimensions selon le type JSON</h2>
 <h3>Énoncé</h3><p>Produisez une ligne par pièce avec un diagnostic. Distinguez document absent, type inconnu, mesure invalide et document conforme. Une brick exige un entier JSON studs strictement positif. Une wheel exige un entier JSON diameter_mm strictement positif. Construisez aussi trois documents de test en lecture seule avec une mesure absente, négative et sous forme de chaîne.</p>
 <details class="hint"><summary>Indice de raisonnement</summary><p>Testez d’abord la présence du document et le type métier, puis JSON_TYPE et la valeur de la propriété attendue. Traitez explicitement les chemins absents et la valeur JSON null.</p></details>

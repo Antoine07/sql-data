@@ -1,14 +1,36 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 22 600 130" role="img" aria-labelledby="title desc">
-<title id="title">Modèle en étoile des ventes LEGO</title><desc id="desc">Chaque vente de lab_sales référence un jour de lab_day et une pièce de lab_piece_star. La pièce porte directement le libellé de couleur.</desc>
-<defs><marker id="arrow" viewBox="0 0 8 8" refX="8" refY="4" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L8 4L0 8Z" fill="#46695b"/></marker></defs>
-<g fill="none" stroke="#46695b" stroke-width="2"><path marker-end="url(#arrow)" d="M195 88 H156"/><path marker-end="url(#arrow)" d="M380 88 H418"/></g>
-<g font-family="system-ui, sans-serif"><g fill="#193a31"><rect x="8" y="40" width="148" height="95" rx="9" fill="#f1f5ef" stroke="#648676"/>
-<text x="20" y="62" font-size="12">DIMENSION</text>
-<text x="20" y="88" font-size="18" font-weight="bold">lab_day</text>
-<text x="20" y="113" font-size="13">sale_date · mois</text></g><g fill="#fff"><rect x="195" y="40" width="185" height="95" rx="9" fill="#185748" stroke="#648676"/>
-<text x="207" y="62" font-size="12">FAIT</text>
-<text x="207" y="88" font-size="18" font-weight="bold">lab_sales</text>
-<text x="207" y="113" font-size="13">ligne · quantité · prix</text></g><g fill="#193a31"><rect x="418" y="40" width="170" height="95" rx="9" fill="#f1f5ef" stroke="#648676"/>
-<text x="430" y="62" font-size="12">DIMENSION</text>
-<text x="430" y="88" font-size="18" font-weight="bold">lab_piece_star</text>
-<text x="430" y="113" font-size="13">pièce · couleur</text></g></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 636 207" role="img" aria-labelledby="title desc">
+  <title id="title">Modèle en étoile des ventes LEGO</title>
+  <desc id="desc">La ligne 501 référence Alice, le 3 avril et la brique BR-001. La fiche de la pièce contient la couleur red.</desc>
+  <defs><marker id="arrow" viewBox="0 0 8 8" refX="8" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#46695b"/></marker></defs>
+  <g fill="none" stroke="#46695b" stroke-width="2" marker-end="url(#arrow)">
+    <path d="M318 117 V91"/>
+    <path d="M228 158 H188"/>
+    <path d="M408 158 H448"/>
+  </g>
+  <g font-family="system-ui, sans-serif">
+    <g transform="translate(228 8)" fill="#193a31">
+      <rect width="180" height="82" rx="9" stroke="#648676" fill="#f1f5ef"/>
+      <text x="12" y="24" font-size="18" font-weight="bold">Date</text>
+      <text x="12" y="47" font-size="14">lab_day</text>
+      <text x="12" y="68" font-size="14">3 avril 2026</text>
+    </g>
+    <g transform="translate(8 117)" fill="#193a31">
+      <rect width="180" height="82" rx="9" stroke="#648676" fill="#f1f5ef"/>
+      <text x="12" y="24" font-size="18" font-weight="bold">Client</text>
+      <text x="12" y="47" font-size="14">lab_customer</text>
+      <text x="12" y="68" font-size="14">Alice · Lyon</text>
+    </g>
+    <g transform="translate(228 117)" fill="#fff">
+      <rect width="180" height="82" rx="9" stroke="#648676" fill="#185748"/>
+      <text x="12" y="24" font-size="18" font-weight="bold">Ligne de vente</text>
+      <text x="12" y="47" font-size="14">lab_sales</text>
+      <text x="12" y="68" font-size="14">501 · 3 × 2 €</text>
+    </g>
+    <g transform="translate(448 117)" fill="#193a31">
+      <rect width="180" height="82" rx="9" stroke="#648676" fill="#f1f5ef"/>
+      <text x="12" y="24" font-size="18" font-weight="bold">Pièce</text>
+      <text x="12" y="47" font-size="14">lab_piece_star</text>
+      <text x="12" y="68" font-size="14">BR-001 · red</text>
+    </g>
+  </g>
+</svg>

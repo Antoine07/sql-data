@@ -11,7 +11,7 @@
 - Structurer des requêtes avec les CTE et les vues.
 - Programmer des procédures stockées et sécuriser les opérations par des transactions.
 - Découvrir le modèle documentaire avec JSON dans MySQL.
-- Modéliser des faits en étoile et en flocon, interpréter un plan SQL et optimiser une décision sous contrainte.
+- Modéliser des faits en étoile, interpréter un plan SQL et optimiser une décision sous contrainte.
 
 Utilise le fichier example_exercices.md pour des exemple d'exercice
 
@@ -115,10 +115,10 @@ MySQL reste un SGBD relationnel : ce chapitre aborde la manipulation SQL de docu
 
 ### 11. Optimisation SQL et analyse de données
 
-- Modèles en étoile et en flocon appliqués au même chiffre d’affaires mensuel par couleur. Identifier le grain et contrôler la cardinalité des jointures.
+- Construction du modèle en étoile dans Adminer et calcul du chiffre d’affaires mensuel par couleur et par ville. Identifier le grain et contrôler la cardinalité des jointures.
 - Mesure de la sélectivité sur 10 000 commandes simulées et comparaison des plans avant et après ajout d’un index composite.
 - Deux challenges sur l’indépendance statistique et la maximisation d’un score sous contraintes de budget et de stock.
-- [Cours et exercices](docs/optimisation-data.html) · [Script de l’atelier](docs/atelier/optimisation-data.sql)
+- [Cours et exercices](docs/optimisation-data.html) · [Corrigé de l’étoile](docs/atelier/optimisation-data.sql)
 
 ### Interrogation individuelle — 2 heures
 

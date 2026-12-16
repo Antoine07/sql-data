@@ -1,8 +1,8 @@
 # Cours MySQL – LEGO Store
 
-Deux jours, 14 heures, onze chapitres. Ouvrez **docs/index.html** pour parcourir le cours. L’atelier réunit MySQL 8.4, Adminer et JupyterLab. Les exercices relationnels et documentaires utilisent la même base MySQL.
+Ouvrez **docs/index.html** pour parcourir les onze chapitres du cours. L’atelier réunit MySQL 8.4, Adminer et JupyterLab. Les exercices relationnels et documentaires utilisent la même base MySQL.
 
-Les chapitres 3 à 11 proposent chacun deux challenges en fin de chapitre. Le [chapitre d’optimisation SQL et d’analyse de données](docs/optimisation-data.html) introduit les modèles en étoile et en flocon, puis relie plans d’exécution, probabilités et optimisation sous contrainte. Son [script MySQL](docs/atelier/optimisation-data.sql) utilise des tables temporaires dans la session de travail.
+Les chapitres 3 à 11 proposent chacun deux challenges en fin de chapitre. Le [chapitre d’optimisation SQL et d’analyse de données](docs/optimisation-data.html) introduit le modèle en étoile, puis relie plans d’exécution, probabilités et optimisation sous contrainte.
 
 ## Démarrer depuis le terminal
 
@@ -44,14 +44,7 @@ Sur les fichiers fournis, on obtient 1 157 commandes validées et 36 835,70 € 
 
 Les énoncés, indices et résultats de contrôle sont accessibles depuis le [parcours](docs/index.html). Le jeu initial de `lego_course` contient 4 clients, 6 pièces, 5 commandes et 5 lignes de commande. Les commandes payées ou expédiées représentent 52 € de ventes. Le [chapitre sur les transactions](docs/transactions.html#slide-13) propose un exercice à deux sessions.
 
-Pour le chapitre 11, copiez le script dans le conteneur démarré puis ouvrez le client MySQL.
-
-```sh
-docker compose cp docs/atelier/optimisation-data.sql mysql:/tmp/optimisation-data.sql
-docker compose exec mysql mysql -u atelier -p lego_course
-```
-
-Dans le client, saisissez `source /tmp/optimisation-data.sql` et gardez la session ouverte pendant le chapitre.
+Au chapitre 11, construisez les dimensions et la table de faits dans Adminer, à partir de la base du chapitre 0. Vérifiez vos rapports par couleur et par ville avec le [corrigé de l’étoile](docs/atelier/optimisation-data.sql). La carte sur la sélectivité fournit son propre jeu de commandes simulées.
 
 ## Animer les deux jours
 

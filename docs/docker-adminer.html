@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Docker et Adminer · Chapitre 0 · Le labo SQL</title>
+  <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/slides.css">
+  <link rel="stylesheet" href="assets/lego.css">
+</head>
+<body class="deck-page reading-mode">
+  <header class="site-header">
+    <a class="brand" href="index.html">Le labo SQL / CODA</a>
+    <a href="index.html#fondamentaux">← Le parcours</a>
+  </header>
+  <main class="learning-main">
+    <div class="page-heading">
+      <div>
+        <p class="eyebrow">Chapitre 0 · Préparer l’atelier</p>
+        <h1>Démarrer MySQL avec Docker et se connecter avec Adminer</h1>
+        <p>Docker lance deux conteneurs sur votre ordinateur. MySQL contient les données du LEGO Store. Adminer vous permet de les interroger depuis votre navigateur.</p>
+      </div>
+    </div>
+    <article class="slide-card prose">
+      <div class="prose">
+        <h2>De Docker à votre première requête</h2>
+        <h3>1. Ouvrir le terminal dans le projet</h3>
+        <p>Lancez Docker Desktop et attendez que le moteur soit prêt. Ouvrez le dossier complet de l’atelier dans votre éditeur, puis son terminal intégré. Vous devez être dans le dossier qui contient <code>compose.yaml</code>. Ce fichier décrit les services à démarrer.</p>
+        <h3>2. Démarrer MySQL et Adminer</h3>
+        <pre><code>docker compose up -d --wait mysql adminer</code></pre>
+        <p>Au premier lancement, Docker télécharge les images et MySQL charge les données du cours. L’option <code>--wait</code> attend que les services soient prêts. Ils continuent à fonctionner en arrière-plan grâce à <code>-d</code>.</p>
+        <pre><code>docker compose ps</code></pre>
+        <p>Repérez les services <code>mysql</code> et <code>adminer</code>. Leur état doit indiquer <code>healthy</code>.</p>
+        <h3>3. Se connecter dans le navigateur</h3>
+        <p><a href="http://127.0.0.1:8080/" target="_blank" rel="noopener">Ouvrir Adminer sur 127.0.0.1:8080 ↗</a>. Cette adresse ouvre le formulaire sur votre ordinateur. Dans le champ <strong>Serveur</strong>, utilisez <code>mysql</code> car Adminer rejoint MySQL par son nom sur le réseau Docker.</p>
+        <table>
+          <caption>Paramètres de connexion de l’atelier</caption>
+          <thead><tr><th scope="col">Champ</th><th scope="col">Valeur</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Système</th><td>MySQL</td></tr>
+            <tr><th scope="row">Serveur</th><td><code>mysql</code></td></tr>
+            <tr><th scope="row">Utilisateur</th><td><code>atelier</code></td></tr>
+            <tr><th scope="row">Mot de passe</th><td><code>atelier</code></td></tr>
+            <tr><th scope="row">Base de données</th><td><code>lego_course</code></td></tr>
+          </tbody>
+        </table>
+        <p>Cliquez sur <strong>Connexion</strong>. La liste des tables de <code>lego_course</code> apparaît, dont <code>pieces</code> et <code>orders</code>.</p>
+        <h3>4. Vérifier la connexion avec une requête</h3>
+        <p>Dans Adminer, ouvrez <strong>Commande SQL</strong>, collez cette requête et cliquez sur <strong>Exécuter</strong>.</p>
+        <pre><code>SELECT COUNT(*) AS nombre_de_pieces
+FROM pieces;</code></pre>
+        <p>Avec les données initiales, la colonne <code>nombre_de_pieces</code> affiche <strong>6</strong>. Vous pouvez maintenant passer au diagnostic.</p>
+        <details>
+          <summary>Adminer ne s’ouvre pas dans le navigateur</summary>
+          <p>Dans le terminal du projet, lancez <code>docker compose port adminer 8080</code> pour connaître l’adresse publiée. Si vous avez personnalisé le port, ouvrez l’adresse indiquée avec <code>http://</code> devant. Si le service est arrêté, reprenez l’étape 2.</p>
+        </details>
+      </div>
+    </article>
+    <a class="button primary" href="diagnostic.html">Passer au diagnostic →</a>
+  </main>
+</body>
+</html>

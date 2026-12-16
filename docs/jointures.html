@@ -21,8 +21,8 @@
 <a class="slide-link" data-slide-link="9" href="#slide-9"><small>09</small><span>Exercice 6 · Faire le même suivi par la droite</span></a>
 <a class="slide-link" data-slide-link="10" href="#slide-10"><small>10</small><span>Exercice 7 · Suivre les commandes réglées</span></a>
 <a class="slide-link" data-slide-link="11" href="#slide-11"><small>11</small><span>Exercice 8 · Rapprocher ticket et catalogue</span></a>
-<a class="slide-link" data-slide-link="12" href="#slide-12"><small>12</small><span>Challenge 1 · Repérer les références achetées ensemble</span></a>
-<a class="slide-link" data-slide-link="13" href="#slide-13"><small>13</small><span>Challenge 2 · Construire la matrice client–couleur</span></a></nav>
+<a class="slide-link" data-slide-link="12" href="#slide-12"><small>12</small><span class="challenge-label">Challenge 1 · Repérer les références achetées ensemble</span></a>
+<a class="slide-link" data-slide-link="13" href="#slide-13"><small>13</small><span class="challenge-label">Challenge 2 · Construire la matrice client–couleur</span></a></nav>
 <p class="side-note">Atelier MySQL 8.0.16+. Chargez le jeu une fois dans une base de formation neuve, puis sélectionnez <code>lego_course</code>.</p><a download="" href="atelier/lego-course.sql">Jeu de données MySQL ↓</a></aside><div class="content-column"><div id="slides">
 <article aria-labelledby="titre-1" class="slide-card" id="slide-1">
 <p class="question-kicker">Cours · Principe <span class="pill">01 / 13</span></p>
@@ -66,7 +66,7 @@
 <span class="sql-keyword">LEFT</span> <span class="sql-keyword">JOIN</span> orders o <span class="sql-keyword">ON</span> c.id <span class="sql-operator">=</span> o.customer_id
     <span class="sql-keyword">AND</span> o.<span class="sql-keyword">status</span> <span class="sql-keyword">IN</span> (<span class="sql-string">'</span><span class="sql-string">paid</span><span class="sql-string">'</span>, <span class="sql-string">'</span><span class="sql-string">shipped</span><span class="sql-string">'</span>)
 <span class="sql-keyword">GROUP</span> <span class="sql-keyword">BY</span> c.id <span class="sql-keyword">ORDER</span> <span class="sql-keyword">BY</span> c.id;</code></pre><p>Résultat : 1→2, 2→1, 3→0, 8→0. Le filtre placé dans ON conserve les clients sans commande réglée. Placé dans WHERE, il les éliminerait.</p><p><strong>CASE :</strong> une expression conditionnelle. Exemple : <code>CASE WHEN status = 'paid' THEN 1 ELSE 0 END</code> donne 1 pour une commande payée et 0 sinon. On peut sommer ces valeurs ou des montants conditionnels dans un groupe.</p></div>
-<section class="active-practice"><h3>Pause active · 3 à 5 minutes</h3><p><strong>1. Prédire avant d’exécuter</strong></p><p>Marie apparaît-elle ? Combien de lignes pour Alice ?</p><pre class="sql"><code><span class="sql-keyword">SELECT</span> c.name, o.id
+<section class="active-practice"><h3>Pause active</h3><p><strong>1. Prédire avant d’exécuter</strong></p><p>Marie apparaît-elle ? Combien de lignes pour Alice ?</p><pre class="sql"><code><span class="sql-keyword">SELECT</span> c.name, o.id
 <span class="sql-keyword">FROM</span> customers c <span class="sql-keyword">LEFT</span> <span class="sql-keyword">JOIN</span> orders o <span class="sql-keyword">ON</span> c.id = o.customer_id;</code></pre><p><strong>2. Déboguer</strong></p><p>Cette requête doit conserver tous les clients. Pourquoi Marie est-elle absente ?</p><pre class="sql"><code><span class="sql-keyword">SELECT</span> c.name, o.id
 <span class="sql-keyword">FROM</span> customers c <span class="sql-keyword">INNER</span> <span class="sql-keyword">JOIN</span> orders o <span class="sql-keyword">ON</span> c.id = o.customer_id;</code></pre><p class="practice-note">Notez votre raisonnement avant de comparer avec le formateur. Les exemples utilisent le jeu initial ; les instructions volontairement erronées ou les créations d’objets sont à analyser sur papier.</p></section></div>
 </article>
@@ -152,7 +152,7 @@
 </div>
 </article>
 <article aria-labelledby="titre-12" class="slide-card" id="slide-12">
-<p class="question-kicker">Challenge 1 · Difficile <span class="priority challenge">Défi</span> <span class="pill">12 / 13</span></p>
+<p class="question-kicker"><span class="challenge-label">Challenge 1 · Difficile</span> <span class="priority challenge">Défi</span> <span class="pill">12 / 13</span></p>
 <div class="prose"><h2 id="titre-12">Repérer les références achetées ensemble</h2>
 <h3>Énoncé</h3><p>Formez les couples de pièces distinctes présentes dans une même commande payée ou expédiée. Affichez les deux références et le nombre de commandes qui les contiennent. Chaque paire doit avoir une orientation unique, même si elle se retrouve sur plusieurs tickets.</p>
 <details class="hint"><summary>Indice de raisonnement</summary><p>Joignez deux alias de order_items sur le ticket et imposez un ordre strict entre leurs identifiants de pièce avant de retrouver les deux références.</p></details>
@@ -160,7 +160,7 @@
 </div>
 </article>
 <article aria-labelledby="titre-13" class="slide-card" id="slide-13">
-<p class="question-kicker">Challenge 2 · Difficile <span class="priority challenge">Défi</span> <span class="pill">13 / 13</span></p>
+<p class="question-kicker"><span class="challenge-label">Challenge 2 · Difficile</span> <span class="priority challenge">Défi</span> <span class="pill">13 / 13</span></p>
 <div class="prose"><h2 id="titre-13">Construire la matrice client–couleur</h2>
 <h3>Énoncé</h3><p>Le magasin veut une ligne pour chaque client et chaque couleur du catalogue, avec le nombre d’unités achetées sur des commandes payées ou expédiées. Affichez zéro pour les combinaisons sans vente et vérifiez le total de toute la matrice.</p>
 <details class="hint"><summary>Indice de raisonnement</summary><p>Extrayez d’abord les couleurs distinctes. Croisez-les avec les clients, puis rattachez les ventes déjà regroupées au grain client–couleur.</p></details>

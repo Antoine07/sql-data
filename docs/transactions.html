@@ -21,8 +21,8 @@
 <a class="slide-link" data-slide-link="9" href="#slide-9"><small>09</small><span>Exercice 6 · Simuler une vente complète</span></a>
 <a class="slide-link" data-slide-link="10" href="#slide-10"><small>10</small><span>Exercice 7 · Traiter une exception dans une procédure</span></a>
 <a class="slide-link" data-slide-link="11" href="#slide-11"><small>11</small><span>Exercice 8 · Refuser une vente trop importante</span></a>
-<a class="slide-link" data-slide-link="12" href="#slide-12"><small>12</small><span>Challenge 1 · Réserver deux références en tout ou rien</span></a>
-<a class="slide-link" data-slide-link="13" href="#slide-13"><small>13</small><span>Challenge 2 · Arbitrer deux acheteurs pour quatre roues</span></a></nav>
+<a class="slide-link" data-slide-link="12" href="#slide-12"><small>12</small><span class="challenge-label">Challenge 1 · Réserver deux références en tout ou rien</span></a>
+<a class="slide-link" data-slide-link="13" href="#slide-13"><small>13</small><span class="challenge-label">Challenge 2 · Arbitrer deux acheteurs pour quatre roues</span></a></nav>
 <p class="side-note">Atelier MySQL 8.0.16+. Chargez le jeu une fois dans une base de formation neuve, puis sélectionnez <code>lego_course</code>.</p><a download="" href="atelier/lego-course.sql">Jeu de données MySQL ↓</a><p class="side-note">Utilisez le client mysql pour les blocs avec DELIMITER. Exécutez les étapes d’un exercice dans la même connexion.</p><p class="side-note">Pour une erreur attendue, exécutez la tentative seule puis poursuivez avec les commandes de vérification.</p></aside><div class="content-column"><div id="slides">
 <article aria-labelledby="titre-1" class="slide-card" id="slide-1">
 <p class="question-kicker">Cours · Principe <span class="pill">01 / 13</span></p>
@@ -77,7 +77,7 @@ DELIMITER ;
 <span class="sql-keyword">UPDATE</span> pieces <span class="sql-keyword">SET</span> stock <span class="sql-operator">=</span> stock <span class="sql-operator">-</span> <span class="sql-number">99</span> <span class="sql-keyword">WHERE</span> id <span class="sql-operator">=</span> <span class="sql-number">30</span> <span class="sql-keyword">AND</span> stock <span class="sql-operator">&gt;=</span> <span class="sql-number">99</span>;
 <span class="sql-keyword">SELECT</span> <span class="sql-keyword">ROW_COUNT</span>();
 <span class="sql-keyword">ROLLBACK</span>;</code></pre><p>ROW_COUNT() vaut 0 : aucune ligne modifiée. Dans une procédure, IF ... THEN ... END IF teste cette valeur immédiatement après UPDATE. SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Stock insuffisant' déclenche une erreur métier ; le gestionnaire la traite. Une écriture conditionnelle évite la course entre une lecture et une mise à jour séparées.</p></div>
-<section class="active-practice"><h3>Pause active · 3 à 5 minutes</h3><p><strong>1. Prédire avant d’exécuter</strong></p><p>Stock initial de la roue : 4. Que vaut-il juste avant et juste après ROLLBACK ?</p><pre class="sql"><code><span class="sql-keyword">START</span> <span class="sql-keyword">TRANSACTION</span>;
+<section class="active-practice"><h3>Pause active</h3><p><strong>1. Prédire avant d’exécuter</strong></p><p>Stock initial de la roue : 4. Que vaut-il juste avant et juste après ROLLBACK ?</p><pre class="sql"><code><span class="sql-keyword">START</span> <span class="sql-keyword">TRANSACTION</span>;
 <span class="sql-keyword">UPDATE</span> pieces <span class="sql-keyword">SET</span> stock = stock - <span class="sql-number">1</span> <span class="sql-keyword">WHERE</span> id = <span class="sql-number">30</span>;
 <span class="sql-keyword">ROLLBACK</span>;</code></pre><p><strong>2. Déboguer</strong></p><p>Le vendeur voulait annuler son essai. Quelle instruction est incorrecte ? Ne lancez pas la requête telle quelle.</p><pre class="sql"><code><span class="sql-keyword">START</span> <span class="sql-keyword">TRANSACTION</span>;
 <span class="sql-keyword">UPDATE</span> pieces <span class="sql-keyword">SET</span> stock = stock - <span class="sql-number">1</span> <span class="sql-keyword">WHERE</span> id = <span class="sql-number">30</span>;
@@ -165,7 +165,7 @@ DELIMITER ;
 </div>
 </article>
 <article aria-labelledby="titre-12" class="slide-card" id="slide-12">
-<p class="question-kicker">Challenge 1 · Difficile <span class="priority challenge">Défi</span> <span class="pill">12 / 13</span></p>
+<p class="question-kicker"><span class="challenge-label">Challenge 1 · Difficile</span> <span class="priority challenge">Défi</span> <span class="pill">12 / 13</span></p>
 <div class="prose"><h2 id="titre-12">Réserver deux références en tout ou rien</h2>
 <h3>Énoncé</h3><p>Pour la commande en attente 106, réservez trois unités de la pièce 12 et cinq de la pièce 30. Décrémentez les stocks par des UPDATE conditionnels et créez les deux lignes au prix catalogue dans une seule transaction. Une quantité indisponible doit annuler aussi la première réservation.</p>
 <details class="hint"><summary>Indice de raisonnement</summary><p>Traitez les pièces par identifiant croissant. Vérifiez ROW_COUNT() immédiatement après chaque débit. Dans une procédure, un EXIT HANDLER peut annuler le bloc et transmettre l’erreur.</p></details>
@@ -173,7 +173,7 @@ DELIMITER ;
 </div>
 </article>
 <article aria-labelledby="titre-13" class="slide-card" id="slide-13">
-<p class="question-kicker">Challenge 2 · Difficile <span class="priority challenge">Défi</span> <span class="pill">13 / 13</span></p>
+<p class="question-kicker"><span class="challenge-label">Challenge 2 · Difficile</span> <span class="priority challenge">Défi</span> <span class="pill">13 / 13</span></p>
 <div class="prose"><h2 id="titre-13">Arbitrer deux acheteurs pour quatre roues</h2>
 <h3>Énoncé</h3><p>Ouvrez deux sessions sur une copie de l’atelier. Chacune tente de réserver trois unités de WH-030 avec un UPDATE conditionné au stock suffisant. Dans A, gardez la transaction ouverte après le débit. Lancez B, puis validez A. Relevez l’attente, les nombres de lignes modifiées et le stock final.</p>
 <details class="hint"><summary>Indice de raisonnement</summary><p>Dans chaque session, lisez ROW_COUNT() aussitôt après l’UPDATE. Pour le second scénario, rétablissez le stock de départ entre les essais, puis annulez A pendant que B attend.</p></details>

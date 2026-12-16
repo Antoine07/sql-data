@@ -21,8 +21,8 @@
 <a class="slide-link" data-slide-link="9" href="#slide-9"><small>09</small><span>Exercice 6 · Observer un changement de stock</span></a>
 <a class="slide-link" data-slide-link="10" href="#slide-10"><small>10</small><span>Exercice 7 · Préparer une vue des tickets vérifiable</span></a>
 <a class="slide-link" data-slide-link="11" href="#slide-11"><small>11</small><span>Exercice 8 · Composer un bilan client</span></a>
-<a class="slide-link" data-slide-link="12" href="#slide-12"><small>12</small><span>Challenge 1 · Publier une vue de conversion par ville</span></a>
-<a class="slide-link" data-slide-link="13" href="#slide-13"><small>13</small><span>Challenge 2 · Restreindre les écritures à un catalogue</span></a></nav>
+<a class="slide-link" data-slide-link="12" href="#slide-12"><small>12</small><span class="challenge-label">Challenge 1 · Publier une vue de conversion par ville</span></a>
+<a class="slide-link" data-slide-link="13" href="#slide-13"><small>13</small><span class="challenge-label">Challenge 2 · Restreindre les écritures à un catalogue</span></a></nav>
 <p class="side-note">Atelier MySQL 8.0.16+. Chargez le jeu une fois dans une base de formation neuve, puis sélectionnez <code>lego_course</code>.</p><a download="" href="atelier/lego-course.sql">Jeu de données MySQL ↓</a></aside><div class="content-column"><div id="slides">
 <article aria-labelledby="titre-1" class="slide-card" id="slide-1">
 <p class="question-kicker">Cours · Principe <span class="pill">01 / 13</span></p>
@@ -62,7 +62,7 @@
 <span class="sql-keyword">SELECT</span> order_id, amount <span class="sql-keyword">FROM</span> v_order_totals <span class="sql-keyword">ORDER</span> <span class="sql-keyword">BY</span> order_id;</code></pre>
 <p>LEFT JOIN conserve la commande 106. COALESCE transforme la somme manquante en zéro. Le rapport peut ensuite filtrer amount comme une colonne.</p>
 <div class="guided-example"><h3>Vérifier deux cas</h3><pre class="sql"><code><span class="sql-keyword">SELECT</span> order_id, amount <span class="sql-keyword">FROM</span> v_order_totals <span class="sql-keyword">WHERE</span> order_id <span class="sql-keyword">IN</span> (<span class="sql-number">101</span>, <span class="sql-number">106</span>) <span class="sql-keyword">ORDER</span> <span class="sql-keyword">BY</span> order_id;</code></pre><p>101 → 16 € ; 106 → 0 €. Sans LEFT JOIN, 106 disparaîtrait. Sans COALESCE, sa somme serait NULL.</p></div>
-<section class="active-practice"><h3>Pause active · 3 à 5 minutes</h3><p><strong>1. Prédire avant d’exécuter</strong></p><p>Sans créer la vue, prévoyez le nombre de lignes qu’elle exposerait sur le jeu initial.</p><pre class="sql"><code><span class="sql-keyword">CREATE</span> <span class="sql-keyword">VIEW</span> v_prediction <span class="sql-keyword">AS</span>
+<section class="active-practice"><h3>Pause active</h3><p><strong>1. Prédire avant d’exécuter</strong></p><p>Sans créer la vue, prévoyez le nombre de lignes qu’elle exposerait sur le jeu initial.</p><pre class="sql"><code><span class="sql-keyword">CREATE</span> <span class="sql-keyword">VIEW</span> v_prediction <span class="sql-keyword">AS</span>
 <span class="sql-keyword">SELECT</span> id <span class="sql-keyword">FROM</span> pieces <span class="sql-keyword">WHERE</span> stock &gt; <span class="sql-number">0</span>;</code></pre><p><strong>2. Déboguer</strong></p><p>La vue doit montrer uniquement les pièces disponibles. Corrigez sa définition sur papier.</p><pre class="sql"><code><span class="sql-keyword">CREATE</span> <span class="sql-keyword">VIEW</span> v_debug <span class="sql-keyword">AS</span> <span class="sql-keyword">SELECT</span> id <span class="sql-keyword">FROM</span> pieces <span class="sql-keyword">WHERE</span> stock = <span class="sql-number">0</span>;</code></pre><p class="practice-note">Notez votre raisonnement avant de comparer avec le formateur. Les exemples utilisent le jeu initial ; les instructions volontairement erronées ou les créations d’objets sont à analyser sur papier.</p></section></div>
 </article>
 <article aria-labelledby="titre-4" class="slide-card" id="slide-4">
@@ -147,7 +147,7 @@
 </div>
 </article>
 <article aria-labelledby="titre-12" class="slide-card" id="slide-12">
-<p class="question-kicker">Challenge 1 · Difficile <span class="priority challenge">Défi</span> <span class="pill">12 / 13</span></p>
+<p class="question-kicker"><span class="challenge-label">Challenge 1 · Difficile</span> <span class="priority challenge">Défi</span> <span class="pill">12 / 13</span></p>
 <div class="prose"><h2 id="titre-12">Publier une vue de conversion par ville</h2>
 <h3>Énoncé</h3><p>Créez une première vue <code>lab_customer_activity</code> à une ligne par client indiquant s’il a déjà une commande payée ou expédiée. À partir de cette vue, publiez <code>lab_city_conversion</code> avec l’effectif, le nombre d’acheteurs et leur pourcentage par ville.</p>
 <details class="hint"><summary>Indice de raisonnement</summary><p>Vérifiez la première vue avant de l’agréger. Deux commandes admissibles du même client doivent compter pour un seul acheteur.</p></details>
@@ -155,7 +155,7 @@
 </div>
 </article>
 <article aria-labelledby="titre-13" class="slide-card" id="slide-13">
-<p class="question-kicker">Challenge 2 · Difficile <span class="priority challenge">Défi</span> <span class="pill">13 / 13</span></p>
+<p class="question-kicker"><span class="challenge-label">Challenge 2 · Difficile</span> <span class="priority challenge">Défi</span> <span class="pill">13 / 13</span></p>
 <div class="prose"><h2 id="titre-13">Restreindre les écritures à un catalogue</h2>
 <h3>Énoncé</h3><p>Publiez une vue modifiable <code>lab_available_red</code> limitée aux pièces rouges en stock, avec WITH CHECK OPTION. Dans une transaction ouverte après la création de la vue, testez séparément une baisse de stock autorisée, une mise à zéro et un changement de couleur. Relisez la table source, puis annulez les essais.</p>
 <details class="hint"><summary>Indice de raisonnement</summary><p>Construisez la vue sur pieces uniquement et exposez id, color et stock. WITH CHECK OPTION vérifie que la version modifiée de la ligne reste visible.</p></details>

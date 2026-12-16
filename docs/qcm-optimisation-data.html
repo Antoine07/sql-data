@@ -17,12 +17,12 @@
 <label class="qcm-choice"><input type="radio" name="question-1" value="3" required><span>Un fait par couleur du catalogue</span></label>
   </div>
 </fieldset>
-<fieldset class="qcm-question" data-answer="2" data-explanation="La dimension pièce porte la clé de la dimension couleur." hidden disabled>
-  <legend tabindex="-1">Dans le flocon, quelle jointure complète le chemin de la vente vers le libellé de couleur ?</legend>
+<fieldset class="qcm-question" data-answer="2" data-explanation="La clé piece_id de chaque vente désigne une seule fiche pièce. Cette fiche contient la couleur." hidden disabled>
+  <legend tabindex="-1">Dans l’étoile, comment rattacher chaque ligne de vente à la couleur de la pièce achetée ?</legend>
   <div class="qcm-options">
-<label class="qcm-choice"><input type="radio" name="question-2" value="1" required><span>De la date vers la couleur</span></label>
-<label class="qcm-choice"><input type="radio" name="question-2" value="2" required><span>De la pièce vers la couleur par color_id</span></label>
-<label class="qcm-choice"><input type="radio" name="question-2" value="3" required><span>Du prix de vente vers le prix catalogue</span></label>
+<label class="qcm-choice"><input type="radio" name="question-2" value="1" required><span>Joindre les ventes aux pièces sur le prix unitaire</span></label>
+<label class="qcm-choice"><input type="radio" name="question-2" value="2" required><span>Joindre lab_sales à lab_piece_star sur piece_id</span></label>
+<label class="qcm-choice"><input type="radio" name="question-2" value="3" required><span>Joindre les ventes aux clients sur customer_id et lire leur ville</span></label>
   </div>
 </fieldset>
 <fieldset class="qcm-question" data-answer="3" data-explanation="Le produit 10 000 × 0,01 × 0,10 vaut 10 sous l’hypothèse d’indépendance." hidden disabled>

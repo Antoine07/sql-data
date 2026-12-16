@@ -10,8 +10,8 @@
 <div class="progress-line"><span aria-live="polite" id="position" role="status">Slide 1 sur 12</span><span id="progress-label">8 %</span></div><progress aria-label="Progression du chapitre" id="progress" max="12" value="1"></progress>
 <div class="learning-layout">
 <aside class="sidebar" id="outline"><p class="sidebar-title">Dans ce chapitre</p>
-<nav aria-label="Sommaire du chapitre" class="slide-list"><a class="slide-link" data-slide-link="1" href="#slide-1"><small>01</small><span>Lire une vente dans un modèle en étoile</span></a>
-<a class="slide-link" data-slide-link="2" href="#slide-2"><small>02</small><span>Suivre la couleur dans un modèle en flocon</span></a>
+<nav aria-label="Sommaire du chapitre" class="slide-list"><a class="slide-link" data-slide-link="1" href="#slide-1"><small>01</small><span>Construire l’étoile des ventes dans Adminer</span></a>
+<a class="slide-link" data-slide-link="2" href="#slide-2"><small>02</small><span>Vérifier les ventes par couleur et par ville</span></a>
 <a class="slide-link" data-slide-link="3" href="#slide-3"><small>03</small><span>Mesurer la sélectivité d’un filtre</span></a>
 <a class="slide-link" data-slide-link="4" href="#slide-4"><small>04</small><span>Comparer un plan avant et après indexation</span></a>
 <a class="slide-link" data-slide-link="5" href="#slide-5"><small>05</small><span>Exercice 1 · Compter les faits et les unités</span></a>
@@ -20,45 +20,79 @@
 <a class="slide-link" data-slide-link="8" href="#slide-8"><small>08</small><span>Exercice 4 · Comparer deux prix moyens</span></a>
 <a class="slide-link" data-slide-link="9" href="#slide-9"><small>09</small><span>Exercice 5 · Choisir l’ordre des colonnes d’un index</span></a>
 <a class="slide-link" data-slide-link="10" href="#slide-10"><small>10</small><span>Exercice 6 · Traduire un budget en contraintes entières</span></a>
-<a class="slide-link" data-slide-link="11" href="#slide-11"><small>11</small><span>Challenge 1 · Tester l’hypothèse d’indépendance</span></a>
-<a class="slide-link" data-slide-link="12" href="#slide-12"><small>12</small><span>Challenge 2 · Maximiser un score sous contrainte de budget</span></a></nav>
-<p class="side-note">Atelier MySQL 8.0.16+. Chargez le jeu une fois dans une base de formation neuve, puis sélectionnez <code>lego_course</code>.</p><a download="" href="atelier/lego-course.sql">Jeu de données MySQL ↓</a><p class="side-note">Pour une erreur attendue, exécutez la tentative seule puis poursuivez avec les commandes de vérification.</p></aside><div class="content-column"><div id="slides">
+<a class="slide-link" data-slide-link="11" href="#slide-11"><small>11</small><span class="challenge-label">Challenge 1 · Tester l’hypothèse d’indépendance</span></a>
+<a class="slide-link" data-slide-link="12" href="#slide-12"><small>12</small><span class="challenge-label">Challenge 2 · Maximiser un score sous contrainte de budget</span></a></nav>
+<p class="side-note">Dans Adminer, sélectionnez la base <code>lego_course</code> du chapitre 0.</p><a download="" href="atelier/lego-course.sql">Jeu de données MySQL ↓</a><p class="side-note">Pour une erreur attendue, exécutez la tentative seule puis poursuivez avec les commandes de vérification.</p></aside><div class="content-column"><div id="slides">
 <article aria-labelledby="titre-1" class="slide-card" id="slide-1">
 <p class="question-kicker">Cours <span class="pill">01 / 12</span></p>
-<div class="prose"><h2 id="titre-1">Lire une vente dans un modèle en étoile</h2>
-<p>Le magasin veut suivre son chiffre d’affaires par mois et par couleur. Le <strong>grain</strong> de la table de faits est une ligne de commande payée ou expédiée. La ligne 501 enregistre trois briques à 2 € le 3 avril. Elle contribue pour 6 € au chiffre d’affaires rouge d’avril.</p><figure class="sql-schema"><div class="schema-viewport"><a href="assets/schemas/modele-etoile.svg"><img src="assets/schemas/modele-etoile.svg" alt="Chaque vente de lab_sales référence un jour de lab_day et une pièce de lab_piece_star. La pièce porte directement le libellé de couleur."></a></div><figcaption>Chaque flèche relie plusieurs lignes possibles à une seule ligne de dimension.</figcaption></figure><p>La table de faits conserve la quantité et le prix historique. Les dimensions donnent des axes de regroupement. Ici, la couleur est un attribut de la pièce et le mois un attribut du jour.</p>
-<h3>Préparer l’atelier</h3>
-<p>Avec Docker, depuis la racine du dépôt, copiez le script dans le conteneur puis ouvrez le client MySQL.</p>
-<pre><code>docker compose cp docs/atelier/optimisation-data.sql mysql:/tmp/optimisation-data.sql
-docker compose exec mysql mysql -u atelier -p lego_course</code></pre>
-<p>Dans le client, saisissez <code>source /tmp/optimisation-data.sql</code>. Avec un client installé sur votre machine, téléchargez le <a download href="atelier/optimisation-data.sql">script du chapitre</a> et utilisez son chemin local. L’atelier suppose que le <a download href="atelier/lego-course.sql">jeu initial</a> est chargé. Gardez cette session ouverte pour conserver les tables temporaires.</p>
-<h3>Calculer le chiffre d’affaires mensuel par couleur</h3>
-<pre class="sql"><code><span class="sql-keyword">SELECT</span> d.month_start, p.color,
-       <span class="sql-keyword">SUM</span>(f.quantity * f.unit_price) <span class="sql-keyword">AS</span> revenue
-<span class="sql-keyword">FROM</span> lab_sales <span class="sql-keyword">AS</span> f
-<span class="sql-keyword">JOIN</span> lab_day <span class="sql-keyword">AS</span> d <span class="sql-keyword">ON</span> d.sale_date = f.sale_date
-<span class="sql-keyword">JOIN</span> lab_piece_star <span class="sql-keyword">AS</span> p <span class="sql-keyword">ON</span> p.piece_id = f.piece_id
-<span class="sql-keyword">GROUP BY</span> d.month_start, p.color
-<span class="sql-keyword">ORDER BY</span> d.month_start, p.color;</code></pre><p>En avril 2026, le rouge rapporte 36 €, le noir 10 € et le vert 6 €. Chaque ligne de vente rencontre exactement une pièce et un jour.</p>
+<div class="prose"><h2 id="titre-1">Construire l’étoile des ventes dans Adminer</h2>
+<p>Le 3 avril 2026, Alice achète trois briques rouges BR-001 à 2 € l’unité. Sur son ticket, la ligne 501 vaut <strong>3 × 2 € = 6 €</strong>. Où retrouver ces 6 € si le magasin classe ses ventes par couleur ? Et s’il les classe par ville du client ?</p>
+<p>Au centre de l’étoile, la <strong>table de faits</strong> conserve la quantité et le prix unitaire payé. Son <strong>grain</strong> est une ligne de commande payée ou expédiée. Chaque ligne pointe vers trois <strong>dimensions</strong> qui précisent quelle pièce a été achetée, par qui et à quelle date.</p>
+<figure class="sql-schema">
+  <div class="schema-viewport"><a href="assets/schemas/modele-etoile.svg"><img src="assets/schemas/modele-etoile.svg" alt="La ligne 501 est reliée directement à la pièce BR-001 de couleur rouge, à la cliente Alice de Lyon et au 3 avril 2026."></a></div>
+  <figcaption>Suivez une flèche depuis la vente. La pièce donne la couleur, le client donne la ville et la date donne le mois.</figcaption>
+</figure>
+<h3>Construire l’étoile dans Adminer</h3>
+<p>Ouvrez <strong>Commande SQL</strong> dans la base <code>lego_course</code> utilisée au chapitre 0. Écrivez vos <code>CREATE TABLE</code>, puis vos <code>INSERT INTO … SELECT</code>. Utilisez des tables ordinaires pour retrouver votre travail à la prochaine connexion.</p>
+<ol>
+  <li><strong>Pièce et client.</strong> Créez <code>lab_piece_star(piece_id, reference, color)</code> à partir de <code>pieces</code> et <code>lab_customer(customer_id, name, city)</code> à partir de <code>customers</code>. Reprenez les types des colonnes sources et gardez leurs identifiants comme clés primaires.</li>
+  <li><strong>Date.</strong> Créez <code>lab_day(sale_date, month_start)</code> avec deux colonnes <code>DATE</code>. Pour chaque date distincte de <code>orders.order_date</code>, conservez le jour comme clé primaire et calculez le premier jour du mois.</li>
+  <li><strong>Ventes.</strong> Créez <code>lab_sales(line_id, sale_date, piece_id, customer_id, quantity, unit_price)</code>. Prenez l’identifiant de la ligne de commande comme clé primaire. Reliez le jour, la pièce et le client aux trois dimensions par des clés étrangères. Pour le prix payé, utilisez <code>DECIMAL(8,2)</code>.</li>
+  <li><strong>Chargement.</strong> Remplissez d’abord les dimensions. Pour les faits, joignez <code>order_items.order_id</code> à <code>orders.id</code>. Gardez les commandes <code>paid</code> ou <code>shipped</code>. Lisez la quantité et le prix payé sur la ligne de commande.</li>
+</ol>
+<details class="hint"><summary>Indice pour calculer le premier jour du mois</summary><p>Soustrayez au jour de commande le nombre de jours écoulés depuis le début du mois avec <code>DATE_SUB(order_date, INTERVAL (DAYOFMONTH(order_date) - 1) DAY)</code>.</p></details>
+<p>Avant de passer aux rapports, vérifiez la ligne 501 dans <code>lab_sales</code>. Vous devez retrouver le 3 avril 2026, la pièce 10, la cliente 1, trois unités et un prix unitaire de 2 €.</p>
 </div>
 </article>
 <article aria-labelledby="titre-2" class="slide-card" id="slide-2">
 <p class="question-kicker">Cours <span class="pill">02 / 12</span></p>
-<div class="prose"><h2 id="titre-2">Suivre la couleur dans un modèle en flocon</h2>
-<p>Les briques BR-001 et BR-021 partagent le libellé <code>red</code>. Dans le flocon, leurs lignes pointent vers la même entrée de <code>lab_color</code>. Pour renommer une couleur dans cet instantané, une seule ligne de dimension suffit.</p><figure class="sql-schema"><div class="schema-viewport"><a href="assets/schemas/modele-flocon.svg"><img src="assets/schemas/modele-flocon.svg" alt="Chaque vente de lab_sales référence un jour de lab_day et une pièce de lab_piece_snow. Chaque pièce référence une couleur de lab_color."></a></div><figcaption>Chaque flèche relie plusieurs lignes possibles à une seule ligne de dimension.</figcaption></figure><pre class="sql"><code><span class="sql-keyword">SELECT</span> d.month_start, c.color,
-       <span class="sql-keyword">SUM</span>(f.quantity * f.unit_price) <span class="sql-keyword">AS</span> revenue
-<span class="sql-keyword">FROM</span> lab_sales <span class="sql-keyword">AS</span> f
-<span class="sql-keyword">JOIN</span> lab_day <span class="sql-keyword">AS</span> d <span class="sql-keyword">ON</span> d.sale_date = f.sale_date
-<span class="sql-keyword">JOIN</span> lab_piece_snow <span class="sql-keyword">AS</span> p <span class="sql-keyword">ON</span> p.piece_id = f.piece_id
-<span class="sql-keyword">JOIN</span> lab_color <span class="sql-keyword">AS</span> c <span class="sql-keyword">ON</span> c.color_id = p.color_id
-<span class="sql-keyword">GROUP BY</span> d.month_start, c.color
-<span class="sql-keyword">ORDER BY</span> d.month_start, c.color;</code></pre><p>Pour un rapport par couleur, le flocon ajoute une jointure. Sur l’instantané du catalogue chargé par le script, les deux modèles donnent les mêmes trois montants et le même total de 52 €. Si demain une pièce change de couleur, conserver la couleur au jour de la vente demanderait de dater les versions de la dimension. Si le total augmente après une jointure, recherchez une clé de dimension présente plusieurs fois. Comparez les plans des deux SELECT en les précédant de <code>EXPLAIN</code>.</p>
+<div class="prose"><h2 id="titre-2">Vérifier les ventes par couleur et par ville</h2>
+<p>Avec les tables que vous venez de créer, calculez le chiffre d’affaires d’avril de deux façons. Pour chaque ligne, multipliez la quantité par le prix payé. Regroupez d’abord les montants par couleur de pièce, puis par ville du client. La dimension Date permet de sélectionner le même mois dans les deux rapports.</p>
+<details class="hint"><summary>Comparer mes deux requêtes</summary>
+<div class="rapport-comparaison">
+  <section><h4>Par couleur de pièce</h4>
+<pre class="sql"><code><span class="sql-keyword">SELECT</span> color,
+       <span class="sql-keyword">SUM</span>(quantity * unit_price) <span class="sql-keyword">AS</span> ca
+<span class="sql-keyword">FROM</span> lab_sales
+<span class="sql-keyword">JOIN</span> lab_day <span class="sql-keyword">USING</span> (sale_date)
+<span class="sql-keyword">JOIN</span> lab_piece_star <span class="sql-keyword">USING</span> (piece_id)
+<span class="sql-keyword">WHERE</span> month_start = <span class="sql-string">'2026-04-01'</span>
+<span class="sql-keyword">GROUP BY</span> color
+<span class="sql-keyword">ORDER BY</span> ca DESC;</code></pre></section>
+  <section><h4>Par ville du client</h4>
+<pre class="sql"><code><span class="sql-keyword">SELECT</span> city,
+       <span class="sql-keyword">SUM</span>(quantity * unit_price) <span class="sql-keyword">AS</span> ca
+<span class="sql-keyword">FROM</span> lab_sales
+<span class="sql-keyword">JOIN</span> lab_day <span class="sql-keyword">USING</span> (sale_date)
+<span class="sql-keyword">JOIN</span> lab_customer <span class="sql-keyword">USING</span> (customer_id)
+<span class="sql-keyword">WHERE</span> month_start = <span class="sql-string">'2026-04-01'</span>
+<span class="sql-keyword">GROUP BY</span> city
+<span class="sql-keyword">ORDER BY</span> ca DESC;</code></pre></section>
+</div></details>
+<h3>Deux lectures des ventes d’avril</h3>
+<div class="rapport-comparaison">
+  <table>
+    <caption>Par couleur de pièce</caption>
+    <thead><tr><th scope="col">Couleur</th><th scope="col">CA</th></tr></thead>
+    <tbody><tr><td>Rouge</td><td>36 €</td></tr><tr><td>Noir</td><td>10 €</td></tr><tr><td>Vert</td><td>6 €</td></tr></tbody>
+    <tfoot><tr><th scope="row">Total</th><td>52 €</td></tr></tfoot>
+  </table>
+  <table>
+    <caption>Par ville du client</caption>
+    <thead><tr><th scope="col">Ville</th><th scope="col">CA</th></tr></thead>
+    <tbody><tr><td>Lyon</td><td>46 €</td></tr><tr><td>Paris</td><td>6 €</td></tr></tbody>
+    <tfoot><tr><th scope="row">Total</th><td>52 €</td></tr></tfoot>
+  </table>
+</div>
+<p>Les 6 € d’Alice entrent dans les 36 € de rouge du premier tableau et dans les 46 € de Lyon du second. Chaque tableau compte une seule fois chacune des quatre lignes de vente d’avril.</p>
+<p><strong>Contrôle.</strong> Sur le jeu initial, vérifiez que vos deux rapports donnent chacun 52 €. Si les totaux diffèrent, comptez les lignes avant et après chaque jointure. Chaque ligne de vente doit retrouver une seule pièce, un seul client et un seul jour.</p>
+<details class="hint"><summary>Consulter le corrigé après l’exercice</summary><p>Comparez vos clés, votre chargement et vos calculs avec le <a download href="atelier/optimisation-data.sql">corrigé SQL du modèle en étoile</a>.</p></details>
 </div>
 </article>
 <article aria-labelledby="titre-3" class="slide-card" id="slide-3">
 <p class="question-kicker">Cours <span class="pill">03 / 12</span></p>
 <div class="prose"><h2 id="titre-3">Mesurer la sélectivité d’un filtre</h2>
-<p>Pour étudier le volume lu, le script fournit aussi <code>lab_orders</code>, une table de 10 000 commandes simulées réparties sur 100 jours. Ces observations servent uniquement à l’expérience de performance.</p>
+<p>Pour étudier le volume lu, téléchargez le <a download href="atelier/commandes-simulees.sql">jeu de commandes simulées</a>. Dans Adminer, sélectionnez <code>lego_course</code>, ouvrez <strong>Importer</strong>, choisissez le fichier SQL et exécutez-le. Il crée <code>lab_orders</code> avec 10 000 commandes réparties sur 100 jours. Ces observations servent uniquement à l’expérience de performance.</p>
 <p>Si un filtre conserve <i>k</i> lignes parmi <i>N</i>, sa sélectivité est <i>k/N</i>. Une sélectivité de 1 % signifie qu’une ligne sur cent satisfait le filtre. Pour COUNT(*), mesurez les lignes qui entrent dans l’agrégat.</p><pre class="sql"><code><span class="sql-keyword">SELECT</span> <span class="sql-keyword">COUNT</span>(*) <span class="sql-keyword">AS</span> population,
        <span class="sql-keyword">SUM</span>(status = <span class="sql-string">'paid'</span>) <span class="sql-keyword">AS</span> paid_orders,
        <span class="sql-keyword">ROUND</span>(<span class="sql-keyword">AVG</span>(status = <span class="sql-string">'paid'</span>), 3) <span class="sql-keyword">AS</span> paid_share
@@ -75,7 +109,7 @@ docker compose exec mysql mysql -u atelier -p lego_course</code></pre>
   <span class="sql-keyword">AND</span> order_date &lt; <span class="sql-string">'2026-01-12'</span>;</code></pre><pre class="sql"><code><span class="sql-keyword">CREATE INDEX</span> ix_lab_status_date
     <span class="sql-keyword">ON</span> lab_orders (status, order_date);</code></pre><p>Rejouez le SELECT et son plan. Le résultat doit rester égal à 100. L’index classe les clés par statut puis par date, ce qui permet de parcourir une plage de dates dans un même statut. La création de l’index a aussi un coût en espace et lors des écritures.</p>
 <p>Dès MySQL 8.0.18, <code>EXPLAIN ANALYZE</code> exécute le SELECT et indique les lignes effectivement produites par chaque opérateur. Comparez les lignes du parcours de table ou d’index, en tenant compte de <code>loops</code>. L’agrégat final renvoie toujours une seule ligne. Sur 8.0.16 et 8.0.17, utilisez les estimations de <code>EXPLAIN</code> et vérifiez l’effectif par SELECT.</p>
-<p>Dans un essai sur MySQL 8.4, le parcours initial a lu 10 000 lignes pour en garder 100. Le parcours de l’index en a lu 100. Cela représente 100 fois moins de lignes parcourues pour cette recherche. Mesurez séparément le temps si vous voulez chiffrer un gain de durée. Pour repartir sans index, rechargez le script du chapitre. <a href="https://dev.mysql.com/doc/refman/8.4/en/explain.html">Manuel MySQL sur EXPLAIN</a> · <a href="https://dev.mysql.com/doc/refman/8.4/en/multiple-column-indexes.html">Index composites</a></p>
+<p>Dans un essai sur MySQL 8.4, le parcours initial a lu 10 000 lignes pour en garder 100. Le parcours de l’index en a lu 100. Cela représente 100 fois moins de lignes parcourues pour cette recherche. Mesurez séparément le temps si vous voulez chiffrer un gain de durée. Pour retirer l’index créé dans cette carte, exécutez <code>DROP INDEX ix_lab_status_date ON lab_orders;</code>. <a href="https://dev.mysql.com/doc/refman/8.4/en/explain.html">Manuel MySQL sur EXPLAIN</a> · <a href="https://dev.mysql.com/doc/refman/8.4/en/multiple-column-indexes.html">Index composites</a></p>
 </div>
 </article>
 <article aria-labelledby="titre-5" class="slide-card" id="slide-5">
@@ -89,8 +123,8 @@ docker compose exec mysql mysql -u atelier -p lego_course</code></pre>
 <article aria-labelledby="titre-6" class="slide-card" id="slide-6">
 <p class="question-kicker">Exercice 2 · Facile <span class="pill">06 / 12</span></p>
 <div class="prose"><h2 id="titre-6">Retrouver les pièces qui partagent une couleur</h2>
-<h3>Énoncé</h3><p>Dans le flocon, listez les couleurs du catalogue portées par plusieurs références. Affichez leur libellé et le nombre de pièces distinctes.</p>
-<details class="hint"><summary>Indice de raisonnement</summary><p>Partez de la dimension pièce et suivez sa clé de couleur.</p></details>
+<h3>Énoncé</h3><p>Dans la dimension <code>lab_piece_star</code>, listez les couleurs du catalogue portées par plusieurs références. Affichez leur libellé et le nombre de pièces distinctes.</p>
+<details class="hint"><summary>Indice de raisonnement</summary><p>Regroupez les références par couleur et filtrez les groupes qui contiennent plusieurs pièces.</p></details>
 <details class="hint"><summary>Vérifier sur le jeu initial</summary><p>Seul le rouge apparaît, avec deux références.</p></details>
 </div>
 </article>
@@ -114,7 +148,7 @@ docker compose exec mysql mysql -u atelier -p lego_course</code></pre>
 <p class="question-kicker">Exercice 5 · Intermédiaire <span class="pill">09 / 12</span></p>
 <div class="prose"><h2 id="titre-9">Choisir l’ordre des colonnes d’un index</h2>
 <h3>Énoncé</h3><p>Comparez les plans pour deux recherches dans lab_orders. La première filtre uniquement le 11 janvier, la seconde ajoute le statut paid. Essayez successivement (status, order_date) et (order_date, status), avec un seul index secondaire à la fois. Indiquez pour quelle recherche la première colonne change la plage accessible.</p>
-<details class="hint"><summary>Indice de raisonnement</summary><p>Rechargez le script entre les variantes. Pour chaque plan, relevez le mode d’accès, la clé et les lignes estimées.</p></details>
+<details class="hint"><summary>Indice de raisonnement</summary><p>Utilisez <code>SHOW INDEX FROM lab_orders;</code> pour repérer les index. Retirez l’index secondaire testé avec <code>DROP INDEX nom_index ON lab_orders;</code> avant de créer le suivant. Pour chaque plan, relevez le mode d’accès, la clé et les lignes estimées.</p></details>
 <details class="hint"><summary>Vérifier sur le jeu initial</summary><p>Les deux SELECT comptent chacun 100 lignes le 11 janvier. Recommencez le 12 janvier pour obtenir respectivement 100 et zéro.</p></details>
 </div>
 </article>
@@ -127,7 +161,7 @@ docker compose exec mysql mysql -u atelier -p lego_course</code></pre>
 </div>
 </article>
 <article aria-labelledby="titre-11" class="slide-card" id="slide-11">
-<p class="question-kicker">Challenge 1 · Difficile <span class="pill">11 / 12</span></p>
+<p class="question-kicker"><span class="challenge-label">Challenge 1 · Difficile</span> <span class="pill">11 / 12</span></p>
 <div class="prose"><h2 id="titre-11">Tester l’hypothèse d’indépendance</h2>
 <h3>Énoncé</h3><p>Pour chacun des 11 et 12 janvier, estimez les commandes payées de lab_orders à partir des fréquences marginales du statut et du jour. Dans un seul rapport SQL, comparez estimation, effectif observé et écart signé (observé moins estimé). Expliquez cet écart à partir de la génération des dates et des statuts, puis comparez votre estimation à celle du plan MySQL.</p>
 <details class="hint"><summary>Indice de raisonnement</summary><p>Calculez les totaux globaux une seule fois. La condition sur le statut peut être placée dans un agrégat conditionnel pour garder un jour avec zéro paiement.</p></details>
@@ -135,7 +169,7 @@ docker compose exec mysql mysql -u atelier -p lego_course</code></pre>
 </div>
 </article>
 <article aria-labelledby="titre-12" class="slide-card" id="slide-12">
-<p class="question-kicker">Challenge 2 · Difficile <span class="pill">12 / 12</span></p>
+<p class="question-kicker"><span class="challenge-label">Challenge 2 · Difficile</span> <span class="pill">12 / 12</span></p>
 <div class="prose"><h2 id="titre-12">Maximiser un score sous contrainte de budget</h2>
 <h3>Énoncé</h3><p>Reprenez les briques à 7 points et les plaques à 4 points. Pour chacun des budgets de 5,90 € et 6,00 €, trouvez en SQL un assortiment de score maximal. Respectez le stock et les prix du catalogue. À score égal, minimisez le coût, puis le nombre de briques. Donnez quantités, coût, score et budget inutilisé. Justifiez que toutes les solutions admissibles ont été considérées.</p>
 <details class="hint"><summary>Indice de raisonnement</summary><p>Le nombre d’unités de chaque référence est borné par le stock et par la partie entière du budget divisé par son prix. Classez les candidats séparément pour chaque budget.</p></details>
