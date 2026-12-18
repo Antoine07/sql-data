@@ -42,16 +42,12 @@
 <div class="math-equation"><var>σ</var> = <span class="math-root"><span class="math-radicand"><span class="math-fraction"><span>Σ<sub>i=1</sub><sup>n</sup>(<var>x</var><sub>i</sub> − x̄)²</span><span><var>n</var></span></span></span></span></div>
 <div class="math-equation"><var>s</var> = <span class="math-root"><span class="math-radicand"><span class="math-fraction"><span>Σ<sub>i=1</sub><sup>n</sup>(<var>x</var><sub>i</sub> − x̄)²</span><span><var>n</var> − 1</span></span></span></span></div>
 <div class="math-equation"><var>IQR</var> = <var>Q</var><sub>3</sub> − <var>Q</var><sub>1</sub></div>
-<div class="math-equation"><var>CV</var> = 100 × <var>σ</var> / x̄</div>
 <p class="math-note">Repérez les valeurs atypiques hors des bornes Q<sub>1</sub> − 1,5 × IQR et Q<sub>3</sub> + 1,5 × IQR. Calculez les quartiles par interpolation linéaire.</p>
 </article>
 <article class="math-card">
-<h3>Taux de livraison · IC de Wilson à 95 %</h3>
-<div class="math-equation">p̂ = <span class="math-fraction"><span><var>x</var></span><span><var>n</var></span></span> = <span class="math-fraction"><span>22</span><span>31</span></span>, &nbsp; <var>z</var> = 1,96</div>
-<div class="math-equation">centre = <span class="math-fraction"><span>p̂ + z²/(2n)</span><span>1 + z²/n</span></span></div>
-<div class="math-equation">demi-largeur = <span class="math-fraction"><span>z × <span class="math-root"><span class="math-radicand">p̂(1−p̂)/n + z²/(4n²)</span></span></span><span>1 + z²/n</span></span></div>
-<div class="math-equation">IC = [centre − demi-largeur ; centre + demi-largeur]</div>
-<p class="math-note">Calculez les bornes en pourcentage, arrondies à deux décimales. Précisez l’hypothèse d’observations indépendantes et représentatives. Comme les 31 lignes décrivent une semaine fictive complète, l’intervalle sert ici à illustrer la méthode ; il ne permet pas de généraliser aux expéditions réelles de Genève.</p>
+<h3>Dispersion relative · coefficient de variation</h3>
+<div class="math-equation"><var>CV</var> = 100 × <span class="math-fraction"><span><var>σ</var></span><span>x̄</span></span> %</div>
+<p class="math-note">Calculez le CV du poids pour l’ensemble des colis, puis pour chaque statut, avec σ calculé en divisant par l’effectif du groupe. Comparez les pourcentages et indiquez quel statut présente la plus forte dispersion relative. Expliquez pourquoi le CV permet de comparer des groupes dont les poids moyens diffèrent, et pourquoi son interprétation devient fragile lorsque la moyenne est proche de zéro ou l’effectif faible.</p>
 </article>
 <article class="math-card wide">
 <h3>Charge des tournées et corrélation</h3>
@@ -60,7 +56,7 @@
 <p class="math-note">Sur toutes les tournées, calculez le nombre de tournées au-dessus de 100 % et le dépassement cumulé. Puis calculez ρ<sub>s</sub>, la corrélation de Pearson entre les rangs moyens du taux de charge et du nombre de colis livrés par tournée. Donnez le sens et l’intensité ; ne concluez pas à un lien de causalité.</p>
 </article>
 </div>
-<div class="math-definitions"><p><strong>Notations :</strong> x<sub>i</sub> est le poids du colis i, x̄ la moyenne, n l’effectif, σ l’écart-type descriptif (division par n), s l’écart-type d’échantillon (division par n−1), p̂ le taux observé et z le quantile normal utilisé.</p><p>Présentez les statistiques par statut avec la médiane et l’IQR. Commentez les limites liées au faible effectif, aux groupes de tailles différentes et au caractère fictif des données.</p></div>
+<div class="math-definitions"><p><strong>Notations :</strong> x<sub>i</sub> est le poids du colis i, x̄ la moyenne, n l’effectif, σ l’écart-type descriptif (division par n), s l’écart-type d’échantillon (division par n−1) et CV le coefficient de variation en pourcentage.</p><p>Présentez les statistiques par statut avec la médiane et l’IQR. Commentez les limites liées au faible effectif, aux groupes de tailles différentes et au caractère fictif des données.</p></div>
 <h2>5. Cinq visualisations d’analyse</h2>
 <p>Produisez les cinq graphiques suivants à partir des données préparées. Chacun doit avoir un titre informatif, des axes nommés, les unités et une interprétation courte dans le notebook et dans le rapport PDF :</p>
 <ol>
