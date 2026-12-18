@@ -1,4 +1,8 @@
 /supports
+/sandbox-examen/enseignant/
+/sandbox-examen/corrige.sql
+/sandbox-examen/Guide.md
+/output/enseignant/
 /corrections/
 /construire.py
 /compose.override.yaml
@@ -7,3 +11,5 @@ corrige-*.sql
 .ipynb_checkpoints/
 __pycache__/
 .env
+/corrections.zip
+/output.zip

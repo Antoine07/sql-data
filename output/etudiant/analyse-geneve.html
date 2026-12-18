@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<meta name="theme-color" content="#f7f8f2"/>
+<title>Examen analyse de données · Genève · Le labo SQL</title>
+<link href="../../docs/assets/site.css" rel="stylesheet"/>
+<link href="../../docs/assets/slides.css" rel="stylesheet"/>
+<link href="../../docs/assets/exam.css" rel="stylesheet"/>
+</head>
+<body>
+<a class="skip-link" href="#contenu">Aller au contenu</a>
+<header class="site-header"><a class="brand" href="../../docs/index.html"><span aria-hidden="true" class="brand-icon">s.</span> Le labo SQL <span class="brand-course">/ CODA</span></a><nav aria-label="Navigation principale" class="header-actions"><a class="back-link" href="../../docs/index.html#documents">← Le parcours</a><a class="back-link" href="sandbox-examen/index.html">Examen SQL · Partie 1</a></nav></header>
+<main class="learning-main" id="contenu">
+<div class="page-heading"><div><p class="eyebrow">Examen analyse de données · travail individuel</p><h1>Analyser les expéditions à Genève</h1><p>Prolongez le travail SQL avec un pipeline ETL, un modèle en flocon et une analyse statistique sous JupyterLab.</p></div><span class="pill">Notebook + rapport PDF</span></div>
+<article class="slide-card"><div class="prose">
+<h2>Contexte</h2>
+<p>À l’approche des fêtes, les dépôts de Vernier et de Carouge anticipent une hausse des expéditions. À partir du jeu de données fictif de la première partie, vous préparez un flux de données réutilisable, construisez un modèle analytique en flocon et présentez les tendances à l’aide de visualisations et d’un rapport écrit.</p>
+<p><strong>Ressources :</strong> <a href="sandbox-examen/notebooks/analyse_geneve.ipynb" download>Télécharger le notebook de départ ↓</a> · <a href="sandbox-examen/sandbox-examen.zip" download>Télécharger la sandbox d’examen ↓</a></p>
+<h2>1. Adapter la sandbox pour JupyterLab</h2>
+<p>La sandbox fournie démarre MySQL et Adminer. À vous de la modifier pour ajouter JupyterLab et les dépendances nécessaires. Vous pouvez créer un Dockerfile ou un fichier de dépendances pour l’environnement Python. Le service Jupyter doit accéder au service MySQL dans le réseau Compose et utiliser un port hôte distinct de celui du cours (JupyterLab du cours utilise le port 8888). Par exemple, publiez le port conteneur 8888 sur le port hôte 8889 et rendez le dossier du notebook accessible dans JupyterLab ; l’URL sera alors <code>http://localhost:8889/lab</code>.</p>
+<p>Prévoyez au minimum JupyterLab, pandas, SQLAlchemy, PyMySQL, Matplotlib et Seaborn. Pour le dashboard facultatif, vous pouvez ajouter Plotly et ipywidgets. Dans le service Jupyter, définissez <code>MYSQL_HOST</code>, <code>MYSQL_PORT</code>, <code>MYSQL_DATABASE</code>, <code>MYSQL_USER</code> et <code>MYSQL_PASSWORD</code>. Dans le conteneur, MySQL est joignable par le nom de service Compose et son port interne ; en accès local hors conteneur, utilisez le port publié par la sandbox. Vérifiez que le cours et l’examen peuvent démarrer sans conflit.</p>
+<h2>2. Réaliser le pipeline ETL</h2>
+<ul>
+<li><strong>Extract :</strong> lisez les tables nécessaires de <code>geneve_colis</code> (colis, tournées, dépôts et communes).</li>
+<li><strong>Transform :</strong> contrôlez les doublons, valeurs manquantes et types ; dérivez le revenu reconnu (<code>fee_chf</code> si le colis est livré, zéro sinon) et préparez les attributs des dimensions.</li>
+<li><strong>Load :</strong> créez et chargez les tables du modèle en flocon dans une base distincte nommée <code>geneve_snowflake</code>. Chargez les dimensions avant la table de faits. Rendez le chargement réexécutable sans doublons (réinitialisez les tables dans l’ordre des dépendances ou gérez les clés), puis vérifiez les clés, les 31 lignes de faits et le revenu reconnu total de 303 CHF.</li>
+</ul>
+<h2>3. Concevoir et implémenter le schéma en flocon</h2>
+<p>Le grain de <code>fact_shipments</code> est une ligne par colis. Elle porte les clés vers la date, le dépôt et la commune ainsi que le statut, le poids, les frais et le revenu reconnu. Normalisez deux dimensions en sous-dimensions :</p><div class="note"><strong>Rappel : étoile et flocon.</strong> Dans l’étoile du sujet SQL (<code>geneve_analytics</code>), les dimensions restent dénormalisées : par exemple, le secteur se trouve directement dans <code>dim_town</code> et l’année/le mois dans <code>dim_date</code>. Dans le flocon de cette partie (<code>geneve_snowflake</code>), les dimensions sont normalisées en tables liées : commune → secteur et date → mois → année. Le flocon réduit la répétition des attributs, au prix de davantage de jointures. Les deux modèles conservent le même grain de faits ; ils répondent aux mêmes analyses, mais avec des structures de dimensions différentes.</div>
+<ul>
+<li><code>dim_date → dim_month → dim_year</code> ;</li>
+<li><code>dim_town → dim_sector</code>.</li>
+</ul>
+<p><code>dim_hub(hub_id PK, hub_name)</code> reste directement reliée à la table de faits. Les autres tables sont : <code>fact_shipments(parcel_id PK, departure_date FK, hub_id FK, town_id FK, status, weight_kg, fee_chf, revenue_chf)</code> ; <code>dim_date(departure_date PK, month_key FK)</code> ; <code>dim_month(month_key PK, month_no, year_no FK)</code> ; <code>dim_year(year_no PK)</code> ; <code>dim_town(town_id PK, town_name, sector_id FK)</code> ; <code>dim_sector(sector_id PK, sector_name)</code>. Indiquez les cardinalités et le grain dans le notebook. Créez les tables avec leurs clés et chargez-les avec le pipeline ETL.</p>
+<h2>4. Analyse mathématique et statistique</h2>
+<p>Présentez les calculs dans le notebook et résumez les résultats dans le PDF. Utilisez les formules ou fonctions retenues et précisez les unités.</p>
+<div class="math-grid">
+<article class="math-card">
+<h3>Dispersion des poids · en kg</h3>
+<div class="math-equation"><var>σ</var> = <span class="math-root"><span class="math-radicand"><span class="math-fraction"><span>Σ<sub>i=1</sub><sup>n</sup>(<var>x</var><sub>i</sub> − x̄)²</span><span><var>n</var></span></span></span></span></div>
+<div class="math-equation"><var>s</var> = <span class="math-root"><span class="math-radicand"><span class="math-fraction"><span>Σ<sub>i=1</sub><sup>n</sup>(<var>x</var><sub>i</sub> − x̄)²</span><span><var>n</var> − 1</span></span></span></span></div>
+<div class="math-equation"><var>IQR</var> = <var>Q</var><sub>3</sub> − <var>Q</var><sub>1</sub></div>
+<div class="math-equation"><var>CV</var> = 100 × <var>σ</var> / x̄</div>
+<p class="math-note">Repérez les valeurs atypiques hors des bornes Q<sub>1</sub> − 1,5 × IQR et Q<sub>3</sub> + 1,5 × IQR. Calculez les quartiles par interpolation linéaire.</p>
+</article>
+<article class="math-card">
+<h3>Taux de livraison · IC de Wilson à 95 %</h3>
+<div class="math-equation">p̂ = <span class="math-fraction"><span><var>x</var></span><span><var>n</var></span></span> = <span class="math-fraction"><span>22</span><span>31</span></span>, &nbsp; <var>z</var> = 1,96</div>
+<div class="math-equation">centre = <span class="math-fraction"><span>p̂ + z²/(2n)</span><span>1 + z²/n</span></span></div>
+<div class="math-equation">demi-largeur = <span class="math-fraction"><span>z × <span class="math-root"><span class="math-radicand">p̂(1−p̂)/n + z²/(4n²)</span></span></span><span>1 + z²/n</span></span></div>
+<div class="math-equation">IC = [centre − demi-largeur ; centre + demi-largeur]</div>
+<p class="math-note">Calculez les bornes en pourcentage, arrondies à deux décimales. Précisez l’hypothèse d’observations indépendantes et représentatives. Comme les 31 lignes décrivent une semaine fictive complète, l’intervalle sert ici à illustrer la méthode ; il ne permet pas de généraliser aux expéditions réelles de Genève.</p>
+</article>
+<article class="math-card wide">
+<h3>Charge des tournées et corrélation</h3>
+<div class="math-equation">taux de charge (%) = 100 × <span class="math-fraction"><span>poids prévu</span><span>capacité</span></span></div>
+<div class="math-equation">dépassement (kg) = max(0 ; poids prévu − capacité)</div>
+<p class="math-note">Sur toutes les tournées, calculez le nombre de tournées au-dessus de 100 % et le dépassement cumulé. Puis calculez ρ<sub>s</sub>, la corrélation de Pearson entre les rangs moyens du taux de charge et du nombre de colis livrés par tournée. Donnez le sens et l’intensité ; ne concluez pas à un lien de causalité.</p>
+</article>
+</div>
+<div class="math-definitions"><p><strong>Notations :</strong> x<sub>i</sub> est le poids du colis i, x̄ la moyenne, n l’effectif, σ l’écart-type descriptif (division par n), s l’écart-type d’échantillon (division par n−1), p̂ le taux observé et z le quantile normal utilisé.</p><p>Présentez les statistiques par statut avec la médiane et l’IQR. Commentez les limites liées au faible effectif, aux groupes de tailles différentes et au caractère fictif des données.</p></div>
+<h2>5. Cinq visualisations d’analyse</h2>
+<p>Produisez les cinq graphiques suivants à partir des données préparées. Chacun doit avoir un titre informatif, des axes nommés, les unités et une interprétation courte dans le notebook et dans le rapport PDF :</p>
+<ol>
+<li>Courbes d’évolution du nombre de colis par date de départ, avec une série par statut.</li>
+<li>Barres horizontales du nombre de colis livrés par commune, en conservant toutes les communes, même celles à zéro.</li>
+<li>Barres du revenu reconnu en CHF par dépôt.</li>
+<li>Diagramme en boîte de la distribution des poids par statut.</li>
+<li>Barres du taux de charge par tournée (poids prévu tous statuts / capacité), avec une ligne de référence à 100 %.</li>
+</ol>
+<h2>6. Rendus</h2>
+<p>Remettez individuellement :</p>
+<ul>
+<li>le notebook <code>analyse_geneve.ipynb</code>, exécuté et lisible, avec le code, les contrôles ETL, les statistiques, les cinq graphiques et leurs interprétations ;</li>
+<li>un rapport d’analyse rédigé et exporté en PDF. Il présente le schéma en flocon et sa comparaison avec l’étoile du sujet SQL, la démarche ETL, les calculs statistiques, les cinq graphiques interprétés et une conclusion ;</li>
+<li>les fichiers de sandbox que vous avez modifiés pour faire fonctionner JupyterLab (Compose et Dockerfile ou fichier de dépendances).</li>
+</ul>
+<h2>7. Bonus facultatif</h2>
+<p>Ajoutez un mini-dashboard interactif avec au moins trois indicateurs et trois vues, filtrables par dépôt ou statut. Vous pouvez également intégrer des tests unitaires (par exemple avec pytest) au pipeline ETL pour vérifier les transformations, le calcul du revenu et les contrôles de qualité ; exécutez-les automatiquement à une étape du pipeline. Le dashboard et les tests sont facultatifs ; ils complètent les rendus obligatoires.</p>
+</div></article>
+</main>
+<footer class="site-footer"><span>Le labo SQL / CODA</span><a href="../../docs/index.html">Le parcours ↑</a></footer>
+</body>
+</html>
